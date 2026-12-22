@@ -2296,10 +2296,6 @@
                     <i class="fa-solid fa-download"></i>
                     <span id="pwa-btn-text">تثبيت التطبيق</span>
                 </button>
-                <button type="button" onclick="showInstallInstructions()" class="bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold transition border border-slate-700">
-                    <i class="fa-solid fa-circle-info"></i>
-                    <span>طريقة التثبيت</span>
-                </button>
             </div>
         </div>
     </header>
@@ -4351,7 +4347,7 @@
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 const swCode = `
-                    const CACHE_NAME = 'marmara-exam-v14';
+                    const CACHE_NAME = 'marmara-exam-v16';
                     self.addEventListener('install', (e) => { e.waitUntil(self.skipWaiting()); });
                     self.addEventListener('activate', (e) => {
                         e.waitUntil(
@@ -10528,7 +10524,8 @@ OUTPUT ONLY A VALID JSON matching this schema:
                 questions: qs
             }));
 
-            syncHeaderInputsFromState();
+            initHeaderInputs();
+            syncUIWithState();
             renderPages();
             closeMinisterialModal();
             showToast(`تم فتح القالب الوزاري لمادة ${item.subject} (${item.totalMarks}) جاهزاً للكتابة!`);

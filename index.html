@@ -2250,6 +2250,10 @@
                     <i class="fa-solid fa-layer-group"></i>
                     <span>نماذج جاهزة</span>
                 </button>
+                <button type="button" onclick="openMinisterialModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold transition shadow border border-indigo-400">
+                    <i class="fa-solid fa-landmark"></i>
+                    <span>نماذج وزارية 2027</span>
+                </button>
                 <button type="button" onclick="openEduToolsModal()" class="bg-turquoise-600 hover:bg-turquoise-500 text-white font-extrabold transition shadow border border-turquoise-400">
                     <i class="fa-solid fa-puzzle-piece"></i>
                     <span>وسائل تعليمية</span>
@@ -2742,6 +2746,54 @@
             </div>
         </div>
     </div>
+
+    <!-- MODAL: Official Syrian Ministerial Exam Templates 2026-2027 (Taseh, Bac Sci, Bac Lit) -->
+    <div id="ministerial-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md z-[78] flex items-center justify-center hidden p-2 sm:p-4 no-print overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-5xl w-full max-h-[92vh] flex flex-col border border-slate-200 my-auto overflow-hidden">
+            <div class="p-4 bg-navy-900 text-white flex items-center justify-between shrink-0 border-b border-indigo-500/40">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-black text-lg shadow">
+                        <i class="fa-solid fa-landmark"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-sm sm:text-base text-white">النماذج الوزارية الاسترشادية المفرّغة (دورة 2026 – 2027م)</h3>
+                        <p class="text-[11px] text-turquoise-100 opacity-90">قوالب وزارة التربية والتعليم الدقيقة بالدرجات والتقسيم الرسمي مع شعار وترويسة مدرسة مرمرة الخاصة — جاهزة للكتابة المباشرة</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeMinisterialModal()" class="text-slate-300 hover:text-white transition p-1.5 rounded-lg hover:bg-slate-800">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- 3 Certificate Tabs -->
+            <div class="px-4 pt-3 bg-slate-50 border-b border-slate-200 flex items-center gap-2 overflow-x-auto shrink-0 text-xs font-extrabold">
+                <button type="button" onclick="switchMinisterialTrack('taseh')" id="min-tab-taseh" class="px-4 py-2.5 rounded-t-xl border-b-2 border-indigo-600 bg-white text-indigo-800 whitespace-nowrap flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-graduation-cap"></i> التاسع الأساسي والشرعي (10 مواد)
+                </button>
+                <button type="button" onclick="switchMinisterialTrack('bac_sci')" id="min-tab-bac_sci" class="px-4 py-2.5 rounded-t-xl text-slate-600 hover:bg-white/70 whitespace-nowrap flex items-center gap-1.5">
+                    <i class="fa-solid fa-flask"></i> الثالث الثانوي العلمي (10 مواد)
+                </button>
+                <button type="button" onclick="switchMinisterialTrack('bac_lit')" id="min-tab-bac_lit" class="px-4 py-2.5 rounded-t-xl text-slate-600 hover:bg-white/70 whitespace-nowrap flex items-center gap-1.5">
+                    <i class="fa-solid fa-book-open"></i> الثالث الثانوي الأدبي (9 مواد)
+                </button>
+            </div>
+
+            <!-- Subjects Cards Grid -->
+            <div class="flex-1 overflow-y-auto p-4 bg-slate-100">
+                <div id="ministerial-subjects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                </div>
+            </div>
+
+            <div class="p-3 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
+                <span class="text-slate-600 font-semibold">
+                    <i class="fa-solid fa-circle-check text-emerald-600 ml-1"></i>
+                    تتضمن الترويسة: <strong>الجمهورية العربية السورية — وزارة التربية والتعليم — مدرسة مرمرة الخاصة</strong> + الشعار، وكل بند قابل للتعديل المباشر.
+                </span>
+                <button type="button" onclick="closeMinisterialModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-bold">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
     <div id="smart-review-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md z-[70] flex items-center justify-center hidden p-2 sm:p-4 no-print overflow-y-auto">
         <div class="bg-white rounded-2xl shadow-2xl max-w-6xl w-full h-[90vh] flex flex-col border border-slate-200 my-auto overflow-hidden">
             <!-- Modal Header -->
@@ -4299,7 +4351,7 @@
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 const swCode = `
-                    const CACHE_NAME = 'marmara-exam-v13';
+                    const CACHE_NAME = 'marmara-exam-v14';
                     self.addEventListener('install', (e) => { e.waitUntil(self.skipWaiting()); });
                     self.addEventListener('activate', (e) => {
                         e.waitUntil(
@@ -7888,7 +7940,42 @@ OUTPUT ONLY A VALID JSON matching this schema:
                 }
 
                 const hEdit = state.headerLocked ? '' : 'contenteditable="true" spellcheck="false"';
-                let headerHtml = `
+                let headerHtml = '';
+                if (state.header.isMinisterial) {
+                    if (pIdx === 0) {
+                        headerHtml = `
+                            <div class="border-b-2 border-navy-900 pb-2.5 mb-3 relative z-20" style="direction: rtl; text-align: right;">
+                                <div class="grid grid-cols-3 items-center gap-2">
+                                    <div class="text-right space-y-0.5 leading-snug">
+                                        <div class="font-extrabold text-xs text-navy-900">الجمهورية العربية السورية</div>
+                                        <div class="font-extrabold text-xs text-navy-900">وزارة التربية والتعليم</div>
+                                        <div class="font-extrabold text-xs text-turquoise-800 header-inline-edit" ${hEdit} data-header-field="subTitle">${state.header.subTitle || 'مدرسة مرمرة الخاصة'}</div>
+                                    </div>
+                                    <div class="text-center space-y-0.5">
+                                        <img src="${state.header.logoUrl || DEFAULT_MARMARA_LOGO}" class="h-14 max-w-[95px] object-contain mx-auto mb-0.5" alt="شعار مدرسة مرمرة الخاصة">
+                                        <div class="font-extrabold text-[12px] text-navy-900 leading-tight header-inline-edit" ${hEdit} data-header-field="examTitle">${state.header.examTitle}</div>
+                                        <div class="font-bold text-[11px] text-slate-700 header-inline-edit" ${hEdit} data-header-field="grade">${state.header.grade}</div>
+                                        <div class="text-[10.5px] font-bold text-slate-600">للعام الدراسي <span class="header-inline-edit" ${hEdit} data-header-field="academicYear">${state.header.academicYear}</span></div>
+                                    </div>
+                                    <div class="text-right text-[11px] font-bold text-slate-800 space-y-0.5 border border-slate-300 rounded-lg p-2 bg-slate-50/70">
+                                        <div>الاسم: <span class="inline-block border-b border-dotted border-slate-500 w-24"></span></div>
+                                        <div>الرقم: <span class="inline-block border-b border-dotted border-slate-500 w-24"></span></div>
+                                        <div>المدة: <span class="text-navy-900 header-inline-edit" ${hEdit} data-header-field="duration">${state.header.duration}</span></div>
+                                        <div>الدرجة: <span class="text-turquoise-800 font-extrabold header-inline-edit" ${hEdit} data-header-field="totalMarks">${state.header.totalMarks || ''}</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        headerHtml = `
+                            <div class="border-b border-slate-300 pb-1.5 mb-3 flex items-center justify-between text-[11px] font-bold text-slate-600 relative z-20" style="direction: rtl;">
+                                <span>مدرسة مرمرة الخاصة — <span class="text-navy-900">${state.header.subject}</span> (${state.header.grade})</span>
+                                <span>الصفحة (${pIdx + 1})</span>
+                            </div>
+                        `;
+                    }
+                } else {
+                headerHtml = `
                     <div class="border-b-2 border-turquoise-700 pb-3 mb-4 relative z-20" style="direction: rtl; text-align: right;">
                         <div class="flex items-center justify-between gap-4">
                             <div class="text-right space-y-0.5">
@@ -7926,6 +8013,8 @@ OUTPUT ONLY A VALID JSON matching this schema:
                         </div>
                     </div>
                 `;
+
+                }
 
                 let questionsHtml = `<div class="questions-container relative z-20 ${state.layout.columns === 2 ? 'cols-2' : ''}" style="${qDirStyle}">`;
 
@@ -9908,6 +9997,7 @@ OUTPUT ONLY A VALID JSON matching this schema:
             const appendMode = document.getElementById('tpl-append-mode')?.checked;
 
             state.header.grade = tpl.grade;
+            state.header.isMinisterial = false;
             state.header.subject = tpl.subject;
             state.header.examTitle = tpl.examTitle;
             state.header.duration = tpl.duration;
@@ -9944,6 +10034,506 @@ OUTPUT ONLY A VALID JSON matching this schema:
             renderPages();
             checkStandaloneMode();
         };
+    
+        // =========================================================
+        // Official Syrian Ministerial Exam Templates 2026-2027
+        // (Taseh, Baccalaureate Scientific, Baccalaureate Literary)
+        // Exact marks, durations, sections, & Marmara School header
+        // =========================================================
+        let activeMinisterialTrack = 'taseh';
+
+        const MINISTERIAL_CATALOG = {
+            taseh: {
+                label: 'شهادة التعليم الأساسي والإعدادية الشرعية (التاسع)',
+                items: [
+                    { id: 't_ar', subject: 'اللغة العربية', duration: 'ساعتان ونصف', totalMarks: '600 درجة', icon: 'fa-feather-pointed', dir: 'rtl', desc: 'أولاً الفهم والتحليل والحفظ (160) • ثانياً التذوق (50) • ثالثاً القواعد (210) • رابعاً القراءة (20) • خامساً التعبير (160)' },
+                    { id: 't_math', subject: 'الرياضيات', duration: 'ساعتان', totalMarks: '600 درجة', icon: 'fa-square-root-variable', dir: 'rtl', desc: 'أولاً اختياري (70) + فراغات (30) • ثانياً 4 تمارين من 5 (300) • ثالثاً مسألتان (200)' },
+                    { id: 't_en', subject: 'اللغة الإنكليزية', duration: 'ساعة ونصف', totalMarks: '400 درجة', icon: 'fa-language', dir: 'ltr', desc: 'A (50) • B (50) • C (150) • D Match (50) • E Questions (30) • F Answer (20) • G Paragraph (50)' },
+                    { id: 't_fr', subject: 'اللغة الفرنسية', duration: 'ساعة ونصف', totalMarks: '400 درجة', icon: 'fa-globe', dir: 'ltr', desc: 'I- Compréhension écrite (150) • II- Grammaire (150) • III- Expression écrite (100)' },
+                    { id: 't_hist', subject: 'التاريخ', duration: 'ساعة واحدة', totalMarks: '300 درجة', icon: 'fa-landmark', dir: 'rtl', desc: 'السؤال الأول (140) • السؤال الثاني 4 من 5 (120) • السؤال الثالث أحد السؤالين (40)' },
+                    { id: 't_geo', subject: 'الجغرافيا', duration: 'ساعة واحدة', totalMarks: '300 درجة', icon: 'fa-earth-asia', dir: 'rtl', desc: 'اختياري (60) • صح وغلط (30) • تفسير (30) • خريطة مفاهيم (20) • 4 من 5 (80) • نص (30) • خريطة سورية (50)' },
+                    { id: 't_bio', subject: 'علم الأحياء', duration: 'ساعتان', totalMarks: '200 درجة', icon: 'fa-dna', dir: 'rtl', desc: 'اختياري (60) • رسمة (8) • وظيفة وموقع (12) • تفسير (40) • مخطط (20) • ترتيب (20) • مقارنة (24) • تفكير ناقد (16)' },
+                    { id: 't_phychem', subject: 'الفيزياء والكيمياء', duration: 'ساعة ونصف', totalMarks: '200 درجة', icon: 'fa-atom', dir: 'rtl', desc: 'أولاً الفيزياء (100 درجة: اختياري 20 + سؤالان 40 + مسألة 40) • ثانياً الكيمياء (100 درجة)' },
+                    { id: 't_isl', subject: 'التربية الدينية الإسلامية', duration: 'ساعة ونصف', totalMarks: '200 درجة', icon: 'fa-book-quran', dir: 'rtl', desc: 'التلاوة (40) • التفسير والاستحفاظ (40) • الحديث الشريف (40) • البحوث الإسلامية (20 + 60)' },
+                    { id: 't_chr', subject: 'التربية الدينية المسيحية', duration: 'ساعة ونصف', totalMarks: '200 درجة', icon: 'fa-book-bible', dir: 'rtl', desc: 'النص الديني (40) • صح ومغلوطة (40) • اختياري (40) • تعليل/تعريف (20) • دراسة حالة وموقف (60)' }
+                ]
+            },
+            bac_sci: {
+                label: 'الشهادة الثانوية العامة — الفرع العلمي',
+                items: [
+                    { id: 's_math', subject: 'الرياضيات', duration: 'ثلاث ساعات ونصف', totalMarks: '600 درجة', icon: 'fa-square-root-variable', dir: 'rtl', desc: 'أولاً اختياري 7 بنود (70) • ثانياً 3 من 4 أسئلة (135) • ثالثاً 3 من 4 تمارين (195) • رابعاً مسألتان (200)' },
+                    { id: 's_ar', subject: 'اللغة العربية', duration: 'ساعتان ونصف', totalMarks: '400 درجة', icon: 'fa-feather-pointed', dir: 'rtl', desc: 'أولاً (60+45) • ثانياً الفني (50) • ثالثاً القواعد (75) • رابعاً الرواية والمطالعة (30) • خامساً الإبداعي (140)' },
+                    { id: 's_phy', subject: 'الفيزياء', duration: 'ثلاث ساعات', totalMarks: '400 درجة', icon: 'fa-bolt', dir: 'rtl', desc: 'السؤال الأول اختياري (40) • الثاني (40) • الثالث (50) • الرابع (30) • الخامس 4 مسائل (240)' },
+                    { id: 's_en', subject: 'اللغة الإنكليزية', duration: 'ساعتان', totalMarks: '300 درجة', icon: 'fa-language', dir: 'ltr', desc: 'Text I (42) • Text II (36) • III MCQ (54) • IV-VIII Grammar (104) • IX Translation (14) • X Composition (50)' },
+                    { id: 's_fr', subject: 'اللغة الفرنسية', duration: 'ساعتان', totalMarks: '300 درجة', icon: 'fa-globe', dir: 'ltr', desc: 'I- Compréhension écrite (120) • II- Grammaire (80) • III- Expression écrite (100)' },
+                    { id: 's_ru', subject: 'اللغة الروسية', duration: 'ساعتان', totalMarks: '300 درجة', icon: 'fa-language', dir: 'ltr', desc: 'I- Текст (70) • II- Выбор (75) • III- Задания (90) • IV- Сочинение (65)' },
+                    { id: 's_bio', subject: 'علم الأحياء', duration: 'ساعتان ونصف', totalMarks: '300 درجة', icon: 'fa-dna', dir: 'rtl', desc: 'اختياري (100) • رسمة وترتيب وموقع ووظيفة (38) • تفسير (50) • وراثة (50) • مخطط (30) • مقارنة (16) • ناقد (16)' },
+                    { id: 's_chem', subject: 'الكيمياء', duration: 'ساعتان', totalMarks: '200 درجة', icon: 'fa-flask-vial', dir: 'rtl', desc: 'الأول اختياري (30) • الثاني 2 من 3 (20) • الثالث 2 من 3 (30) • الرابع 4 مسائل (120)' },
+                    { id: 's_isl', subject: 'التربية الدينية الإسلامية', duration: 'ساعة ونصف', totalMarks: '200 درجة', icon: 'fa-book-quran', dir: 'rtl', desc: 'التلاوة (40) • التفسير والاستحفاظ (40) • الحديث الشريف (40) • البحوث الإسلامية (20 + 60)' },
+                    { id: 's_chr', subject: 'التربية الدينية المسيحية', duration: 'ساعة ونصف', totalMarks: '200 درجة', icon: 'fa-book-bible', dir: 'rtl', desc: 'النص الديني (40) • صح ومغلوطة (40) • تعريف/تعليل (40) • اختياري (20) • دراسة حالة (60)' }
+                ]
+            },
+            bac_lit: {
+                label: 'الشهادة الثانوية العامة — الفرع الأدبي والثانوية الشرعية',
+                items: [
+                    { id: 'l_ar', subject: 'اللغة العربية', duration: '3 ساعات', totalMarks: '600 درجة', icon: 'fa-feather-pointed', dir: 'rtl', desc: 'أولاً (80+65) • ثانياً الفني (70) • ثالثاً القواعد (150) • رابعاً المنهج النقدي والرواية (55) • خامساً الإبداعي (180)' },
+                    { id: 'l_phil', subject: 'الفلسفة والعلوم الإنسانية', duration: 'ثلاث ساعات', totalMarks: '400 درجة', icon: 'fa-brain', dir: 'rtl', desc: 'أولاً (120) • ثانياً 3 من 4 تعليل (60) • ثالثاً موازنة/مقارنة (40) • رابعاً (40) • خامساً نص (60) • سادساً موضوع (80)' },
+                    { id: 'l_en', subject: 'اللغة الإنكليزية', duration: 'ساعتان ونصف', totalMarks: '400 درجة', icon: 'fa-language', dir: 'ltr', desc: 'Text I (53) • Text II (49) • III MCQ (70) • IV-VIII Grammar (152) • IX Translation (16) • X Composition (60)' },
+                    { id: 'l_fr', subject: 'اللغة الفرنسية', duration: 'ساعتان ونصف', totalMarks: '400 درجة', icon: 'fa-globe', dir: 'ltr', desc: 'I-1 Texte (120) • I-2 Annexe littéraire (100) • II- Grammaire (80) • III- Expression écrite (100)' },
+                    { id: 'l_ru', subject: 'اللغة الروسية', duration: 'ساعتان ونصف', totalMarks: '400 درجة', icon: 'fa-language', dir: 'ltr', desc: 'I- Текст (120) • II- Выбор (80) • III- Задания (120) • IV- Сочинение (80)' },
+                    { id: 'l_hist', subject: 'التاريخ', duration: 'ساعتان', totalMarks: '300 درجة', icon: 'fa-landmark', dir: 'rtl', desc: 'السؤال الأول (100) • السؤال الثاني 2 من 3 (60) • السؤال الثالث (80) • السؤال الرابع بحث وخريطة (60)' },
+                    { id: 'l_geo', subject: 'الجغرافيا', duration: 'ساعتان ونصف', totalMarks: '300 درجة', icon: 'fa-earth-asia', dir: 'rtl', desc: 'اختياري (60) • صح وغلط (20) • تفسير (30) • 4 من 5 (80) • شكل/خريطة (30) • نص (30) • خريطة سورية (50)' },
+                    { id: 'l_isl', subject: 'التربية الدينية الإسلامية', duration: 'ساعة ونصف', totalMarks: '200 درجة', icon: 'fa-book-quran', dir: 'rtl', desc: 'التلاوة (40) • التفسير والاستحفاظ (40) • الحديث الشريف (40) • البحوث الإسلامية (20 + 60)' },
+                    { id: 'l_chr', subject: 'التربية الدينية المسيحية', duration: 'ساعة ونصف', totalMarks: '200 درجة', icon: 'fa-book-bible', dir: 'rtl', desc: 'النص الديني (40) • صح ومغلوطة (40) • تعريف/تعليل (40) • اختياري (20) • دراسة حالة (60)' }
+                ]
+            }
+        };
+
+        function openMinisterialModal() {
+            switchMinisterialTrack(activeMinisterialTrack || 'taseh');
+            document.getElementById('ministerial-modal')?.classList.remove('hidden');
+        }
+
+        function closeMinisterialModal() {
+            document.getElementById('ministerial-modal')?.classList.add('hidden');
+        }
+
+        function switchMinisterialTrack(trackId) {
+            activeMinisterialTrack = trackId;
+            ['taseh', 'bac_sci', 'bac_lit'].forEach(t => {
+                const btn = document.getElementById(`min-tab-${t}`);
+                if (!btn) return;
+                if (t === trackId) {
+                    btn.className = 'px-4 py-2.5 rounded-t-xl border-b-2 border-indigo-600 bg-white text-indigo-800 whitespace-nowrap flex items-center gap-1.5 shadow-sm';
+                } else {
+                    btn.className = 'px-4 py-2.5 rounded-t-xl text-slate-600 hover:bg-white/70 whitespace-nowrap flex items-center gap-1.5';
+                }
+            });
+            const grid = document.getElementById('ministerial-subjects-grid');
+            const data = MINISTERIAL_CATALOG[trackId];
+            if (!grid || !data) return;
+
+            grid.innerHTML = data.items.map(item => `
+                <div class="bg-white rounded-xl border border-slate-200 hover:border-indigo-500 p-3.5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-2.5">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 flex items-center justify-center text-sm shrink-0">
+                                    <i class="fa-solid ${item.icon}"></i>
+                                </span>
+                                <h4 class="font-extrabold text-sm text-navy-900">${item.subject}</h4>
+                            </div>
+                            <span class="text-[10px] font-extrabold bg-turquoise-50 text-turquoise-800 border border-turquoise-200 px-2 py-0.5 rounded-full whitespace-nowrap">${item.totalMarks}</span>
+                        </div>
+                        <div class="text-[11px] font-bold text-slate-500 flex items-center gap-2">
+                            <span><i class="fa-regular fa-clock text-indigo-500 ml-1"></i>المدة: ${item.duration}</span>
+                        </div>
+                        <p class="text-[11px] text-slate-600 leading-relaxed">${item.desc}</p>
+                    </div>
+                    <button type="button" onclick="applyMinisterialTemplate('${trackId}', '${item.id}')" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-extrabold transition shadow-sm flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-pen-to-square"></i> فتح القالب الوزاري والبدء بالكتابة
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function buildMinisterialPages(tplId) {
+            let qid = Date.now();
+            const mq = (text, extra = {}) => Object.assign({
+                id: qid++,
+                type: 'written',
+                text,
+                marks: 0,
+                hideNumber: true,
+                hideMarks: true,
+                answerLines: 0,
+                color: '#0f172a'
+            }, extra);
+
+            // ---------------- TASEH (Grade 9) ----------------
+            if (tplId === 't_ar') {
+                return [
+                    [
+                        mq('[b]قال الشاعر:[/b] (أربعة أبيات من الكتاب، وبيت من خارج الكتاب من القصيدة المدروسة نفسها).', {
+                            type: 'poem',
+                            verses: [
+                                { sadr: '1- ............................................', aja: '............................................' },
+                                { sadr: '2- ............................................', aja: '............................................' },
+                                { sadr: '3- ............................................', aja: '............................................' },
+                                { sadr: '4- ............................................', aja: '............................................' },
+                                { sadr: '5- ............................................', aja: '............................................' }
+                            ]
+                        }),
+                        mq('[b]المفردات الجديدة:[/b] ................................................................................'),
+                        mq('[b][color=#0f766e]أولاً: الفهم والتحليل والحفظ: (160 درجة)[/color][/b]\n[b]أ- اختر الإجابة الصحيحة، ثم انقلها إلى ورقة إجابتك فيما يأتي: (40 درجة لكل سؤال 10 درجات)[/b]\n1- معنى، أو مرادف أو ضد، أو مفرد، أو مثنى، أو جمع، أو كلمة تنتمي إلى مجال أو معنى سياقي...\n    أ- ....................    ب- ....................    ج- ....................    د- ....................\n2- الفكرة العامة للنص أو موضوع النص أو موقف الشاعر...\n    أ- ....................    ب- ....................    ج- ....................    د- ....................\n3- فكرة بيت أو مضمون بيت أو أدلة على... أو مظاهر تشير إلى...\n    أ- ....................    ب- ....................    ج- ....................    د- ....................\n4- سؤال موازنة (وجه اختلاف، أو وجه تشابه، أو يلتقي هذا البيت في معناه مع البيت...)\n    أ- ....................    ب- ....................    ج- ....................    د- ....................'),
+                        mq('[b]ب- أجب عن الأسئلة الآتية: (120 درجة)[/b]\n1- ما مظاهر أو مؤشرات أو أدلة على معنى أو وضح معنى أو سبب ونتيجة: ....................... (20 درجة)\n2- ما مظاهر أو مؤشرات أو أدلة على معنى أو وضح معنى أو سبب ونتيجة: ....................... (20 درجة)\n3- اشرح معنى البيت (.....) شرحاً وافياً: ......................................................... (20 درجة)\n4- اكتب ثلاثة أبيات مما تحفظ من إحدى القصيدتين الآتيتين: (30 درجة)\n    أ- قصيدة (....................) للشاعر (....................)    ب- قصيدة (....................) للشاعر (....................)\n5- قائل البيت الآتي: ............................................................... (10 درجات)\n    أ- ....................    ب- ....................    ج- ....................    د- ....................\n6- انقل البيت الآتي إلى ورقة إجابتك، ثم اضبط أواخر الكلمات المشار إليها بخط: (20 درجة)\n    قال الشاعر: ................................................................................'),
+                        mq('[b][color=#0f766e]ثانياً: التذوق الجمالي: (50 درجة)[/color][/b]\n[b]املأ الفراغ بما يناسبه، ثم انقله إلى ورقة إجابتك فيما يأتي:[/b]\n1- الشعور العاطفي الذي تجلى في البيت (...) هو ....... ومن أدوات التعبير عنه (الألفاظ أو التراكيب) مثل ....... (10 درجات)\n2- من مصادر الموسيقا الداخلية في البيت (...) ....... مثاله ....... أو في البيت (...) أسلوب خبري/إنشائي هو ....... أو المحسن البديعي ....... (20 درجة)\n3- الصورة البيانية (تشبيه تام الأركان أو تشبيه بليغ أو استعارة): .................................... (20 درجة)')
+                    ],
+                    [
+                        mq('[b][color=#0f766e]ثالثاً: قواعد اللغة والصرف والإملاء: (210 درجات)[/color][/b]\n[b]أ- أعرب من النص السابق ثلاث كلمات مما وضع تحته خط إعراب مفردات، وما بين قوسين إعراب جمل. (50 درجة)[/b]\n[b]ب- أجب عن أربعة من الأسئلة الآتية: (80 درجة لكل سؤال 20 درجة)[/b]\n1- سؤال قواعد تطبيقي عن أية ظاهرة نحوية درسها الطالب في كتابه: ....................................\n2- سؤال قواعد تطبيقي عن أية ظاهرة نحوية درسها الطالب في كتابه: ....................................\n3- سؤال قواعد تطبيقي عن أية ظاهرة نحوية درسها الطالب في كتابه: ....................................\n4- سؤال قواعد تطبيقي عن أية ظاهرة نحوية درسها الطالب في كتابه: ....................................\n5- سؤال قواعد تطبيقي عن أية ظاهرة نحوية درسها الطالب في كتابه: ....................................'),
+                        mq('[b]ج- املأ الفراغ بما يناسبه، ثم انقله إلى ورقة إجابتك فيما يأتي: (50 درجة)[/b]\n1- سؤال قواعد تطبيقي على شكل فراغات: .................................................... (10 درجات)\n2- نجد معنى كلمة (.......) وفق ورودها في معجم يأخذ بأوائل الكلمات في باب ....... مع مراعاة ....... (20 درجة)\n3- كتبت الهمزة (الأولية/المتوسطة/المتطرفة) في كلمة (.......) على صورتها؛ لأنها ....... (10 درجات)\n4- كتبت التاء (مربوطة/مبسوطة) أو الألف (ممدودة/مقصورة) في كلمة (.......)؛ لأنها ....... (10 درجات)'),
+                        mq('[b]د- اختر الإجابة الصحيحة، ثم انقلها إلى ورقة إجابتك فيما يأتي: (30 درجة لكل سؤال 10 درجات)[/b]\n1- (سؤال في الصرف: المشتقات، المصادر، المجرد والمزيد، الصحيح والمعتل، الميزان الصرفي، الجامد...)\n    أ- ....................    ب- ....................    ج- ....................    د- ....................\n2- (سؤال في الصرف...)\n    أ- ....................    ب- ....................    ج- ....................    د- ....................\n3- (سؤال في الصرف...)\n    أ- ....................    ب- ....................    ج- ....................    د- ....................'),
+                        mq('[b][color=#0f766e]رابعاً: القراءة: (20 درجة)[/color][/b]\nأجب عن سؤالين من الأسئلة الآتية: (20 درجة لكل سؤال 10 درجات)\n1- سؤال في القراءة من نصوص الكتاب المدروسة: ....................................................\n2- سؤال في القراءة من نصوص الكتاب المدروسة: ....................................................\n3- سؤال في القراءة من نصوص الكتاب المدروسة: ....................................................'),
+                        mq('[b][color=#0f766e]خامساً: التعبير: (160 درجة)[/color][/b]\n[b]أ- التعبير الإبداعي:[/b] اكتب في واحد من الموضوعين الآتيين: (100 درجة)\n1- موضوع إبداعي: ................................................................................\n2- موضوع إبداعي: ................................................................................\n[b]ب- التعبير الوظيفي:[/b] (60 درجة)\n......................................................................................................\n[b]— انتهت الأسئلة —[/b]')
+                    ]
+                ];
+            }
+            if (tplId === 't_math') {
+                return [
+                    [
+                        mq('[b][color=#0f766e]أولاً: أجب عن السؤالين الآتيين: (100 درجة)[/color][/b]\n[b]السؤال الأول: اختر الإجابة الصحيحة لسبعة فقط من الأسئلة الآتية، ثم انقلها إلى ورقة إجابتك: (70 درجة)[/b]\n1) ....................................................................................\n    أ) ............    ب) ............    ج) ............    د) ............\n2) ....................................................................................\n    أ) ............    ب) ............    ج) ............    د) ............\n3) ....................................................................................\n    أ) ............    ب) ............    ج) ............    د) ............\n4) ....................................................................................\n    أ) ............    ب) ............    ج) ............    د) ............\n5) ....................................................................................\n    أ) ............    ب) ............    ج) ............    د) ............\n6) ....................................................................................\n    أ) ............    ب) ............    ج) ............    د) ............\n7) ....................................................................................\n    أ) ............    ب) ............    ج) ............    د) ............\n8) ....................................................................................\n    أ) ............    ب) ............    ج) ............    د) ............'),
+                        mq('[b]السؤال الثاني: اختر ثلاثة فقط من الأسئلة الآتية، ثم أكمل الفراغات بما يناسبها على ورقة إجابتك: (30 درجة)[/b]\n1) ....................................................................................\n2) ....................................................................................\n3) ....................................................................................\n4) ....................................................................................'),
+                        mq('[b][color=#0f766e]ثانياً: حل أربعة تمارين فقط من التمارين الخمسة الآتية: (300 درجة — 75 درجة لكل تمرين)[/color][/b]\n[b]التمرين الأول:[/b] ....................................................................................\n[b]التمرين الثاني:[/b] ....................................................................................')
+                    ],
+                    [
+                        mq('[b]تابع ثانياً — التمارين:[/b]\n[b]التمرين الثالث:[/b] ....................................................................................\n[b]التمرين الرابع:[/b] ....................................................................................\n[b]التمرين الخامس:[/b] ....................................................................................'),
+                        mq('[b][color=#0f766e]ثالثاً: حل المسألتين الآتيتين: (200 درجة — 100 درجة لكل مسألة)[/color][/b]\n[b]المسألة الأولى:[/b] ....................................................................................\n......................................................................................................\n[b]المسألة الثانية:[/b] ....................................................................................\n......................................................................................................\n[b]— انتهت الأسئلة —[/b]')
+                    ]
+                ];
+            }
+            if (tplId === 't_en') {
+                return [
+                    [
+                        mq('[b][color=#0f766e]A- Read the following text then choose the correct answer a, b, c, or d: (50 marks)[/color][/b]\n(النص من المنهاج من كتاب الطالب أو من كتاب النشاط ويتألف من 100 إلى 130 كلمة)\n......................................................................................................\n1. .................................................................\n   a. ............   b. ............   c. ............   d. ............\n2. .................................................................\n   a. ............   b. ............   c. ............   d. ............\n3. .................................................................\n   a. ............   b. ............   c. ............   d. ............\n4. .................................................................\n   a. ............   b. ............   c. ............   d. ............\n5. .................................................................\n   a. ............   b. ............   c. ............   d. ............'),
+                        mq('[b][color=#0f766e]B- Read the following text then do the tasks below: (50 marks)[/color][/b]\n(النص من المنهاج من كتاب الطالب أو من كتاب النشاط ويتألف من 100 إلى 130 كلمة)\n......................................................................................................\n[b]- Write true (T) or false (F):[/b]\n6. ................................................................. (   )\n7. ................................................................. (   )\n8. ................................................................. (   )\n[b]- Answer the following questions about the text:[/b]\n9. .................................................................\n10. ................................................................')
+                    ],
+                    [
+                        mq('[b][color=#0f766e]C- Choose the correct answer a, b, c or d: (150 marks — 15 items × 10 marks)[/color][/b]\n(من الرقم 11 حتى 25: مفردات + أحرف جر + صوتيات + قواعد + أزمنة...)\n11- .................................   a. ......   b. ......   c. ......   d. ......\n12- .................................   a. ......   b. ......   c. ......   d. ......\n13- .................................   a. ......   b. ......   c. ......   d. ......\n14- .................................   a. ......   b. ......   c. ......   d. ......\n15- .................................   a. ......   b. ......   c. ......   d. ......\n16- .................................   a. ......   b. ......   c. ......   d. ......\n17- .................................   a. ......   b. ......   c. ......   d. ......\n18- .................................   a. ......   b. ......   c. ......   d. ......\n19- .................................   a. ......   b. ......   c. ......   d. ......\n20- .................................   a. ......   b. ......   c. ......   d. ......\n21- .................................   a. ......   b. ......   c. ......   d. ......\n22- .................................   a. ......   b. ......   c. ......   d. ......\n23- .................................   a. ......   b. ......   c. ......   d. ......\n24- .................................   a. ......   b. ......   c. ......   d. ......\n25- .................................   a. ......   b. ......   c. ......   d. ......'),
+                        mq('[b][color=#0f766e]D- Match each item in (A) with the suitable choice from (B): (50 marks)[/color][/b][match:5:5]26. ............|27. ............|28. ............|29. ............|30. ............|a. ............|b. ............|c. ............|d. ............|e. ............[/match]'),
+                        mq('[b][color=#0f766e]E- Write suitable questions about the underlined words: (30 marks)[/color][/b]\n31. ................................................................... ?\n32. ................................................................... ?\n33. ................................................................... ?'),
+                        mq('[b][color=#0f766e]F- Answer the following questions: (20 marks)[/color][/b]\n34. ................................................................... ?\n35. ................................................................... ?'),
+                        mq('[b][color=#0f766e]G- Write a 50-word paragraph about ONE of the following topics: (50 marks)[/color][/b]\n1- ...................................................................\n2- ...................................................................\n[b]— End of Exam —[/b]')
+                    ]
+                ];
+            }
+            if (tplId === 't_fr') {
+                return [
+                    [
+                        mq('[b][color=#0f766e]I- Compréhension écrite: Lisez bien le texte suivant puis faites les activités ci-dessous. (150 points)[/color][/b]\n(Texte...)\n[b]A- Répondez par « Vrai » ou « Faux »: (60 pts)[/b]\n1- .............................................. (10 pts)\n2- .............................................. (10 pts)\n3- .............................................. (10 pts)\n4- .............................................. (10 pts)\n5- .............................................. (10 pts)\n6- .............................................. (10 pts)\n[b]B- Faites le bon choix: (30 pts)[/b]\n7- ........................... (10 pts)   a- ......   b- ......   c- ......   d- ......\n8- ........................... (10 pts)   a- ......   b- ......   c- ......   d- ......\n9- ........................... (10 pts)   a- ......   b- ......   c- ......   d- ......\n[b]C- Répondez à trois questions seulement des questions suivantes: (60 pts)[/b]\n10- .............................................. (20 pts)\n11- .............................................. (20 pts)\n12- .............................................. (20 pts)\n13- .............................................. (20 pts)'),
+                        mq('[b][color=#0f766e]II- Grammaire et structures de langue: Choisissez la bonne réponse: (150 points — 15 × 10 pts)[/color][/b]\n14- ........................... (10 pts)   a- ......   b- ......   c- ......   d- ......\n15- ........................... (10 pts)   a- ......   b- ......   c- ......   d- ......\n16- ........................... (10 pts)   a- ......   b- ......   c- ......   d- ......\n17- ........................... (10 pts)   a- ......   b- ......   c- ......   d- ......\n18- ........................... (10 pts)   a- ......   b- ......   c- ......   d- ......\n19- ........................... (10 pts)   a- ......   b- ......   c- ......   d- ......')
+                    ],
+                    [
+                        mq('[b]Suite II- Grammaire et structures de langue:[/b]\n20- ........................... (10 pts)   a- ......   b- ......   c- ......   d- ......\n21- ........................... (10 pts)   a- ......   b- ......   c- ......   d- ......\n22- ........................... (10 pts)   a- ......   b- ......   c- ......   d- ......\n23- ........................... (10 pts)   a- ......   b- ......   c- ......   d- ......\n24- ........................... (10 pts)   a- ......   b- ......   c- ......   d- ......\n25- ........................... (10 pts)   a- ......   b- ......   c- ......   d- ......\n26- ........................... (10 pts)   a- ......   b- ......   c- ......   d- ......\n27- ........................... (10 pts)   a- ......   b- ......   c- ......   d- ......\n28- ........................... (10 pts)   a- ......   b- ......   c- ......   d- ......'),
+                        mq('[b][color=#0f766e]III- Expression écrite: (100 points)[/color][/b]\n[b]29- Remettez ce texte dans l\'ordre de 1 à 5: (40 pts)[/b]\na- ......................................\nb- ......................................\nc- ......................................\nd- ......................................\ne- ......................................\n1- ......   2- ......   3- ......   4- ......   5- ......\n[b]30- Choisissez l\'un de ces deux sujets suivants: (60 pts)[/b]\n1- ....................................................................\n2- ....................................................................\n[b]— Fin —[/b]')
+                    ]
+                ];
+            }
+            if (tplId === 't_hist') {
+                return [[
+                    mq('[b][color=#0f766e]السؤال الأول: أجب عن الأسئلة الآتية: (140 درجة: الأول 30 د، الثاني 30 د، الثالث 20 د، الرابع 60 د)[/color][/b]\n[b]1- اختر الإجابة الصحيحة وانقلها إلى ورقة إجابتك: (30 درجة)[/b]\n    أ- ....................    ب- ....................    ج- ....................    د- ....................\n[b]2- انقل العبارات الآتية إلى ورقة إجابتك وضع كلمة (صح) أمام العبارة الصحيحة وكلمة (غلط) أمام العبارة المغلوطة: (30 درجة)[/b]\n    أ- ....................................................\n    ب- ....................................................\n    ج- ....................................................\n[b]3- رتب الأحداث التاريخية الآتية حسب تسلسلها الزمني بدءاً من الأقدم: (20 درجة)[/b]\n    أ- ......................   ب- ......................   ج- ......................   د- ......................'),
+                    mq('[b]4- علل ثلاثة فقط مما يأتي: (60 درجة)[/b]\n    أ- ....................................................................\n    ب- ....................................................................\n    ج- ....................................................................\n    د- ....................................................................'),
+                    mq('[b][color=#0f766e]السؤال الثاني: أجب عن أربعة فقط من الأسئلة الآتية: (120 درجة — لكل سؤال 30 د)[/color][/b]\n(أسئلة مقالية: اذكر - عدد - ما أسباب - ما بنود - ما نتائج - تحدث - ما مضمون - ما مقررات - صنف)\n1- ....................................................................\n2- ....................................................................\n3- ....................................................................\n4- ....................................................................\n5- ....................................................................'),
+                    mq('[b][color=#0f766e]السؤال الثالث: أجب عن أحد السؤالين الآتيين: (40 درجة)[/color][/b]\n(وازن أو قارن في جدول أو عدد أو ما بنود أو ما مضمون أو ما أسباب أو ما نتائج...)\n1- ....................................................................\n2- ....................................................................\n[b]— انتهت الأسئلة —[/b]')
+                ]];
+            }
+            if (tplId === 't_geo') {
+                return [[
+                    mq('[b][color=#0f766e]السؤال الأول: اختر الإجابة الصحيحة لستة من الأسئلة السبعة الآتية، ثم انقلها إلى ورقة إجابتك: (60 درجة)[/color][/b]\n1- ..............................................   أ- ......   ب- ......   ج- ......   د- ......\n2- ..............................................   أ- ......   ب- ......   ج- ......   د- ......\n3- ..............................................   أ- ......   ب- ......   ج- ......   د- ......\n4- ..............................................   أ- ......   ب- ......   ج- ......   د- ......\n5- ..............................................   أ- ......   ب- ......   ج- ......   د- ......\n6- ..............................................   أ- ......   ب- ......   ج- ......   د- ......\n7- ..............................................   أ- ......   ب- ......   ج- ......   د- ......'),
+                    mq('[b][color=#0f766e]السؤال الثاني: ضع كلمة (صح) أمام العبارة الصحيحة، وكلمة (غلط) أمام العبارة المغلوطة لثلاث من العبارات الآتية: (30 درجة)[/color][/b]\n1- ....................................................\n2- ....................................................\n3- ....................................................\n4- ....................................................'),
+                    mq('[b][color=#0f766e]السؤال الثالث: فسر ثلاثاً من العبارات الآتية تفسيراً علمياً دقيقاً: (30 درجة)[/color][/b]\n1- ....................................................\n2- ....................................................\n3- ....................................................\n4- ....................................................'),
+                    mq('[b][color=#0f766e]السؤال الرابع: أكمل خريطة المفاهيم الآتية: (20 درجة)[/color][/b]\n......................................................................................................'),
+                    mq('[b][color=#0f766e]السؤال الخامس: أجب عن أربعة من الأسئلة الخمسة الآتية: (80 درجة — لكل سؤال 20 درجة)[/color][/b]\n1- ....................................................\n2- ....................................................\n3- ....................................................\n4- ....................................................\n5- ....................................................'),
+                    mq('[b][color=#0f766e]السؤال السادس: حلل النص الآتي ثم أجب عن الأسئلة الآتية: (30 درجة)[/color][/b]\n(النص...)\n1- ............................   2- ............................   3- ............................'),
+                    mq('[b][color=#0f766e]السؤال السابع: ارسم خريطة الجمهورية العربية السورية مسمياً الحدود البرية والبحرية، وثبت عليها مع التسمية ما يأتي: (50 درجة)[/color][/b]\n1- ..................   2- ..................   3- ..................   4- ..................\n[b]— انتهت الأسئلة —[/b]')
+                ]];
+            }
+            if (tplId === 't_bio') {
+                return [[
+                    mq('[b][color=#0f766e]أولاً: اختر الإجابة الصحيحة في كل مما يأتي: (60 درجة — ستة بنود اختيار من متعدد)[/color][/b]\n1- ..............................................   أ- ......   ب- ......   ج- ......   د- ......\n2- ..............................................   أ- ......   ب- ......   ج- ......   د- ......\n3- ..............................................   أ- ......   ب- ......   ج- ......   د- ......\n4- ..............................................   أ- ......   ب- ......   ج- ......   د- ......\n5- ..............................................   أ- ......   ب- ......   ج- ......   د- ......\n6- ..............................................   أ- ......   ب- ......   ج- ......   د- ......'),
+                    mq('[b][color=#0f766e]ثانياً: الرسمة (مسميات أو مسميات وأسئلة على الرسم): (8 درجات)[/color][/b]\n......................................................................................................'),
+                    mq('[b][color=#0f766e]ثالثاً: أجب عن السؤالين الآتيين: (12 درجة)[/color][/b]\n1- اذكر وظيفة واحدة لثلاث فقط مما يأتي: ..........................................................\n2- حدد بدقة موقع ثلاثة فقط مما يأتي: ..............................................................'),
+                    mq('[b][color=#0f766e]رابعاً: أعط تفسيراً علمياً لأربعة فقط مما يأتي: (40 درجة)[/color][/b]\n1- ....................................   2- ....................................\n3- ....................................   4- ....................................   5- ....................................'),
+                    mq('[b][color=#0f766e]خامساً: مخطط أو خارطة مفاهيم أو خط بياني أو جدول: (20 درجة)[/color][/b]\n......................................................................................................'),
+                    mq('[b][color=#0f766e]سادساً: رتب بدقة: (20 درجة)[/color][/b]\n......................................................................................................'),
+                    mq('[b][color=#0f766e]سابعاً: أجب عن اثنتين فقط من المقارنات الثلاث الآتية: (24 درجة)[/color][/b]\n1- ....................................   2- ....................................   3- ....................................'),
+                    mq('[b][color=#0f766e]ثامناً: تفكير ناقد (دراسة حالة أو ربط مفاهيم علمية وظيفية متعددة بين الدروس): (16 درجة)[/color][/b]\n......................................................................................................\n[b]— انتهت الأسئلة —[/b]')
+                ]];
+            }
+            if (tplId === 't_phychem') {
+                return [[
+                    mq('[b][color=#0f766e]أولاً: الفيزياء (100 درجة)[/color][/b]\n[b]السؤال الأول: اختر الإجابة الصحيحة لكل مما يأتي: (20 درجة)[/b]\n1) ..............................................   A- ......   B- ......   C- ......   D- ......\n2) ..............................................   A- ......   B- ......   C- ......   D- ......\n[b]السؤال الثاني: أجب عن سؤالين فقط من الأسئلة الثلاثة الآتية: (40 درجة — لكل سؤال عشرون درجة)[/b]\n1) ....................................................................\n2) ....................................................................\n3) ....................................................................\n[b]السؤال الثالث: حل إحدى المسألتين الآتيتين: (40 درجة)[/b]\nالمسألة الأولى: ....................................................................\nالمسألة الثانية: ....................................................................'),
+                    mq('[b][color=#0f766e]ثانياً: الكيمياء (100 درجة)[/color][/b]\n[b]السؤال الأول: اختر الإجابة الصحيحة لكل مما يأتي: (20 درجة)[/b]\n1) ..............................................   A- ......   B- ......   C- ......   D- ......\n2) ..............................................   A- ......   B- ......   C- ......   D- ......\n[b]السؤال الثاني: أجب عن سؤالين فقط من الأسئلة الثلاثة الآتية: (40 درجة — لكل سؤال عشرون درجة)[/b]\n1) ....................................................................\n2) ....................................................................\n3) ....................................................................\n[b]السؤال الثالث: حل إحدى المسألتين الآتيتين: (40 درجة)[/b]\nالمسألة الأولى: ....................................................................\nالمسألة الثانية: ....................................................................\n[b]— انتهت الأسئلة —[/b]')
+                ]];
+            }
+            if (tplId === 't_isl') {
+                return [[
+                    mq('[b]بسم الله الرحمن الرحيم[/b]\n[b][color=#0f766e]السؤال الأول: التلاوة / 40 درجة /[/color][/b]\nقال الله تعالى: (....................................................................................)\nأولاً- اشرح ما تحته خط أو اشرح المفردات الآتية: ...................................................\nثانياً- استخرج من الآيات السابقة مثالاً تجويدياً واحداً لكل من الأحكام الآتية (مع التعليل): ..............\nثالثاً- أجب عن أحد السؤالين الآتيين:\n1- ما التوجيه الإلهي المستفاد من قوله تعالى: (....................)؟\n2- سؤال مقالي (نوع إعجاز، أو لطيفة من اللطائف، أو درس مستفاد...): ...............................'),
+                    mq('[b][color=#0f766e]السؤال الثاني: التفسير والاستحفاظ / 40 درجة /[/color][/b]\nأولاً- أتمم أحد النصين الآتيين:\n1- من قوله تعالى: (................) إلى قوله تعالى: (................)\n2- من قوله تعالى: (................) إلى قوله تعالى: (................)\nثانياً- أجب عن أحد السؤالين الآتيين:\n1- فسر قوله تعالى: (................................................)\n2- سؤال من قسم الاستحفاظ (عدد، أو عرف، أو معاني مفردات...): .....................................'),
+                    mq('[b][color=#0f766e]السؤال الثالث: الحديث الشريف / 40 درجة /[/color][/b]\nأولاً- اكتب أحد الحديثين الآتيين:\n1- من قوله: [............] إلى قوله: [............]، وسمّ راويه من الصحابة الكرام.\n2- من قوله: [............] إلى قوله: [............]، وسمّ راويه من الصحابة الكرام.\nثانياً- في ضوء دراستك للحديث الشريف (سؤال من درس حديث آخر: حياة راوٍ، معاني مفردات، عرف...): .....'),
+                    mq('[b][color=#0f766e]السؤال الرابع: أجب عن أحد السؤالين الآتيين (البحوث الإسلامية) / 20 درجة /[/color][/b]\n1- سؤال مقالي (اشرح، عرف، اكتب دليلاً...): ......................................................\n2- سؤال مقالي (بيّن، حدد، وضّح...): ..............................................................'),
+                    mq('[b][color=#0f766e]السؤال الخامس: أجب عن الأسئلة الآتية (البحوث الإسلامية) / 60 درجة /[/color][/b]\n1- سؤال مقالي (عدد، علل، وازن، صنف...): ........................................................\n2- سؤال موضوعي (مطابقة بين قائمتين، رتب أحداث...): .............................................\n3- سؤال موضوعي (اختيار من متعدد، صح وغلط، بنود التكميل): ........................................\n[b]— انتهت الأسئلة —[/b]')
+                ]];
+            }
+            if (tplId === 't_chr') {
+                return [[
+                    mq('[b][color=#0f766e]السؤال الأول: "النص الديني" / 40 درجة /[/color][/b]\n1- ما المقصود بـ (......) في النص الديني، أو أعط عنواناً مناسباً للنص الديني. (10 درجات)\n2- استخرج أو فسر أو وضح (......) من النص الديني بحسب الإيمان المسيحي. (10 درجات)\n3- وضح أو بين بنقطتين (......) بحسب الإيمان المسيحي. (20 درجة)'),
+                    mq('[b][color=#0f766e]السؤال الثاني: انقل العبارات الآتية إلى ورقة الإجابة واكتب كلمة (صحيحة) أو (مغلوطة) بجانب كل منها: / 40 درجة /[/color][/b]\n1- "......" في الإيمان المسيحي يعني .......................... (10 درجات)\n2- يحقق المؤمن "......" بوساطة الأعمال الصالحة .............. (10 درجات)\n3- تعد "......" من صفات المؤمن بتعاليم السيد المسيح .......... (10 درجات)\n4- يُعرف "......" في الإيمان المسيحي بأنه .................... (10 درجات)'),
+                    mq('[b][color=#0f766e]السؤال الثالث: اختر الإجابة الصحيحة لكل مما يأتي ثم انقله إلى ورقة الإجابة: / 40 درجة /[/color][/b]\n1- يرتبط سلوك (عيش المؤمن مع الآخر) بحسب قيم وتعاليم السيد المسيح من خلال: (10 درجات)   A. ....  B. ....  C. ....  D. ....\n2- كل العبارات الآتية تشير إلى ...... ما عدا: (10 درجات)   A. ....  B. ....  C. ....  D. ....\n3- يتميز / يتوافق سلوك المؤمن بحسب تعاليم السيد المسيح بأنه: (10 درجات)   A. ....  B. ....  C. ....  D. ....\n4- من الأسس الحقيقية لحياة المؤمن الأخلاقية كل ما يأتي ما عدا: (10 درجات)   A. ....  B. ....  C. ....  D. ....'),
+                    mq('[b][color=#0f766e]السؤال الرابع: أعط تعريفاً أو تعليلاً أو نتيجة أو تفسيراً واحداً لاثنين مما يلي، بحسب الإيمان المسيحي: / 20 درجة /[/color][/b]\n(4 عبارات يختار منها اثنين، لكل واحدة 10 درجات)\n1- ..................   2- ..................   3- ..................   4- ..................'),
+                    mq('[b][color=#0f766e]السؤال الخامس: أجب عن السؤالين الآتيين: / 60 درجة /[/color][/b]\n1- دراسة حالة [........................] (من تعاليم الكنيسة): اكتب مقالة بثلاث نقاط تبين فيها... (30 درجة)\n2- دراسة حالة حياتية سلوكية: ما رأيك كمؤمن أو ما موقفك كمؤمن في ......؟ بيّن ذلك بنقطتين (للرأي 10 درجات، لبيان الرأي 20 درجة). (30 درجة)\n[b]— انتهت الأسئلة —[/b]')
+                ]];
+            }
+
+            // ---------------- BAC SCIENTIFIC ----------------
+            if (tplId === 's_math') {
+                return [
+                    [
+                        mq('[b][color=#0f766e]أولاً: اختر الإجابة الصحيحة لكل مما يأتي: (70 درجة)[/color][/b]\n1- ..............................................   أ- ......   ب- ......   ج- ......   د- ......\n2- ..............................................   أ- ......   ب- ......   ج- ......   د- ......\n3- ..............................................   أ- ......   ب- ......   ج- ......   د- ......\n4- ..............................................   أ- ......   ب- ......   ج- ......   د- ......\n5- ..............................................   أ- ......   ب- ......   ج- ......   د- ......\n6- ..............................................   أ- ......   ب- ......   ج- ......   د- ......\n7- ..............................................   أ- ......   ب- ......   ج- ......   د- ......'),
+                        mq('[b][color=#0f766e]ثانياً: أجب عن ثلاثة أسئلة فقط من الأسئلة الأربعة الآتية: (135 درجة — لكل سؤال 45 درجة)[/color][/b]\n[b]السؤال الأول:[/b] ....................................................................................\n[b]السؤال الثاني:[/b] ....................................................................................\n[b]السؤال الثالث:[/b] ....................................................................................\n[b]السؤال الرابع:[/b] ....................................................................................')
+                    ],
+                    [
+                        mq('[b][color=#0f766e]ثالثاً: حل ثلاثة تمارين فقط من التمارين الأربعة الآتية: (195 درجة — لكل تمرين 65 درجة)[/color][/b]\n[b]التمرين الأول:[/b] ....................................................................................\n[b]التمرين الثاني:[/b] ....................................................................................\n[b]التمرين الثالث:[/b] ....................................................................................\n[b]التمرين الرابع:[/b] ....................................................................................'),
+                        mq('[b][color=#0f766e]رابعاً: حل المسألتين الآتيتين: (200 درجة — لكل مسألة 100 درجة)[/color][/b]\n[b]المسألة الأولى:[/b] ....................................................................................\n......................................................................................................\n[b]المسألة الثانية:[/b] ....................................................................................\n......................................................................................................\n[b]— انتهت الأسئلة —[/b]')
+                    ]
+                ];
+            }
+            if (tplId === 's_phy') {
+                return [
+                    [
+                        mq('[b][color=#0f766e]السؤال الأول: اختر الإجابة الصحيحة لكل مما يأتي وانقلها لورقة إجابتك: (40 درجة)[/color][/b]\n1- ....................................................................................\n2- ....................................................................................\n3- ....................................................................................\n4- ....................................................................................'),
+                        mq('[b][color=#0f766e]السؤال الثاني: أجب عن سؤالين فقط من الأسئلة الثلاثة الآتية: (40 درجة = 2 × 20)[/color][/b]\n1- ....................................................................................\n2- ....................................................................................\n3- ....................................................................................'),
+                        mq('[b][color=#0f766e]السؤال الثالث: أجب عن سؤالين فقط من الأسئلة الثلاثة الآتية: (50 درجة = 2 × 25)[/color][/b]\n1- ....................................................................................\n2- ....................................................................................\n3- ....................................................................................'),
+                        mq('[b][color=#0f766e]السؤال الرابع: أجب عن السؤال الآتي: (30 درجة)[/color][/b]\n......................................................................................................')
+                    ],
+                    [
+                        mq('[b][color=#0f766e]السؤال الخامس: حل المسائل الآتية: (240 درجة)[/color][/b]\n[b]المسألة الأولى:[/b] ....................................................................................\n......................................................................................................\n[b]المسألة الثانية:[/b] ....................................................................................\n......................................................................................................\n[b]المسألة الثالثة:[/b] ....................................................................................\n......................................................................................................\n[b]المسألة الرابعة:[/b] ....................................................................................\n......................................................................................................\n[b]— انتهت الأسئلة —[/b]')
+                    ]
+                ];
+            }
+            if (tplId === 's_chem') {
+                return [[
+                    mq('[b][color=#0f766e]السؤال الأول: اختر الإجابة الصحيحة لكل مما يأتي وانقلها لورقة إجابتك: (30 درجة)[/color][/b]\n1- ....................................................................................\n2- ....................................................................................\n3- ....................................................................................'),
+                    mq('[b][color=#0f766e]السؤال الثاني: أجب عن اثنين فقط من الأسئلة الثلاثة الآتية: (20 درجة: 10 درجات لكل سؤال)[/color][/b]\n1- ....................................................................................\n2- ....................................................................................\n3- ....................................................................................'),
+                    mq('[b][color=#0f766e]السؤال الثالث: أجب عن اثنين فقط من الأسئلة الثلاثة الآتية: (30 درجة: 15 درجة لكل سؤال)[/color][/b]\n1- ....................................................................................\n2- ....................................................................................\n3- ....................................................................................'),
+                    mq('[b][color=#0f766e]السؤال الرابع: حل المسائل الآتية: (120 درجة)[/color][/b]\n[b]المسألة الأولى:[/b] ....................................................................................\n[b]المسألة الثانية:[/b] ....................................................................................\n[b]المسألة الثالثة:[/b] ....................................................................................\n[b]المسألة الرابعة:[/b] ....................................................................................\n[b]— انتهت الأسئلة —[/b]')
+                ]];
+            }
+            if (tplId === 's_bio') {
+                return [[
+                    mq('[b][color=#0f766e]أولاً- اختر الإجابة الصحيحة في كل مما يأتي: (100 درجة — عشرة بنود اختيار من متعدد)[/color][/b]\n1- ...................  2- ...................  3- ...................  4- ...................  5- ...................\n6- ...................  7- ...................  8- ...................  9- ...................  10- ..................'),
+                    mq('[b][color=#0f766e]ثانياً- أجب عن الأسئلة الآتية: (38 درجة)[/color][/b]\n1- الرسمة (مسميات أو مسميات وأسئلة على الرسم): ...................................................\n2- رتب بدقة: .........................................................................................\n3- حدد بدقة موقع كل مما يأتي: ......................................................................\n4- اذكر وظيفة واحدة لكل مما يأتي: ...................................................................'),
+                    mq('[b][color=#0f766e]ثالثاً- أعط تفسيراً علمياً لخمسة فقط مما يأتي: (50 درجة)[/color][/b]\n1- ........................   2- ........................   3- ........................\n4- ........................   5- ........................   6- ........................'),
+                    mq('[b][color=#0f766e]رابعاً- الوراثة (تتضمن مسألة وراثية ومفاهيم علمية): (50 درجة)[/color][/b]\n......................................................................................................'),
+                    mq('[b][color=#0f766e]خامساً- خارطة مفاهيم أو خط بياني أو مخطط أو جدول: (30 درجة)[/color][/b]\n......................................................................................................'),
+                    mq('[b][color=#0f766e]سادساً- أجب عن إحدى المقارنتين الآتيتين: (16 درجة)[/color][/b]\n1- ........................................................   2- ........................................................'),
+                    mq('[b][color=#0f766e]سابعاً- تفكير ناقد (دراسة حالة أو ربط مفاهيم علمية وظيفية متعددة بين الدروس): (16 درجة)[/color][/b]\n......................................................................................................\n[b]— انتهت الأسئلة —[/b]')
+                ]];
+            }
+            if (tplId === 's_ar') {
+                return [
+                    [
+                        mq('[b]قال الشاعر:[/b] (ثلاثة أبيات من الكتاب، وبيتان من خارج الكتاب من القصيدة المدروسة نفسها).', {
+                            type: 'poem',
+                            verses: [
+                                { sadr: '1- ............................................', aja: '............................................' },
+                                { sadr: '2- ............................................', aja: '............................................' },
+                                { sadr: '3- ............................................', aja: '............................................' },
+                                { sadr: '4- ............................................', aja: '............................................' },
+                                { sadr: '5- ............................................', aja: '............................................' }
+                            ]
+                        }),
+                        mq('[b]المفردات الجديدة:[/b] ................................................................................'),
+                        mq('[b][color=#0f766e]أولاً: أ- اختر الإجابة الصحيحة، ثم انقلها إلى ورقة إجابتك فيما يأتي: (60 درجة لكل سؤال 10 درجات)[/color][/b]\n1- معنى كلمة أو تركيب أو مرادف أو ضد أو مفرد أو مثنى أو جمع...   أ- ...  ب- ...  ج- ...  د- ...\n2- الفكرة العامة للنص أو موضوع النص أو موقف الشاعر...   أ- ...  ب- ...  ج- ...  د- ...\n3- فكرة بيت أو مضمون بيت أو أدلة على...   أ- ...  ب- ...  ج- ...  د- ...\n4- فكرة بيت أو مضمون بيت أو مظاهر تشير إلى...   أ- ...  ب- ...  ج- ...  د- ...\n5- فكرة بيت أو مضمون بيت أو جوانب تشير إلى...   أ- ...  ب- ...  ج- ...  د- ...\n6- من سمات المذهب (الاتباعي - الإبداعي) أو الأدب (الوجداني - الاجتماعي)...   أ- ...  ب- ...  ج- ...  د- ...'),
+                        mq('[b]ب- أجب عن الأسئلة الآتية: (45 درجة)[/b]\n1- هات مظاهر أو مؤشرات أو أدلة على معنى أو وضح معنى أو اذكر سبباً ونتيجة: ................... (10 درجات)\n2- هات مظاهر أو مؤشرات أو أدلة على معنى أو وضح معنى أو اذكر سبباً ونتيجة: ................... (10 درجات)\n3- قال الشاعر... وقال الشاعر... وازن بين هذين البيتين من حيث المضمون: .......................... (20 درجة)\n4- استخرج من مضمون البيت (...) قيمة بارزة فيه: ................................................. (5 درجات)'),
+                        mq('[b][color=#0f766e]ثانياً: المستوى الفني: (50 درجة)[/color][/b]\n[b]أ- املأ الفراغ بما يناسبه:[/b]\n1- أفاد استعمال الشاعر (الفعل المضارع/الماضي/الجملة الاسمية...) في البيت (...) الدلالة على... (10 درجات)\n2- الشعور العاطفي الذي تجلى في البيت (...) هو ... ومن أدوات التعبير عنه ... مثل ... (10 درجات)\n[b]ب- أجب عن السؤالين الآتيين:[/b]\n1- هات مصدراً من مصادر الموسيقا الداخلية أو أسلوباً خبرياً وإنشائياً أو المحسن البديعي... (10 درجات)\n2- حلل الصورة الآتية: (...) ثم سمّها، واشرح وظيفة (...) فيها. (20 درجة)')
+                    ],
+                    [
+                        mq('[b][color=#0f766e]ثالثاً: التطبيق وقواعد اللغة والنحو والإملاء: (75 درجة)[/color][/b]\n[b]أ- املأ الفراغ بما يناسبه:[/b]\n1- وزن كلمة (...) هو ... أو مشتق/جامد/علة صرفية/مصدر... (5 درجات)\n2- علل كتابة الهمزة أو التاء أو الألف في كلمة (...): .......................... (5 درجات)\n3- الترتيب الصحيح للكلمات الآتية وفق ورودها في معجم يأخذ بأوائل الكلمات هو: ............ (5 درجات)\n[b]ب- أجب عن الأسئلة الآتية:[/b]\n1- استخرج من البيت (...) ظاهرة نحوية... (10 درجات)\n2- استخرج من البيت (...) ظاهرة نحوية... (10 درجات)\n3- أعرب من النص السابق ما وضع تحته خط إعراب مفردات، وما بين قوسين إعراب جمل. (40 درجة)'),
+                        mq('[b][color=#0f766e]رابعاً: الرواية والمطالعة: (30 درجة)[/color][/b]\nأ- ورد في رواية (...) للكاتب (...) [مقتطف قصير]: اذكر الطريقة التي اتبعها الكاتب في تقديم الشخصية ثم وضحها مع مثال... (10 درجات)\nب- أجب عن سؤالين من الأسئلة الآتية (دروس المطالعة): (20 درجة — لكل سؤال 10 درجات)\n1- ............................   2- ............................   3- ............................'),
+                        mq('[b][color=#0f766e]خامساً: المستوى الإبداعي: (140 درجة)[/color][/b]\n[b]أ- اكتب الموضوع الآتي:[/b] عن إحدى الوحدات المدروسة في الكتاب (ثلاث فكر: اثنتان من فكر الوحدة، وثالثة خارجية مع شاهد خارجي). (100 درجة)\n[b]ب- اكتب في واحد من الموضوعين الآتيين:[/b] (مقالة / تقرير / محضر جلسة / تحرير نص من 3 أبيات). (40 درجة)\n[b]— انتهت الأسئلة —[/b]')
+                    ]
+                ];
+            }
+            if (tplId === 's_en') {
+                return [
+                    [
+                        mq('[b][color=#0f766e]I- Read the following text then do the tasks below: (42 marks)[/color][/b]\n(Text from Student\'s Book or Activity Book)\n[b]- Answer the following questions: (18 marks)[/b]\n1- ..............................   2- ..............................   3- ..............................\n[b]- Find words in the text which mean the following: (12 marks)[/b]\n4- ..............................   5- ..............................\n[b]- Rewrite these sentences about the text to correct the information: (12 marks)[/b]\n6- ..............................   7- ..............................'),
+                        mq('[b][color=#0f766e]II- Read the following text then do the tasks below: (36 marks)[/color][/b]\n[b]- Choose the correct answer A, B, C or D: (24 marks)[/b]\n8- ......................   9- ......................   10- ......................   11- ...................... \n[b]- Complete the following sentences with information from the text: (12 marks)[/b]\n12- ..............................................   13- ..............................................'),
+                        mq('[b][color=#0f766e]III- Choose the correct answer A, B, C or D: (54 marks — 9 items: 14 to 22)[/color][/b]\n14- ...................  15- ...................  16- ...................\n17- ...................  18- ...................  19- ...................\n20- ...................  21- ...................  22- ...................')
+                    ],
+                    [
+                        mq('[b][color=#0f766e]IV- Complete the following sentences/paragraph by filling in each gap with one functional word: (18 marks)[/color][/b]\n23- ......................   24- ......................   25- ......................'),
+                        mq('[b][color=#0f766e]V- Write suitable questions about the underlined words: (24 marks)[/color][/b]\n26- ........................................   27- ........................................   28- ........................................'),
+                        mq('[b][color=#0f766e]VI- Rewrite the following sentences as required in brackets: (32 marks)[/color][/b]\n29- ........................................   30- ........................................\n31- ........................................   32- ........................................'),
+                        mq('[b][color=#0f766e]VII- Correct the verbs in brackets: (18 marks)[/color][/b]\n33- ..............................   34- ..............................   35- ..............................'),
+                        mq('[b][color=#0f766e]VIII- Complete the following sentences using clauses: (12 marks)[/color][/b]\n36- ..............................................   37- ..............................................'),
+                        mq('[b][color=#0f766e]IX- Translation: (14 marks)[/color][/b]\n- Translate into Arabic: 38- ........................................................................\n- Translate into English: 39- ........................................................................'),
+                        mq('[b][color=#0f766e]X- Write a composition of no less than 80 words on ONE of the following topics: (50 marks)[/color][/b]\n1- ........................................................................\n2- ........................................................................\n[b]— End of Exam —[/b]')
+                    ]
+                ];
+            }
+            if (tplId === 's_fr') {
+                return [
+                    [
+                        mq('[b][color=#0f766e]I- Lisez bien le texte suivant puis faites les activités ci-dessous. (120 points)[/color][/b]\n[b]A- Répondez par « Vrai » ou « Faux »: (60 pts)[/b]\n1- ................ (10 pts)  2- ................ (10 pts)  3- ................ (10 pts)\n4- ................ (10 pts)  5- ................ (10 pts)  6- ................ (10 pts)\n[b]B- Faites le bon choix: (20 pts)[/b]\n7- ................ (10 pts)   a- ...  b- ...  c- ...  d- ...\n8- ................ (10 pts)   a- ...  b- ...  c- ...  d- ...\n[b]C- Répondez aux questions suivantes: (40 pts)[/b]\n9- .................................................... (20 pts)\n10- ................................................... (20 pts)'),
+                        mq('[b][color=#0f766e]II- Grammaire et structures de langue: Choisissez la bonne réponse: (80 points — 10 × 8 pts)[/color][/b]\n11- ............... (8 pts)  12- ............... (8 pts)  13- ............... (8 pts)  14- ............... (8 pts)  15- ............... (8 pts)\n16- ............... (8 pts)  17- ............... (8 pts)  18- ............... (8 pts)  19- ............... (8 pts)  20- ............... (8 pts)')
+                    ],
+                    [
+                        mq('[b][color=#0f766e]III- Expression écrite: (100 points)[/color][/b]\n[b]21- Remettez ce texte dans l\'ordre de 1 à 6: (40 pts)[/b]\na- ...................  b- ...................  c- ...................\nd- ...................  e- ...................  f- ...................\n1- .....  2- .....  3- .....  4- .....  5- .....  6- .....\n[b]22- Traitez le sujet suivant: (60 pts)[/b]\n......................................................................................................\n[b]— Fin —[/b]')
+                    ]
+                ];
+            }
+            if (tplId === 's_ru') {
+                return [
+                    [
+                        mq('[b][color=#0f766e]I. Выполните задания к тексту: (70 баллов, за каждый вопрос 10 баллов)[/color][/b]\n(Текст...)\nА. Выберите высказывания, которые соответствуют тексту (1-3): 1. ...  2. ...  3. ...\nБ. Отметьте, верно (✓) или неверно (✗) каждое утверждение (4-7): 4. ...  5. ...  6. ...  7. ...'),
+                        mq('[b][color=#0f766e]II. Выберите нужный вариант: (75 баллов, за каждый вопрос 5 баллов)[/color][/b]\nА. Выберите вид глагола (СВ/НСВ) (8-11): 8. ...  9. ...  10. ...  11. ...\nБ. Выберите правильный вариант (12-22): 12. ... 13. ... 14. ... 15. ... 16. ... 17. ... 18. ... 19. ... 20. ... 21. ... 22. ...')
+                    ],
+                    [
+                        mq('[b][color=#0f766e]III. Выполните следующие задания: (90 баллов, за каждый вопрос 10 баллов)[/color][/b]\nА. Как ты ответишь? 23. ...?   24. ...?   25. ...?\nБ. Как ты спросишь? 26. ...   27. ...   28. ...\nВ. Напишите глаголы в скобках в нужной форме: 29. (...)   30. (...)   31. (...)'),
+                        mq('[b][color=#0f766e]IV. Напишите сочинение на тему: (65 баллов)[/color][/b]\n"....тема сочинения...." (не менее 10 предложений)\n[b]— انتهت الأسئلة —[/b]')
+                    ]
+                ];
+            }
+            if (tplId === 's_isl' || tplId === 'l_isl') {
+                return [[
+                    mq('[b]بسم الله الرحمن الرحيم[/b]\n[b][color=#0f766e]السؤال الأول: التلاوة / 40 درجة /[/color][/b]\nقال الله تعالى: (....................................................................................)\n1- اشرح ما تحته خط أو اشرح المفردات الآتية (ممكن من مفردات ابحث بنفسك): ...........................\n2- استخرج من الآيات السابقة مثالاً تجويدياً واحداً لكل من الأحكام الآتية (مع التعليل): ..............\n3- ما التوجيه الإلهي المستفاد من قوله تعالى: (........)؟ (أو نوع إعجاز، أو لطيفة، أو درس مستفاد).'),
+                    mq('[b][color=#0f766e]السؤال الثاني: التفسير والاستحفاظ / 40 درجة /[/color][/b]\n1- اكتب من قوله تعالى: (................) إلى قوله تعالى: (................)\n2- فسر قوله تعالى: (................) (أو معاني مفردات، أو عرف، أو أي سؤال آخر من قسم التفسير والاستحفاظ).'),
+                    mq('[b][color=#0f766e]السؤال الثالث: الحديث الشريف / 40 درجة /[/color][/b]\n1- اكتب من قوله: [............] إلى قوله: [............]، وسمّ راويه من الصحابة الكرام.\n2- في ضوء دراستك للحديث الشريف (سؤال من درس حديث آخر: حياة راوٍ، معاني مفردات، عرف...): .....'),
+                    mq('[b][color=#0f766e]السؤال الرابع: أجب عن أحد السؤالين الآتيين (البحوث الإسلامية) / 20 درجة /[/color][/b]\n1- سؤال مقالي (اشرح، عرف، اكتب دليلاً...): ......................................................\n2- سؤال مقالي (بيّن، حدد، وضّح...): ..............................................................'),
+                    mq('[b][color=#0f766e]السؤال الخامس: أجب عن الأسئلة الآتية (البحوث الإسلامية) / 60 درجة /[/color][/b]\n1- سؤال مقالي (عدد، علل، وازن، صنف، مسألة تطبيقية من نظام الأسرة أو النظام المالي...): ............\n2- سؤال موضوعي (مطابقة بين قائمتين، رتب أحداث...): .............................................\n3- سؤال موضوعي (اختيار من متعدد، صح وغلط، بنود التكميل): ........................................\n[b]— انتهت الأسئلة —[/b]')
+                ]];
+            }
+            if (tplId === 's_chr' || tplId === 'l_chr') {
+                return [[
+                    mq('[b][color=#0f766e]السؤال الأول: "النص الديني" / 40 درجة /[/color][/b]\n1- ما المقصود بـ (......) في النص الديني، أو أعط عنواناً مناسباً للنص الديني. (10 درجات)\n2- استخرج أو فسر أو وضح (......) من النص الديني بحسب الإيمان المسيحي. (10 درجات)\n3- وضح أو بين بنقطتين (......) بحسب الإيمان المسيحي. (20 درجة)'),
+                    mq('[b][color=#0f766e]السؤال الثاني: انقل العبارات الآتية إلى ورقة الإجابة واكتب كلمة (صحيحة) أو (مغلوطة) بجانب كل منها: / 40 درجة /[/color][/b]\n1- "......" في الإيمان المسيحي يعني .......................... (10 درجات)\n2- يحقق المؤمن "......" بوساطة الأعمال الصالحة .............. (10 درجات)\n3- تعد "......" من صفات المؤمن بتعاليم السيد المسيح .......... (10 درجات)\n4- يُعرف "......" في الإيمان المسيحي بأنه .................... (10 درجات)'),
+                    mq('[b][color=#0f766e]السؤال الثالث: أعط تعريفاً أو تعليلاً أو نتيجة أو خاصة أو تفسيراً واحداً لكل مما يلي بحسب الإيمان المسيحي: / 40 درجة /[/color][/b]\n(4 عبارات لكل واحدة منها 10 درجات)\n1- ..................   2- ..................   3- ..................   4- ..................'),
+                    mq('[b][color=#0f766e]السؤال الرابع: اختر الإجابة الصحيحة لكل مما يأتي ثم انقله إلى ورقة الإجابة: / 20 درجة /[/color][/b]\n1- يرتبط سلوك (عيش المؤمن مع الآخر) بحسب قيم وتعاليم السيد المسيح من خلال: (10 درجات)   A. ....  B. ....  C. ....  D. ....\n2- كل العبارات الآتية تشير إلى ...... ما عدا: (10 درجات)   A. ....  B. ....  C. ....  D. ....'),
+                    mq('[b][color=#0f766e]السؤال الخامس: أجب عن السؤالين الآتيين: / 60 درجة /[/color][/b]\n1- دراسة حالة [........................] (من تعاليم الكنيسة): اكتب مقالة بثلاث نقاط تبين فيها... (30 درجة)\n2- دراسة حالة حياتية سلوكية: ما رأيك كمؤمن أو ما موقفك كمؤمن في ......؟ بيّن ذلك بنقطتين (للرأي 10 درجات، لبيان الرأي 20 درجة). (30 درجة)\n[b]— انتهت الأسئلة —[/b]')
+                ]];
+            }
+
+            // ---------------- BAC LITERARY ----------------
+            if (tplId === 'l_ar') {
+                return [
+                    [
+                        mq('[b]قال الشاعر:[/b] (ثلاثة أبيات من الكتاب، وبيتان من خارج الكتاب من القصيدة المدروسة نفسها).', {
+                            type: 'poem',
+                            verses: [
+                                { sadr: '1- ............................................', aja: '............................................' },
+                                { sadr: '2- ............................................', aja: '............................................' },
+                                { sadr: '3- ............................................', aja: '............................................' },
+                                { sadr: '4- ............................................', aja: '............................................' },
+                                { sadr: '5- ............................................', aja: '............................................' }
+                            ]
+                        }),
+                        mq('[b]المفردات الجديدة:[/b] ................................................................................'),
+                        mq('[b][color=#0f766e]أولاً: أ- اختر الإجابة الصحيحة، ثم انقلها إلى ورقة إجابتك فيما يأتي: (80 درجة لكل سؤال 10 درجات)[/color][/b]\n1- معنى كلمة أو تركيب أو مرادف أو ضد...   أ- ...  ب- ...  ج- ...  د- ...\n2- معنى كلمة أو تركيب أو مرادف أو ضد...   أ- ...  ب- ...  ج- ...  د- ...\n3- الفكرة العامة للنص أو موضوع النص أو موقف الشاعر...   أ- ...  ب- ...  ج- ...  د- ...\n4- الفكرة الرئيسة للمقطع... أو بدا الشاعر في المقطع...   أ- ...  ب- ...  ج- ...  د- ...\n5- فكرة بيت أو مضمون بيت أو أدلة على...   أ- ...  ب- ...  ج- ...  د- ...\n6- فكرة بيت أو مضمون بيت أو مظاهر تشير إلى...   أ- ...  ب- ...  ج- ...  د- ...\n7- فكرة بيت أو مضمون بيت أو جوانب تشير إلى...   أ- ...  ب- ...  ج- ...  د- ...\n8- من سمات المذهب (الاتباعي - الإبداعي) أو الأدب (الوجداني - الاجتماعي)...   أ- ...  ب- ...  ج- ...  د- ...'),
+                        mq('[b]ب- أجب عن الأسئلة الآتية: (65 درجة)[/b]\n1- هات مظاهر أو مؤشرات أو أدلة على معنى... (10 درجات)\n2- هات مظاهر أو مؤشرات أو أدلة على معنى... (10 درجات)\n3- قال الشاعر... وقال الشاعر... وازن بين هذين البيتين من حيث المضمون. (20 درجة)\n4- اشرح معنى البيت (...) شرحاً وافياً. (20 درجة)\n5- استخرج من مضمون البيت (...) قيمة بارزة فيه. (5 درجات)'),
+                        mq('[b][color=#0f766e]ثانياً: المستوى الفني: (70 درجة)[/color][/b]\nأ- املأ الفراغ: 1- أفاد استعمال الشاعر... (10 درجات) | 2- المحسن البديعي أو الأسلوب الخبري/الإنشائي... (10 درجات) | 3- الشعور العاطفي وأدواته... (10 درجات)\nب- أجب عن السؤالين: 1- مصدر من مصادر الموسيقا الداخلية أو تحويل الأسلوب... (10 درجات) | 2- حلل الصورة الآتية (...) ثم سمّها واشرح وظيفتها. (30 درجة)')
+                    ],
+                    [
+                        mq('[b][color=#0f766e]ثالثاً: التطبيق وقواعد اللغة والنحو والإملاء: (150 درجة)[/color][/b]\nأ- املأ الفراغ: 1- وزن/مشتق/جامد/علة صرفية/مصدر (10 درجات) | 2- علل كتابة الهمزة/التاء/الألف (10 درجات) | 3- الترتيب المعجمي لثلاث كلمات (10 درجات)\nب- أجب عن الأسئلة الآتية:\n1- ظاهرة نحوية (10 درجات) | 2- ظاهرة نحوية (10 درجات) | 3- ظاهرة نحوية (10 درجات)\n4- أعرب من النص السابق ما وضع تحته خط إعراب مفردات، وما بين قوسين إعراب جمل. (60 درجة)\n5- قطّع عروضياً الشطر الآتي: (...) ثم سمّ بحره. (30 درجة)'),
+                        mq('[b][color=#0f766e]رابعاً: المنهج النقدي والرواية والمطالعة: (55 درجة)[/color][/b]\nأ- قال الشاعر (ثلاثة أبيات من الكتاب): شكّل معجماً لغوياً لـ (...) ثم ادرس تمثيل ذلك المعجم لمكنونات اللاشعور لديه. (20 درجة)\nب- ورد في رواية (...) للكاتب (...) [مقتطف قصير]: اذكر الطريقة في تقديم الشخصية ووضحها بمثال. (15 درجة)\nج- أجب عن سؤالين من أسئلة المطالعة الآتية: (20 درجة — لكل سؤال 10 درجات)   1- ......   2- ......   3- ......'),
+                        mq('[b][color=#0f766e]خامساً: المستوى الإبداعي: (180 درجة)[/color][/b]\nأ- اكتب الموضوع الآتي عن إحدى الوحدات المدروسة في الكتاب (أربع فكر: ثلاث من فكر الوحدة، ورابعة خارجية مع شاهد خارجي). (120 درجة)\nب- اكتب في واحد من الموضوعين الآتيين (مقالة / تقرير / محضر جلسة / تحرير نص من 3 أبيات). (60 درجة)\n[b]— انتهت الأسئلة —[/b]')
+                    ]
+                ];
+            }
+            if (tplId === 'l_phil') {
+                return [[
+                    mq('[b][color=#0f766e]أولاً: أجب عن الأسئلة الآتية: (120 درجة)[/color][/b]\n1) اختر الجواب الصحيح مما يأتي، وانقله إلى ورقة إجابتك (6 أسئلة × 10 درجات = 60 درجة):\n    1- .........  2- .........  3- .........  4- .........  5- .........  6- .........\n2) انقل الجمل الآتية واكتب كلمة (صحيحة) أو (مغلوطة) (4 جمل × 10 درجات = 40 درجة):\n    1- .................   2- .................   3- .................   4- .................\n3) حدد معنى المصطلحين الآتيين (أو انسب إلى / صل بين) (20 درجة — لكل مصطلح 10 درجات):\n    1- ............................   2- ............................'),
+                    mq('[b][color=#0f766e]ثانياً: أجب عن ثلاثة من الأسئلة الآتية: (60 درجة — لكل سؤال 20 درجة)[/color][/b]\n1) علل / فسر .........................   2) علل / فسر .........................\n3) علل / فسر .........................   4) علل / فسر .........................'),
+                    mq('[b][color=#0f766e]ثالثاً: أجب عن السؤالين الآتيين: (40 درجة — لكل سؤال 20 درجة)[/color][/b]\n1) وازن بين (أو طابق بين) ............................................................\n2) قارن (أو ميّز بين / قابل بين) ......................................................'),
+                    mq('[b][color=#0f766e]رابعاً: أجب عن أحد السؤالين الآتيين: (40 درجة لأحد السؤالين)[/color][/b]\n1) ابحث في (أو وضح) ........................   2) اشرح (أو تحدث / ضع تصوراً عن) ........................'),
+                    mq('[b][color=#0f766e]خامساً: اقرأ النص أو المقطع الآتي ثم أجب عن الأسئلة الواردة: (60 درجة)[/color][/b]\n(النص أو المقطع...)\n1) حدد الإشكالية أو الفكرة الجوهرية أو ضع عنواناً للنص. (20 درجة)\n2) بيّن / تحدث / استخلص فكرتين فرعيتين / وضح... (20 درجة)\n3) ركب مقطعاً فكرياً (فكرتان في 3 أسطر) أو قدّم مثالين واقعيين / اذكر / عرف / صغ. (20 درجة)'),
+                    mq('[b][color=#0f766e]سادساً: اكتب في أحد الموضوعين الآتيين: (80 درجة)[/color][/b]\n(ناقش / عالج مشكلة / قدم رؤية حول / قارن بين...)\n[b]العناصر المطلوبة:[/b] المقدمة (5 درجات) • الصلب (60 درجة) • النتيجة (5 درجات) • الرأي الشخصي المعلل (10 درجات).\n[b]— انتهت الأسئلة —[/b]')
+                ]];
+            }
+            if (tplId === 'l_hist') {
+                return [[
+                    mq('[b][color=#0f766e]السؤال الأول: أجب عن الأسئلة الآتية: (100 درجة: الأول 20 د، الثاني 20 د، الثالث 20 د، الرابع 40 د)[/color][/b]\n1- اختر الإجابة الصحيحة وانقلها إلى ورقة إجابتك (20 د): أ- ...  ب- ...  ج- ...  د- ...\n2- ضع كلمة (صح) أمام العبارة الصحيحة و(غلط) أمام المغلوطة (20 د): أ- ...  ب- ...  ج- ...  د- ...\n3- رتب الأحداث التاريخية الآتية حسب تسلسلها الزمني بدءاً من الأقدم (20 د): أ- ...  ب- ...  ج- ...  د- ...\n4- علل اثنين فقط مما يأتي (40 د): أ- ...  ب- ...  ج- ...  د- ...'),
+                    mq('[b][color=#0f766e]السؤال الثاني: أجب عن سؤالين اثنين فقط مما يأتي: (60 درجة — لكل سؤال 30 د)[/color][/b]\n1- عدد .... إلخ\n2- اشرح أو تحدث ....\n3- ما بنود أو ما توصيات أو ما نتائج ....؟'),
+                    mq('[b][color=#0f766e]السؤال الثالث: أجب عن الأسئلة الآتية: (80 درجة: الأول 30 د، الثاني 20 د، الثالث 30 د)[/color][/b]\n1- صنف في جدول: .................................................................... (30 د)\n2- ماذا نستنتج؟ ..................................................................... (20 د)\n3- وازن أو قارن في جدول أو ما أوجه الشبه أو أوجه الاختلاف: .......................... (30 د)'),
+                    mq('[b][color=#0f766e]السؤال الرابع: من خلال دراستك لبحث (................) أجب عن الأسئلة الآتية: (60 درجة — لكل سؤال 20 د)[/color][/b]\n1- عدد أو ما مضمون .... إلخ\n2- ما أسباب أو ما بنود أو ماذا يتضمن أو ما نتائج أو ما هدف أو ما إجراءات أو ما موقف ....\n3- انقل الأرقام الواردة في الخريطة المجاورة أو الشكل المجاور واكتب ما يشير أو يرمز إليه كل رقم.\n[b]— انتهت الأسئلة —[/b]')
+                ]];
+            }
+            if (tplId === 'l_geo') {
+                return [[
+                    mq('[b][color=#0f766e]أولاً: اختر الإجابة الصحيحة لكل مما يأتي، ثم انقلها إلى ورقة إجابتك: (60 درجة)[/color][/b]\n1- .......................  أ- ...  ب- ...  ج- ...  د- ...\n2- .......................  أ- ...  ب- ...  ج- ...  د- ...\n3- .......................  أ- ...  ب- ...  ج- ...  د- ...\n4- .......................  أ- ...  ب- ...  ج- ...  د- ...\n5- .......................  أ- ...  ب- ...  ج- ...  د- ...\n6- .......................  أ- ...  ب- ...  ج- ...  د- ...'),
+                    mq('[b][color=#0f766e]ثانياً: ضع كلمة (صح) أمام العبارة الصحيحة، وكلمة (غلط) أمام العبارة المغلوطة: (20 درجة)[/color][/b]\nأ- .........................   ب- .........................   ج- .........................'),
+                    mq('[b][color=#0f766e]ثالثاً: فسر ثلاث عبارات فقط من العبارات الآتية تفسيراً علمياً دقيقاً: (30 درجة)[/color][/b]\nأ- .........................   ب- .........................   ج- .........................   د- .........................'),
+                    mq('[b][color=#0f766e]رابعاً: أجب عن أربعة أسئلة فقط من الأسئلة الآتية: (80 درجة — لكل سؤال 20 درجة)[/color][/b]\n1- ...................  2- ...................  3- ...................  4- ...................  5- ...................'),
+                    mq('[b][color=#0f766e]خامساً: دقق في الشكل أو الخريطة (جزء من الوطن العربي) أو الجدول أو المخطط البياني ثم أجب (من 2 إلى 4 أسئلة): (30 درجة)[/color][/b]\n......................................................................................................'),
+                    mq('[b][color=#0f766e]سادساً: حلل النص الآتي ثم أجب عن الأسئلة الآتية (من 3 إلى 4 أسئلة): (30 درجة)[/color][/b]\n......................................................................................................'),
+                    mq('[b][color=#0f766e]سابعاً: ارسم خريطة الجمهورية العربية السورية مسمياً الحدود البرية والبحرية، وثبت عليها مع التسمية ما يأتي: (50 درجة)[/color][/b]\n1- ..................   2- ..................   3- ..................   4- ..................\n[b]— انتهت الأسئلة —[/b]')
+                ]];
+            }
+            if (tplId === 'l_en') {
+                return [
+                    [
+                        mq('[b][color=#0f766e]I- Read the following text then do the tasks below: (53 marks)[/color][/b]\n- Answer the following questions: (21 marks)  1- ..........  2- ..........  3- ..........\n- Find words in the text which mean the following: (18 marks)  4- ..........  5- ..........  6- ..........\n- Rewrite these sentences about the text to correct the information: (14 marks)  7- ..........  8- ..........'),
+                        mq('[b][color=#0f766e]II- Read the following text then do the tasks below: (49 marks)[/color][/b]\n- Choose the correct answer A, B, C or D: (35 marks)  9- ......  10- ......  11- ......  12- ......  13- ......\n- Complete the following sentences with information from the text: (14 marks)  14- ..........  15- ..........'),
+                        mq('[b][color=#0f766e]III- Choose the correct answer A, B, C or D: (70 marks — 10 items: 16 to 25)[/color][/b]\n16- ........  17- ........  18- ........  19- ........  20- ........\n21- ........  22- ........  23- ........  24- ........  25- ........')
+                    ],
+                    [
+                        mq('[b][color=#0f766e]IV- Complete with one functional word: (28 marks)[/color][/b]  26- .....  27- .....  28- .....  29- .....'),
+                        mq('[b][color=#0f766e]V- Write suitable questions about the underlined words: (40 marks)[/color][/b]\n30- ......................  31- ......................  32- ......................  33- ......................'),
+                        mq('[b][color=#0f766e]VI- Rewrite the following sentences as required in brackets: (40 marks)[/color][/b]\n34- ......................  35- ......................  36- ......................  37- ......................'),
+                        mq('[b][color=#0f766e]VII- Correct the verbs in brackets: (28 marks)[/color][/b]  38- .....  39- .....  40- .....  41- .....'),
+                        mq('[b][color=#0f766e]VIII- Complete the following sentences using clauses: (16 marks)[/color][/b]  42- ....................  43- ....................'),
+                        mq('[b][color=#0f766e]IX- Translation: (16 marks)[/color][/b]\n- Into Arabic: 44- ....................................  |  - Into English: 45- ....................................'),
+                        mq('[b][color=#0f766e]X- Write a composition of no less than 80 words on ONE of the following topics: (60 marks)[/color][/b]\n1- ....................................................  2- ....................................................\n[b]— End of Exam —[/b]')
+                    ]
+                ];
+            }
+            if (tplId === 'l_fr') {
+                return [
+                    [
+                        mq('[b][color=#0f766e]I-1- Compréhension écrite: Lisez bien le texte suivant puis faites les activités ci-dessous. (120 points)[/color][/b]\nA- Vrai / Faux (60 pts): 1- ....  2- ....  3- ....  4- ....  5- ....  6- .... (10 pts chacun)\nB- Faites le bon choix (20 pts): 7- .... (10 pts)  8- .... (10 pts)\nC- Répondez aux questions suivantes (40 pts): 9- .... (20 pts)  10- .... (20 pts)'),
+                        mq('[b][color=#0f766e]I-2- Annexe littéraire: Lisez bien le texte suivant puis faites le bon choix: (100 points — 5 × 20 pts)[/color][/b]\n11- ...... (20 pts)  12- ...... (20 pts)  13- ...... (20 pts)  14- ...... (20 pts)  15- ...... (20 pts)'),
+                        mq('[b][color=#0f766e]II- Grammaire et structures de langue: Choisissez la bonne réponse: (80 points — 10 × 8 pts)[/color][/b]\n16- ...  17- ...  18- ...  19- ...  20- ...  21- ...  22- ...  23- ...  24- ...  25- ... (8 pts chacun)')
+                    ],
+                    [
+                        mq('[b][color=#0f766e]III- Expression écrite: (100 points)[/color][/b]\n26- Remettez ce texte dans l\'ordre de 1 à 6 (40 pts): a- ... b- ... c- ... d- ... e- ... f- ...\n27- Traitez le sujet suivant (60 pts): ....................................................................\n[b]— Fin —[/b]')
+                    ]
+                ];
+            }
+            if (tplId === 'l_ru') {
+                return [
+                    [
+                        mq('[b][color=#0f766e]I. Выполните задания к тексту: (120 баллов, за каждый вопрос 15 баллов)[/color][/b]\nА. Выберите высказывания, соответствующие тексту (1-4): 1. ...  2. ...  3. ...  4. ...\nБ. Верно (✓) или неверно (✗) (5-8): 5. ...  6. ...  7. ...  8. ...'),
+                        mq('[b][color=#0f766e]II. Выберите нужный вариант: (80 баллов, за каждый вопрос 5 баллов)[/color][/b]\nА. Вид глагола (СВ/НСВ) (9-14): 9. ... 10. ... 11. ... 12. ... 13. ... 14. ...\nБ. Правильный вариант (15-24): 15. ... 16. ... 17. ... 18. ... 19. ... 20. ... 21. ... 22. ... 23. ... 24. ...')
+                    ],
+                    [
+                        mq('[b][color=#0f766e]III. Выполните следующие задания: (120 баллов, за каждый вопрос 10 баллов)[/color][/b]\nА. Как ты ответишь? (25-27) | Б. Как ты спросишь? (28-30)\nВ. Глаголы в скобках (31-33) | Г. Составьте предложение (34-36)'),
+                        mq('[b][color=#0f766e]IV. Напишите сочинение на тему: (80 баллов)[/color][/b]\n"....тема сочинения...." (не менее 10 предложений)\n[b]— انتهت الأسئلة —[/b]')
+                    ]
+                ];
+            }
+            return [[mq('قالب وزاري جاهز للتعديل...')]];
+        }
+
+        function applyMinisterialTemplate(trackId, tplId) {
+            const track = MINISTERIAL_CATALOG[trackId];
+            const item = track?.items.find(x => x.id === tplId);
+            if (!track || !item) return;
+
+            state.header.isMinisterial = true;
+            state.header.subTitle = 'مدرسة مرمرة الخاصة';
+            state.header.subject = item.subject;
+            state.header.examTitle = `النموذج الاسترشادي للاختبار النهائي لمادة ${item.subject}`;
+            state.header.grade = track.label;
+            state.header.academicYear = '2026 - 2027م';
+            state.header.duration = item.duration;
+            state.header.totalMarks = item.totalMarks;
+            state.layout.direction = item.dir || 'rtl';
+            state.layout.columns = 1;
+            state.layout.questionSpacing = 6;
+
+            const pagesQuestions = buildMinisterialPages(tplId);
+            state.pages = pagesQuestions.map((qs, idx) => ({
+                id: Date.now() + idx,
+                drawings: [],
+                questions: qs
+            }));
+
+            syncHeaderInputsFromState();
+            renderPages();
+            closeMinisterialModal();
+            showToast(`تم فتح القالب الوزاري لمادة ${item.subject} (${item.totalMarks}) جاهزاً للكتابة!`);
+        }
+
     </script>
 
 </body>

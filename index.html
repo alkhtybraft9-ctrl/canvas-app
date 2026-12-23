@@ -4623,7 +4623,7 @@
             <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
                 <h3 class="font-extrabold text-sm text-navy-900 flex items-center gap-2">
                     <i class="fa-solid fa-file-word text-blue-700 text-lg"></i>
-                    تصدير مستند Word رسمي (.docx)
+                    تصدير مستند Word رسمي (.docx) <span class="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-extrabold">الإصدار v23</span>
                 </h3>
                 <button type="button" onclick="closeWordExportModal()" class="text-slate-400 hover:text-slate-700">
                     <i class="fa-solid fa-xmark text-lg"></i>
@@ -4766,7 +4766,7 @@
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 const swCode = `
-                    const CACHE_NAME = 'marmara-exam-v22';
+                    const CACHE_NAME = 'marmara-exam-v23';
                     self.addEventListener('install', (e) => { e.waitUntil(self.skipWaiting()); });
                     self.addEventListener('activate', (e) => {
                         e.waitUntil(

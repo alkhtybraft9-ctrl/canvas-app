@@ -2099,11 +2099,24 @@
             margin: 0 !important;
             padding: 0 !important;
         }
+        body.pdf-capturing .a4-page {
+            border: none !important;
+            box-shadow: none !important;
+            margin: 0 !important;
+            width: 210mm !important;
+            min-width: 210mm !important;
+            max-width: 210mm !important;
+        }
         body.pdf-capturing .edu-widget {
             border-color: transparent !important;
             background: transparent !important;
             margin: 4px 0 6px 0 !important;
             padding: 2px 0 !important;
+        }
+        body.pdf-capturing .q-text-editable:focus,
+        body.pdf-capturing .min-block-editable:focus {
+            background: transparent !important;
+            box-shadow: none !important;
         }
         @media print {
             .a4-page,
@@ -4644,7 +4657,7 @@
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 const swCode = `
-                    const CACHE_NAME = 'marmara-exam-v18';
+                    const CACHE_NAME = 'marmara-exam-v19';
                     self.addEventListener('install', (e) => { e.waitUntil(self.skipWaiting()); });
                     self.addEventListener('activate', (e) => {
                         e.waitUntil(
@@ -5049,6 +5062,19 @@
                     btnEl.classList.add('bg-slate-100', 'text-slate-600', 'border-slate-300');
                     btnEl.classList.remove('bg-turquoise-50', 'text-turquoise-700', 'border-turquoise-200');
                 }
+            },
+            getCurrentMargins: function() {
+                const readVal = (id, def) => {
+                    const el = document.getElementById(id);
+                    const n = el ? parseFloat(el.value) : NaN;
+                    return !isNaN(n) && n >= 2 && n <= 50 ? n : def;
+                };
+                return {
+                    top: readVal('exam-margin-top', 12),
+                    bottom: readVal('exam-margin-bottom', 12),
+                    right: readVal('exam-margin-right', 15),
+                    left: readVal('exam-margin-left', 15)
+                };
             },
             applyPreset: function(val) { this.setValues(val, val, val, val); }
         };
@@ -8847,7 +8873,9 @@ OUTPUT ONLY A VALID JSON matching this schema:
 
         function exportExamProject() {
             if (!state || !state.pages || state.pages.length === 0) { showToast('لا يوجد محتوى لحفظه!', 'warning'); return; }
-            const projectData = { version: "2.1", date: new Date().toISOString(), state: state };
+            const currentMargins = window.ExamMarginManager ? ExamMarginManager.getCurrentMargins() : { top: 12, bottom: 12, right: 15, left: 15 };
+            state.margins = currentMargins;
+            const projectData = { version: "2.1", date: new Date().toISOString(), margins: currentMargins, state: state };
             const blob = new Blob([JSON.stringify(projectData, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -8870,6 +8898,16 @@ OUTPUT ONLY A VALID JSON matching this schema:
                         if (state.header) {
                             state.header.schoolName = FIXED_SCHOOL_NAME;
                             if (!state.header.logoUrl) state.header.logoUrl = DEFAULT_MARMARA_LOGO;
+                        }
+                        const loadedMargins = data.margins || (state && state.margins);
+                        if (loadedMargins && window.ExamMarginManager) {
+                            ExamMarginManager.setValues(
+                                loadedMargins.top ?? 12,
+                                loadedMargins.bottom ?? 12,
+                                loadedMargins.right ?? 15,
+                                loadedMargins.left ?? 15,
+                                true
+                            );
                         }
                         initHeaderInputs();
                         syncUIWithState();
@@ -8947,6 +8985,107 @@ OUTPUT ONLY A VALID JSON matching this schema:
             });
         }
 
+        function computeSmartA4PageSlices(pageEl, pxPerMm, a4HeightPx, padTopPx, padBottomPx) {
+            const totalH = Math.ceil(pageEl.scrollHeight || pageEl.offsetHeight || a4HeightPx);
+            const usableH = Math.max(200, a4HeightPx - padTopPx - padBottomPx);
+
+            // Find true bottom of visible content (avoid generating empty trailing pages due to min-height or padding)
+            const pageRect = pageEl.getBoundingClientRect();
+            const pageTop = pageRect.top;
+            let contentBottom = 0;
+
+            const primaryBlocks = [];
+            const fineBlocks = [];
+
+            const qItems = Array.from(pageEl.querySelectorAll('.question-item'));
+            qItems.forEach((el) => {
+                const r = el.getBoundingClientRect();
+                if (r.height > 1) {
+                    const top = Math.max(0, r.top - pageTop);
+                    const bottom = Math.max(top, r.bottom - pageTop);
+                    primaryBlocks.push({ top, bottom, height: bottom - top });
+                    if (bottom > contentBottom) contentBottom = bottom;
+                }
+            });
+
+            // Collect finer sub-blocks inside very tall question items so we break cleanly between rows/paragraphs
+            const fineSelectors = '.min-row, .min-box, .min-box-dashed, .min-mcq-tbl tr, .min-poem-tbl tr, .min-match-tbl tr, .edu-widget, .img-resize-wrapper, .min-block-editable > div, .q-text-editable > div';
+            Array.from(pageEl.querySelectorAll(fineSelectors)).forEach((el) => {
+                const r = el.getBoundingClientRect();
+                if (r.height > 2 && r.height < usableH * 0.95) {
+                    const top = Math.max(0, r.top - pageTop);
+                    const bottom = Math.max(top, r.bottom - pageTop);
+                    fineBlocks.push({ top, bottom, height: bottom - top });
+                }
+            });
+
+            // Include header / direct children when measuring true content bottom
+            Array.from(pageEl.children).forEach((child) => {
+                if (child.tagName && child.tagName.toLowerCase() === 'svg') return;
+                if (child.classList && child.classList.contains('min-page-watermark')) return;
+                const r = child.getBoundingClientRect();
+                if (r.height > 1) {
+                    const bottom = r.bottom - pageTop;
+                    if (bottom > contentBottom) contentBottom = bottom;
+                }
+            });
+
+            const effectiveBottom = contentBottom > 0 ? Math.min(totalH, Math.ceil(contentBottom + 6)) : totalH;
+
+            // Single A4 page (with small 4px rounding tolerance)
+            if (effectiveBottom <= a4HeightPx - padBottomPx + 6 && totalH <= a4HeightPx + 12) {
+                return [{ startY: 0, endY: Math.min(totalH, a4HeightPx), isFirstSlice: true }];
+            }
+
+            primaryBlocks.sort((a, b) => a.top - b.top);
+            fineBlocks.sort((a, b) => a.top - b.top);
+
+            const slices = [];
+            let currentY = 0;
+            let guard = 0;
+
+            while (currentY < effectiveBottom - 4 && guard < 30) {
+                guard++;
+                const isFirst = slices.length === 0;
+                // Slice 0 already includes pageEl's padding-top at y=0; continuation slices start at destY = marginTopMm
+                const maxEndY = isFirst ? (a4HeightPx - padBottomPx) : (currentY + usableH);
+
+                if (effectiveBottom <= maxEndY + 2) {
+                    const finalEnd = Math.min(totalH, Math.max(effectiveBottom, Math.min(totalH, maxEndY)));
+                    slices.push({ startY: currentY, endY: Math.min(finalEnd, isFirst ? a4HeightPx : currentY + usableH), isFirstSlice: isFirst });
+                    break;
+                }
+
+                let cutY = maxEndY;
+                const minProgressY = currentY + Math.min(80, usableH * 0.2);
+
+                // 1. Prefer breaking cleanly BEFORE a .question-item that would otherwise be split
+                const straddlingPrimary = primaryBlocks.filter(b => b.top < maxEndY && b.bottom > maxEndY);
+                if (straddlingPrimary.length > 0) {
+                    const earliestTop = Math.min(...straddlingPrimary.map(b => b.top));
+                    if (earliestTop > minProgressY) {
+                        cutY = Math.max(currentY + 10, earliestTop - 3);
+                    } else {
+                        // A single question is taller than the remaining page height; try breaking at a clean sub-block
+                        const straddlingFine = fineBlocks.filter(b => b.top < maxEndY && b.bottom > maxEndY && b.top > minProgressY);
+                        if (straddlingFine.length > 0) {
+                            const fineTop = Math.min(...straddlingFine.map(b => b.top));
+                            cutY = Math.max(currentY + 10, fineTop - 2);
+                        }
+                    }
+                }
+
+                if (cutY <= currentY + 10) {
+                    cutY = Math.min(effectiveBottom, maxEndY);
+                }
+
+                slices.push({ startY: currentY, endY: cutY, isFirstSlice: isFirst });
+                currentY = cutY;
+            }
+
+            return slices.length > 0 ? slices : [{ startY: 0, endY: Math.min(totalH, a4HeightPx), isFirstSlice: true }];
+        }
+
         async function exportToPDF() {
             const pageNodes = Array.from(document.querySelectorAll('#pages-wrapper .a4-page'));
             if (pageNodes.length === 0) {
@@ -8973,25 +9112,54 @@ OUTPUT ONLY A VALID JSON matching this schema:
             if (loadingTxt) loadingTxt.textContent = 'جاري تجهيز ملف PDF بجودة A4...';
             modal.classList.remove('hidden');
 
-            // Temporarily reset mobile zoom transform so A4 pages capture at true 100% scale
+            // Temporarily reset mobile zoom transform & scroll offsets so A4 pages capture at exact 1:1 210mm scale
             const wrapper = document.getElementById('pages-wrapper');
+            const paperView = document.getElementById('paper-view-area');
             const prevTransform = wrapper ? wrapper.style.transform : '';
             const prevZoom = wrapper ? wrapper.style.zoom : '';
+            const prevScrollLeft = paperView ? paperView.scrollLeft : 0;
+            const prevScrollTop = paperView ? paperView.scrollTop : 0;
+
+            const activeMargins = window.ExamMarginManager
+                ? ExamMarginManager.getCurrentMargins()
+                : { top: 12, bottom: 12, right: 15, left: 15 };
+
             document.body.classList.add('pdf-capturing');
             if (wrapper) {
                 wrapper.style.transform = 'none';
                 wrapper.style.zoom = '1';
             }
+            if (paperView) {
+                paperView.scrollLeft = 0;
+                paperView.scrollTop = 0;
+            }
+
+            // Wait two frames so layout & hidden editing toolbars settle completely before measuring & capturing
+            await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 
             try {
                 const { jsPDF } = window.jspdf;
                 const pdf = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4', compress: true });
                 const a4W = 210;
                 const a4H = 297;
+                let totalPdfPages = 0;
 
                 for (let i = 0; i < pageNodes.length; i++) {
-                    if (loadingTxt) loadingTxt.textContent = `جاري تجهيز الصفحة ${i + 1} من ${pageNodes.length}...`;
+                    if (loadingTxt) loadingTxt.textContent = `جاري تجهيز الورقة ${i + 1} من ${pageNodes.length}...`;
                     const pageEl = pageNodes[i];
+
+                    const pageWidthPx = pageEl.offsetWidth || 794;
+                    const pageScrollHPx = Math.ceil(pageEl.scrollHeight || pageEl.offsetHeight || 1123);
+                    const pxPerMm = pageWidthPx / a4W;
+                    const a4HeightPx = a4H * pxPerMm;
+
+                    const cs = window.getComputedStyle(pageEl);
+                    const padTopPx = parseFloat(cs.paddingTop) || (activeMargins.top * pxPerMm);
+                    const padBottomPx = parseFloat(cs.paddingBottom) || (activeMargins.bottom * pxPerMm);
+                    const marginTopMm = padTopPx / pxPerMm;
+
+                    // Compute exact non-overlapping A4 slices before rasterizing
+                    const slices = computeSmartA4PageSlices(pageEl, pxPerMm, a4HeightPx, padTopPx, padBottomPx);
 
                     const canvas = await html2canvas(pageEl, {
                         scale: 2,
@@ -8999,7 +9167,25 @@ OUTPUT ONLY A VALID JSON matching this schema:
                         allowTaint: true,
                         backgroundColor: '#ffffff',
                         logging: false,
-                        windowWidth: 900,
+                        width: pageWidthPx,
+                        height: pageScrollHPx,
+                        windowWidth: Math.max(960, pageWidthPx + 40),
+                        scrollX: 0,
+                        scrollY: 0,
+                        onclone: (clonedDoc) => {
+                            clonedDoc.body.classList.add('pdf-capturing');
+                            clonedDoc.documentElement.style.setProperty('--exam-margin-top', activeMargins.top + 'mm');
+                            clonedDoc.documentElement.style.setProperty('--exam-margin-bottom', activeMargins.bottom + 'mm');
+                            clonedDoc.documentElement.style.setProperty('--exam-margin-right', activeMargins.right + 'mm');
+                            clonedDoc.documentElement.style.setProperty('--exam-margin-left', activeMargins.left + 'mm');
+                            const cWrap = clonedDoc.getElementById('pages-wrapper');
+                            if (cWrap) {
+                                cWrap.style.transform = 'none';
+                                cWrap.style.zoom = '1';
+                                cWrap.style.position = 'static';
+                                cWrap.style.margin = '0';
+                            }
+                        },
                         ignoreElements: (el) => {
                             if (!el || !el.classList) return false;
                             return el.classList.contains('no-print') ||
@@ -9014,19 +9200,38 @@ OUTPUT ONLY A VALID JSON matching this schema:
                         }
                     });
 
-                    const imgData = canvas.toDataURL('image/jpeg', 0.95);
-                    if (i > 0) pdf.addPage('a4', 'p');
+                    const scaleRatio = canvas.width / pageWidthPx;
 
-                    // Fit cleanly to A4 width, and scale down slightly if page is taller than 297mm
-                    let renderW = a4W;
-                    let renderH = (canvas.height * a4W) / canvas.width;
-                    if (renderH > a4H) {
-                        const ratio = a4H / renderH;
-                        renderH = a4H;
-                        renderW = a4W * ratio;
+                    for (let s = 0; s < slices.length; s++) {
+                        const slice = slices[s];
+                        const srcY = Math.max(0, Math.round(slice.startY * scaleRatio));
+                        const srcEnd = Math.min(canvas.height, Math.round(slice.endY * scaleRatio));
+                        const srcH = srcEnd - srcY;
+                        if (srcH <= 4) continue;
+
+                        if (totalPdfPages > 0) pdf.addPage('a4', 'p');
+                        totalPdfPages++;
+
+                        if (slices.length === 1 && srcY === 0) {
+                            const imgData = canvas.toDataURL('image/jpeg', 0.95);
+                            const renderH = Math.min(a4H, (canvas.height * a4W) / canvas.width);
+                            pdf.addImage(imgData, 'JPEG', 0, 0, a4W, renderH, undefined, 'FAST');
+                        } else {
+                            const sliceCanvas = document.createElement('canvas');
+                            sliceCanvas.width = canvas.width;
+                            sliceCanvas.height = srcH;
+                            const sCtx = sliceCanvas.getContext('2d');
+                            sCtx.fillStyle = '#ffffff';
+                            sCtx.fillRect(0, 0, sliceCanvas.width, sliceCanvas.height);
+                            sCtx.drawImage(canvas, 0, srcY, canvas.width, srcH, 0, 0, canvas.width, srcH);
+
+                            const sliceData = sliceCanvas.toDataURL('image/jpeg', 0.95);
+                            const destY = slice.isFirstSlice ? 0 : marginTopMm;
+                            const maxDestH = a4H - destY;
+                            const destH = Math.min(maxDestH, (srcH * a4W) / canvas.width);
+                            pdf.addImage(sliceData, 'JPEG', 0, destY, a4W, destH, undefined, 'FAST');
+                        }
                     }
-                    const offsetX = (a4W - renderW) / 2;
-                    pdf.addImage(imgData, 'JPEG', offsetX, 0, renderW, renderH, undefined, 'FAST');
                 }
 
                 const cleanPart = (str) => String(str || '').trim().replace(/[^\u0600-\u06FFa-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '');
@@ -9039,12 +9244,13 @@ OUTPUT ONLY A VALID JSON matching this schema:
                 const shareTitle = `${state.header.examTitle || 'امتحان'} - ${state.header.subject || FIXED_SCHOOL_NAME}`;
                 const shareText = `مرفق ورقة الامتحان بصيغة PDF (${state.header.subject || ''} - ${state.header.grade || ''}) — ${FIXED_SCHOOL_NAME}`;
 
-                preparedPdfPayload = { blob: pdfBlob, file: pdfFile, fileName, shareTitle, shareText };
+                preparedPdfPayload = { blob: pdfBlob, file: pdfFile, fileName, shareTitle, shareText, pageCount: totalPdfPages };
 
                 const fnEl = document.getElementById('pdf-modal-filename');
                 const fsEl = document.getElementById('pdf-modal-filesize');
+                const pageWord = totalPdfPages === 1 ? 'صفحة A4' : (totalPdfPages === 2 ? 'صفحتان A4' : `${totalPdfPages} صفحات A4`);
                 if (fnEl) fnEl.textContent = fileName;
-                if (fsEl) fsEl.textContent = `${Math.max(1, Math.round(pdfBlob.size / 1024))} KB`;
+                if (fsEl) fsEl.textContent = `${pageWord} • ${Math.max(1, Math.round(pdfBlob.size / 1024))} KB`;
 
                 const supportsFileShare = (
                     typeof navigator !== 'undefined' &&
@@ -9071,6 +9277,10 @@ OUTPUT ONLY A VALID JSON matching this schema:
                 if (wrapper) {
                     wrapper.style.transform = prevTransform;
                     wrapper.style.zoom = prevZoom;
+                }
+                if (paperView) {
+                    paperView.scrollLeft = prevScrollLeft;
+                    paperView.scrollTop = prevScrollTop;
                 }
             }
         }
@@ -9122,7 +9332,9 @@ OUTPUT ONLY A VALID JSON matching this schema:
                 // Use .txt with text/plain so Android Chrome Web Share API + WhatsApp accept it reliably
                 const fileName = `${subjPart ? subjPart + '_' : ''}${titlePart}_مرمرة.txt`;
 
-                const projectData = { version: "2.1", date: new Date().toISOString(), state: state };
+                const currentMargins = window.ExamMarginManager ? ExamMarginManager.getCurrentMargins() : { top: 12, bottom: 12, right: 15, left: 15 };
+            state.margins = currentMargins;
+            const projectData = { version: "2.1", date: new Date().toISOString(), margins: currentMargins, state: state };
                 const jsonStr = JSON.stringify(projectData, null, 2);
                 const shareFile = new File([jsonStr], fileName, { type: 'text/plain' });
 

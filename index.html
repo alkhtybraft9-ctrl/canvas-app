@@ -4617,13 +4617,13 @@
     </div>
 
 
-    <!-- MODAL 6: Professional Word Export Modal (Editable Formatted Mode + 100% PDF-Identical Mode) -->
+    <!-- MODAL 6: Native OpenXML Word (.docx) Export Modal -->
     <div id="word-export-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-[97] flex items-center justify-center hidden p-3 no-print">
         <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-5 space-y-4 border border-slate-200">
             <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
                 <h3 class="font-extrabold text-sm text-navy-900 flex items-center gap-2">
                     <i class="fa-solid fa-file-word text-blue-700 text-lg"></i>
-                    تصدير مستند Word احترافي ومنسّق
+                    تصدير مستند Word أصلي (.docx)
                 </h3>
                 <button type="button" onclick="closeWordExportModal()" class="text-slate-400 hover:text-slate-700">
                     <i class="fa-solid fa-xmark text-lg"></i>
@@ -4633,7 +4633,7 @@
             <!-- Step 1: Choose Word Export Mode -->
             <div id="word-modal-choose" class="space-y-3 text-xs">
                 <p class="text-slate-600 leading-relaxed">
-                    اختر طريقة التصدير المناسبة لاحتياجك (كلا الخيارين يحافظان على تنسيق صفحة A4 والهوامش واللوغو والرسومات والجداول داخل Microsoft Word):
+                    يتم إنشاء ملف <strong>Word أصلي (.docx)</strong> يفتح مباشرة بدون أخطاء وبدون صفحات فارغة على Microsoft Word (الحاسوب والهاتف) ومستندات Google:
                 </p>
 
                 <button type="button" onclick="generateWordDocument('editable')" class="w-full text-right p-3.5 rounded-xl border-2 border-blue-200 hover:border-blue-600 bg-blue-50/50 hover:bg-blue-50 transition flex items-start gap-3 shadow-sm">
@@ -4642,11 +4642,11 @@
                     </div>
                     <div class="space-y-0.5 flex-1">
                         <div class="font-extrabold text-sm text-navy-900 flex items-center justify-between gap-2">
-                            <span>1. وورد منسّق وقابل للتعديل (موصى به)</span>
-                            <span class="text-[10px] bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full font-bold">نصوص + جداول</span>
+                            <span>1. وورد أصلي (.docx) قابل للتعديل</span>
+                            <span class="text-[10px] bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full font-bold">نصوص + جداول + شعار</span>
                         </div>
                         <p class="text-[11px] text-slate-600 leading-relaxed">
-                            يبقي النصوص والأسئلة والجداول والدرجات <strong>قابلة للتعديل والكتابة</strong> داخل Word، مع بناء الرأس واللوغو بجداول Word النظامية وتحويل الرسومات والأشكال والوسائل والمعادلات إلى صور مدمجة عالية الدقة لا تُحذف ولا تتخربط.
+                            ملف DOCX نظامي يحافظ على النصوص والأسئلة والجداول والدرجات <strong>قابلة للتعديل</strong> مع ترويسة وشعار/علامة مائية أصلية، وتضمين الرسومات والوسائل والمعادلات كصور حقيقية داخل المستند دون صفحات فارغة.
                         </p>
                     </div>
                 </button>
@@ -4657,11 +4657,11 @@
                     </div>
                     <div class="space-y-0.5 flex-1">
                         <div class="font-extrabold text-sm text-navy-900 flex items-center justify-between gap-2">
-                            <span>2. وورد مطابق 100% لملف PDF</span>
+                            <span>2. وورد (.docx) مطابق 100% لملف PDF</span>
                             <span class="text-[10px] bg-turquoise-100 text-turquoise-800 px-2 py-0.5 rounded-full font-bold">تطابق بصري تام</span>
                         </div>
                         <p class="text-[11px] text-slate-600 leading-relaxed">
-                            يصدّر كل صفحة A4 بنفس الشكل والهوامش والشفيفة الخلفية والرسوم الحرة والخطوط كما تظهر في ملف PDF تماماً (مثالي للطباعة والتوزيع المباشر دون أي تغيير في التنسيق).
+                            يصدّر كل صفحة A4 داخل ملف DOCX أصلي بنفس الشكل والخطوط والشفيفة والرسوم الحرة كما تظهر في ملف PDF تماماً بدون أي صفحة فارغة إضافية.
                         </p>
                     </div>
                 </button>
@@ -4674,15 +4674,15 @@
             <!-- Step 2: Loading State -->
             <div id="word-modal-loading" class="hidden py-6 text-center space-y-3">
                 <div class="inline-block animate-spin w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full"></div>
-                <div id="word-loading-text" class="text-sm font-extrabold text-navy-900">جاري بناء مستند Word وتضمين الرسومات والجداول...</div>
-                <p class="text-[11px] text-slate-500">يتم تحويل الهوامش واللوغو والأشكال إلى تنسيق Microsoft Word الأصلي (MHTML)</p>
+                <div id="word-loading-text" class="text-sm font-extrabold text-navy-900">جاري بناء ملف Word أصلي (.docx)...</div>
+                <p class="text-[11px] text-slate-500">يتم تجهيز OpenXML A4 وتضمين الشعار والجداول والرسومات بدقة عالية</p>
             </div>
 
             <!-- Step 3: Ready State (Download + Direct WhatsApp Share) -->
             <div id="word-modal-ready" class="hidden space-y-3">
                 <div class="p-3 bg-blue-50/70 border border-blue-200 rounded-xl space-y-1.5 text-xs">
                     <div class="flex items-center justify-between">
-                        <span class="font-bold text-slate-600">مستند Word جاهز (A4):</span>
+                        <span class="font-bold text-slate-600">ملف Word أصلي جاهز (A4):</span>
                         <span id="word-modal-filesize" class="text-[11px] font-extrabold text-blue-800 bg-white px-2 py-0.5 rounded-full border border-blue-200">0 KB</span>
                     </div>
                     <div id="word-modal-filename" class="font-extrabold text-navy-900 break-all bg-white p-2 rounded-lg border border-blue-100 text-[11px]" dir="auto"></div>
@@ -4693,7 +4693,7 @@
                 <div class="space-y-2">
                     <button type="button" onclick="downloadPreparedWordFile()" class="w-full py-3 bg-blue-700 hover:bg-blue-800 active:scale-[0.99] text-white rounded-xl text-sm font-extrabold shadow-md transition flex items-center justify-center gap-2">
                         <i class="fa-solid fa-download"></i>
-                        <span>حفظ / تنزيل ملف Word (.doc)</span>
+                        <span>حفظ / تنزيل ملف Word (.docx)</span>
                     </button>
                     <button type="button" id="btn-word-share-wa" onclick="executePreparedWordShare()" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-extrabold shadow transition flex items-center justify-center gap-2">
                         <i class="fa-brands fa-whatsapp text-base"></i>
@@ -4753,7 +4753,7 @@
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 const swCode = `
-                    const CACHE_NAME = 'marmara-exam-v20';
+                    const CACHE_NAME = 'marmara-exam-v21';
                     self.addEventListener('install', (e) => { e.waitUntil(self.skipWaiting()); });
                     self.addEventListener('activate', (e) => {
                         e.waitUntil(
@@ -8922,6 +8922,7 @@ OUTPUT ONLY A VALID JSON matching this schema:
         });
 
         let preparedWordPayload = null;
+        const DOCX_MIME = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 
         function exportToWord() {
             const wrapper = document.getElementById('pages-wrapper');
@@ -8960,7 +8961,7 @@ OUTPUT ONLY A VALID JSON matching this schema:
             a.click();
             document.body.removeChild(a);
             setTimeout(() => URL.revokeObjectURL(url), 1500);
-            showToast('✅ تم تنزيل مستند Word بنجاح!');
+            showToast('✅ تم تنزيل ملف Word (.docx) بنجاح!');
         }
 
         function executePreparedWordShare() {
@@ -8972,7 +8973,7 @@ OUTPUT ONLY A VALID JSON matching this schema:
             const noteEl = document.getElementById('word-modal-note');
             const fallback = (reason) => {
                 if (noteEl) {
-                    noteEl.textContent = `ℹ️ ${reason} — تم تنزيل ملف Word على جهازك لتتمكن من إرساله يدوياً.`;
+                    noteEl.textContent = `ℹ️ ${reason} — تم تنزيل ملف Word (.docx) على جهازك لتتمكن من إرساله يدوياً.`;
                     noteEl.classList.remove('hidden');
                 }
                 showToast(reason, 'warning');
@@ -8995,64 +8996,271 @@ OUTPUT ONLY A VALID JSON matching this schema:
             });
         }
 
-        function encodeQuotedPrintableUtf8(str) {
-            const bytes = new TextEncoder().encode(str);
-            let out = '';
-            let lineLen = 0;
-            for (let i = 0; i < bytes.length; i++) {
-                const b = bytes[i];
-                if (b === 13) continue;
-                if (b === 10) {
-                    out += '\r\n';
-                    lineLen = 0;
-                    continue;
-                }
-                const isTrailingWs = (b === 32 || b === 9) && (i + 1 === bytes.length || bytes[i + 1] === 10 || bytes[i + 1] === 13);
-                let chunk;
-                if (!isTrailingWs && ((b >= 33 && b <= 60) || (b >= 62 && b <= 126) || b === 32 || b === 9)) {
-                    chunk = String.fromCharCode(b);
-                } else {
-                    chunk = '=' + b.toString(16).toUpperCase().padStart(2, '0');
-                }
-                if (lineLen + chunk.length > 73) {
-                    out += '=\r\n';
-                    lineLen = 0;
-                }
-                out += chunk;
-                lineLen += chunk.length;
+        // =========================================================================
+        // Pure-JS Zero-Dependency ZIP (STORE) Builder for Native OpenXML (.docx)
+        // =========================================================================
+        const DOCX_CRC_TABLE = (() => {
+            const t = new Uint32Array(256);
+            for (let n = 0; n < 256; n++) {
+                let c = n;
+                for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+                t[n] = c >>> 0;
             }
-            return out;
+            return t;
+        })();
+
+        function docxCrc32(bytes) {
+            let c = 0xFFFFFFFF;
+            for (let i = 0; i < bytes.length; i++) c = DOCX_CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+            return (c ^ 0xFFFFFFFF) >>> 0;
         }
 
-        function buildWordMhtmlBlob(htmlDocString, imageParts) {
-            const boundary = '----=_NextPart_MARMARA_WORD_2027';
-            const chunks = [];
-            chunks.push(
-                `MIME-Version: 1.0\r\n` +
-                `Content-Type: multipart/related; boundary="${boundary}"\r\n\r\n` +
-                `--${boundary}\r\n` +
-                `Content-Location: file:///C:/marmara/exam.htm\r\n` +
-                `Content-Transfer-Encoding: quoted-printable\r\n` +
-                `Content-Type: text/html; charset="utf-8"\r\n\r\n` +
-                encodeQuotedPrintableUtf8(htmlDocString) + `\r\n`
-            );
+        function createDocxZipBlob(entries) {
+            const enc = new TextEncoder();
+            const localChunks = [];
+            const centralChunks = [];
+            let offset = 0;
 
-            imageParts.forEach((part) => {
-                const wrappedB64 = part.base64.replace(/.{1,76}/g, '$&\r\n');
-                chunks.push(
-                    `\r\n--${boundary}\r\n` +
-                    `Content-Location: ${part.location}\r\n` +
-                    `Content-Transfer-Encoding: base64\r\n` +
-                    `Content-Type: ${part.mime}\r\n\r\n` +
-                    wrappedB64
-                );
+            entries.forEach((entry) => {
+                const nameBytes = enc.encode(entry.name);
+                const dataBytes = entry.data instanceof Uint8Array ? entry.data : enc.encode(String(entry.data));
+                const crc = docxCrc32(dataBytes);
+                const size = dataBytes.length;
+
+                const lh = new Uint8Array(30 + nameBytes.length);
+                const lhv = new DataView(lh.buffer);
+                lhv.setUint32(0, 0x04034b50, true);
+                lhv.setUint16(4, 20, true);
+                lhv.setUint16(6, 0x0800, true);
+                lhv.setUint16(8, 0, true);
+                lhv.setUint16(10, 0, true);
+                lhv.setUint16(12, 0x5621, true);
+                lhv.setUint32(14, crc, true);
+                lhv.setUint32(18, size, true);
+                lhv.setUint32(22, size, true);
+                lhv.setUint16(26, nameBytes.length, true);
+                lhv.setUint16(28, 0, true);
+                lh.set(nameBytes, 30);
+                localChunks.push(lh, dataBytes);
+
+                const ch = new Uint8Array(46 + nameBytes.length);
+                const chv = new DataView(ch.buffer);
+                chv.setUint32(0, 0x02014b50, true);
+                chv.setUint16(4, 20, true);
+                chv.setUint16(6, 20, true);
+                chv.setUint16(8, 0x0800, true);
+                chv.setUint16(10, 0, true);
+                chv.setUint16(12, 0, true);
+                chv.setUint16(14, 0x5621, true);
+                chv.setUint32(16, crc, true);
+                chv.setUint32(20, size, true);
+                chv.setUint32(24, size, true);
+                chv.setUint16(28, nameBytes.length, true);
+                chv.setUint16(30, 0, true);
+                chv.setUint16(32, 0, true);
+                chv.setUint16(34, 0, true);
+                chv.setUint16(36, 0, true);
+                chv.setUint32(38, 0, true);
+                chv.setUint32(42, offset, true);
+                ch.set(nameBytes, 46);
+                centralChunks.push(ch);
+
+                offset += lh.length + size;
             });
 
-            chunks.push(`\r\n--${boundary}--\r\n`);
-            return new Blob(chunks, { type: 'application/msword;charset=utf-8' });
+            const centralSize = centralChunks.reduce((s, a) => s + a.length, 0);
+            const eocd = new Uint8Array(22);
+            const ev = new DataView(eocd.buffer);
+            ev.setUint32(0, 0x06054b50, true);
+            ev.setUint16(4, 0, true);
+            ev.setUint16(6, 0, true);
+            ev.setUint16(8, entries.length, true);
+            ev.setUint16(10, entries.length, true);
+            ev.setUint32(12, centralSize, true);
+            ev.setUint32(16, offset, true);
+            ev.setUint16(20, 0, true);
+
+            return new Blob([...localChunks, ...centralChunks, eocd], { type: DOCX_MIME });
         }
 
-        async function dataUrlFromImageElement(imgEl) {
+        // =========================================================================
+        // OpenXML WordprocessingML Helpers (100% Native RTL Arabic & A4 Fidelity)
+        // =========================================================================
+        function docxEsc(str) {
+            return String(str || '')
+                .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFE\uFFFF]/g, '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&apos;');
+        }
+
+        function docxBase64ToBytes(b64) {
+            const bin = atob(b64.replace(/\s+/g, ''));
+            const arr = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+            return arr;
+        }
+
+        function docxCssColorToHex(cssColor) {
+            if (!cssColor) return null;
+            const c = String(cssColor).trim();
+            if (c.startsWith('#')) {
+                const h = c.slice(1);
+                if (h.length === 3) return (h[0]+h[0]+h[1]+h[1]+h[2]+h[2]).toUpperCase();
+                if (h.length === 6) return h.toUpperCase();
+            }
+            const m = c.match(/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+            if (m) {
+                return [m[1], m[2], m[3]].map(v => Math.min(255, Math.max(0, parseInt(v, 10))).toString(16).padStart(2, '0')).join('').toUpperCase();
+            }
+            return null;
+        }
+
+        function docxMakeRun(text, opts = {}) {
+            if (text === null || text === undefined || text === '') return '';
+            const cleanText = String(text).replace(/\.{55,}/g, '............................................');
+            const isRtl = opts.rtl !== false;
+            const font = opts.font || 'Cairo';
+            let rPr = `<w:rFonts w:ascii="${font}" w:hAnsi="${font}" w:cs="${font}"/>`;
+            if (opts.bold) rPr += '<w:b/><w:bCs/>';
+            if (opts.italic) rPr += '<w:i/><w:iCs/>';
+            if (opts.underline) rPr += '<w:u w:val="single"/>';
+            if (opts.color) rPr += `<w:color w:val="${opts.color.replace('#', '').toUpperCase()}"/>`;
+            if (opts.sz) {
+                const halfPts = Math.round(opts.sz * 2);
+                rPr += `<w:sz w:val="${halfPts}"/><w:szCs w:val="${halfPts}"/>`;
+            }
+            if (opts.shading) rPr += `<w:shd w:val="clear" w:color="auto" w:fill="${opts.shading.replace('#', '').toUpperCase()}"/>`;
+            if (isRtl) rPr += '<w:rtl/>';
+            return `<w:r><w:rPr>${rPr}</w:rPr><w:t xml:space="preserve">${docxEsc(cleanText)}</w:t></w:r>`;
+        }
+
+        function docxMakeBrRun() {
+            return '<w:r><w:br/></w:r>';
+        }
+
+        function docxMakeDrawingRun(rId, docPrId, cxEmu, cyEmu) {
+            const cx = Math.max(9525, Math.round(cxEmu));
+            const cy = Math.max(9525, Math.round(cyEmu));
+            return `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">` +
+                `<wp:extent cx="${cx}" cy="${cy}"/>` +
+                `<wp:effectExtent l="0" t="0" r="0" b="0"/>` +
+                `<wp:docPr id="${docPrId}" name="Picture ${docPrId}"/>` +
+                `<wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr>` +
+                `<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">` +
+                `<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">` +
+                `<pic:nvPicPr><pic:cNvPr id="${docPrId}" name="Img${docPrId}"/><pic:cNvPicPr/></pic:nvPicPr>` +
+                `<pic:blipFill><a:blip r:embed="${rId}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>` +
+                `<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>` +
+                `</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
+        }
+
+        function docxMakeParagraph(runsXml, opts = {}) {
+            const isRtl = opts.rtl !== false;
+            const jc = opts.align || (isRtl ? 'right' : 'left');
+            const before = opts.before !== undefined ? opts.before : 0;
+            const after = opts.after !== undefined ? opts.after : 40;
+            const line = opts.line !== undefined ? opts.line : 255;
+            const lineRule = opts.lineRule || 'auto';
+
+            let pPr = '';
+            if (opts.pageBreakBefore) pPr += '<w:pageBreakBefore/>';
+            if (opts.keepNext) pPr += '<w:keepNext/>';
+            if (isRtl) pPr += '<w:bidi/>';
+            if (opts.borders) {
+                const bParts = [];
+                ['top', 'bottom', 'left', 'right'].forEach((side) => {
+                    const b = opts.borders[side];
+                    if (b) bParts.push(`<w:${side} w:val="${b.val || 'single'}" w:sz="${b.sz || 6}" w:space="${b.space || 2}" w:color="${(b.color || '334155').replace('#', '')}"/>`);
+                });
+                if (bParts.length) pPr += `<w:pBdr>${bParts.join('')}</w:pBdr>`;
+            }
+            if (opts.shading) pPr += `<w:shd w:val="clear" w:color="auto" w:fill="${opts.shading.replace('#', '').toUpperCase()}"/>`;
+            pPr += `<w:spacing w:before="${before}" w:after="${after}" w:line="${line}" w:lineRule="${lineRule}"/>`;
+            if (opts.indentStart || opts.indentEnd) {
+                pPr += `<w:ind w:start="${opts.indentStart || 0}" w:end="${opts.indentEnd || 0}"/>`;
+            }
+            pPr += `<w:jc w:val="${jc}"/>`;
+
+            return `<w:p><w:pPr>${pPr}</w:pPr>${runsXml || ''}</w:p>`;
+        }
+
+        function docxMakeCell(innerBlocksXml, opts = {}) {
+            let tcPr = '';
+            if (opts.widthTwips) tcPr += `<w:tcW w:w="${Math.round(opts.widthTwips)}" w:type="dxa"/>`;
+            if (opts.colSpan && opts.colSpan > 1) tcPr += `<w:gridSpan w:val="${opts.colSpan}"/>`;
+            if (opts.borders) {
+                const bParts = [];
+                ['top', 'bottom', 'left', 'right'].forEach((side) => {
+                    const b = opts.borders[side];
+                    if (b === 'none') bParts.push(`<w:${side} w:val="none" w:sz="0" w:space="0" w:color="auto"/>`);
+                    else if (b) bParts.push(`<w:${side} w:val="${b.val || 'single'}" w:sz="${b.sz || 4}" w:space="0" w:color="${(b.color || '334155').replace('#', '')}"/>`);
+                });
+                if (bParts.length) tcPr += `<w:tcBorders>${bParts.join('')}</w:tcBorders>`;
+            }
+            if (opts.shading) tcPr += `<w:shd w:val="clear" w:color="auto" w:fill="${opts.shading.replace('#', '').toUpperCase()}"/>`;
+            if (opts.mar) {
+                const m = opts.mar;
+                tcPr += `<w:tcMar><w:top w:w="${m.top ?? 30}" w:type="dxa"/><w:bottom w:w="${m.bottom ?? 30}" w:type="dxa"/><w:left w:w="${m.left ?? 60}" w:type="dxa"/><w:right w:w="${m.right ?? 60}" w:type="dxa"/></w:tcMar>`;
+            }
+            tcPr += `<w:vAlign w:val="${opts.vAlign || 'center'}"/>`;
+
+            let safeInner = (innerBlocksXml || '').trim();
+            if (!safeInner || !safeInner.endsWith('</w:p>')) {
+                safeInner += '<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr></w:p>';
+            }
+            return `<w:tc><w:tcPr>${tcPr}</w:tcPr>${safeInner}</w:tc>`;
+        }
+
+        function docxMakeTable(rowsXmlArray, colWidthsTwips, opts = {}) {
+            const totalW = colWidthsTwips.reduce((s, w) => s + Math.round(w), 0);
+            const isRtl = opts.rtl !== false;
+            const borderColor = (opts.borderColor || '334155').replace('#', '');
+            const borderStyle = opts.bordered ? (opts.borderVal || 'single') : 'none';
+            const borderSz = opts.bordered ? (opts.borderSz || 4) : 0;
+
+            let bordersXml;
+            if (opts.customBorders) {
+                const cb = opts.customBorders;
+                const mk = (side) => {
+                    const b = cb[side];
+                    if (!b || b === 'none') return `<w:${side} w:val="none" w:sz="0" w:space="0" w:color="auto"/>`;
+                    return `<w:${side} w:val="${b.val || 'single'}" w:sz="${b.sz || 6}" w:space="0" w:color="${(b.color || borderColor).replace('#', '')}"/>`;
+                };
+                bordersXml = `<w:tblBorders>${mk('top')}${mk('left')}${mk('bottom')}${mk('right')}${mk('insideH')}${mk('insideV')}</w:tblBorders>`;
+            } else {
+                bordersXml = `<w:tblBorders>` +
+                    `<w:top w:val="${borderStyle}" w:sz="${borderSz}" w:space="0" w:color="${borderColor}"/>` +
+                    `<w:left w:val="${borderStyle}" w:sz="${borderSz}" w:space="0" w:color="${borderColor}"/>` +
+                    `<w:bottom w:val="${borderStyle}" w:sz="${borderSz}" w:space="0" w:color="${borderColor}"/>` +
+                    `<w:right w:val="${borderStyle}" w:sz="${borderSz}" w:space="0" w:color="${borderColor}"/>` +
+                    `<w:insideH w:val="${borderStyle}" w:sz="${borderSz}" w:space="0" w:color="${borderColor}"/>` +
+                    `<w:insideV w:val="${borderStyle}" w:sz="${borderSz}" w:space="0" w:color="${borderColor}"/>` +
+                    `</w:tblBorders>`;
+            }
+
+            const padV = opts.padV !== undefined ? opts.padV : 35;
+            const padH = opts.padH !== undefined ? opts.padH : 70;
+            const gridXml = colWidthsTwips.map(w => `<w:gridCol w:w="${Math.round(w)}"/>`).join('');
+            const rowsXml = rowsXmlArray.map(cells => `<w:tr><w:trPr><w:cantSplit/></w:trPr>${cells}</w:tr>`).join('');
+
+            return `<w:tbl><w:tblPr>` +
+                `<w:tblW w:w="${totalW}" w:type="dxa"/>` +
+                (isRtl ? '<w:bidiVisual/>' : '') +
+                `<w:jc w:val="center"/>` +
+                bordersXml +
+                `<w:tblLayout w:type="fixed"/>` +
+                `<w:tblCellMar><w:top w:w="${padV}" w:type="dxa"/><w:bottom w:w="${padV}" w:type="dxa"/><w:left w:w="${padH}" w:type="dxa"/><w:right w:w="${padH}" w:type="dxa"/></w:tblCellMar>` +
+                `</w:tblPr><w:tblGrid>${gridXml}</w:tblGrid>${rowsXml}</w:tbl>`;
+        }
+
+        function docxSpacerP(twips = 40) {
+            return `<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="${twips}" w:lineRule="exact"/></w:pPr></w:p>`;
+        }
+
+        async function docxDataUrlFromImage(imgEl) {
             const src = imgEl.getAttribute('src') || '';
             if (src.startsWith('data:image/')) return src;
             try {
@@ -9061,278 +9269,681 @@ OUTPUT ONLY A VALID JSON matching this schema:
                 const h = imgEl.naturalHeight || imgEl.offsetHeight || 120;
                 c.width = w;
                 c.height = h;
-                const ctx = c.getContext('2d');
-                ctx.drawImage(imgEl, 0, 0, w, h);
+                c.getContext('2d').drawImage(imgEl, 0, 0, w, h);
                 return c.toDataURL('image/png');
             } catch (e) {
                 return null;
             }
         }
 
-        function registerWordImagePart(dataUrl, imageParts, mimeOverride) {
+        async function docxCreateFadedWatermarkPng(logoDataUrl) {
+            if (!logoDataUrl) return null;
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.onload = () => {
+                    try {
+                        const maxDim = 420;
+                        const scale = Math.min(1, maxDim / Math.max(img.width || 300, img.height || 300));
+                        const w = Math.max(60, Math.round((img.width || 300) * scale));
+                        const h = Math.max(60, Math.round((img.height || 300) * scale));
+                        const c = document.createElement('canvas');
+                        c.width = w;
+                        c.height = h;
+                        const ctx = c.getContext('2d');
+                        ctx.clearRect(0, 0, w, h);
+                        ctx.globalAlpha = 0.085;
+                        ctx.drawImage(img, 0, 0, w, h);
+                        resolve({ dataUrl: c.toDataURL('image/png'), width: w, height: h });
+                    } catch (e) {
+                        resolve(null);
+                    }
+                };
+                img.onerror = () => resolve(null);
+                img.src = logoDataUrl;
+            });
+        }
+
+        function docxRegisterMedia(ctx, dataUrl, mimeOverride) {
             if (!dataUrl || !dataUrl.startsWith('data:')) return null;
-            const match = dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,([\s\S]+)$/);
-            if (!match) return null;
-            const mime = mimeOverride || match[1];
-            const base64 = match[2].replace(/\s+/g, '');
-            const ext = mime.includes('jpeg') || mime.includes('jpg') ? 'jpg' : 'png';
-            const idx = imageParts.length + 1;
-            const location = `file:///C:/marmara/images/img_${idx}.${ext}`;
-            imageParts.push({ location, mime, base64 });
-            return location;
+            const m = dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,([\s\S]+)$/);
+            if (!m) return null;
+            const mime = mimeOverride || m[1];
+            const ext = (mime.includes('jpeg') || mime.includes('jpg')) ? 'jpg' : 'png';
+            const idx = ctx.media.length + 1;
+            const fileName = `image${idx}.${ext}`;
+            const rId = `rIdImg${idx}`;
+            const bytes = docxBase64ToBytes(m[2]);
+            ctx.media.push({ rId, fileName, ext, bytes });
+            return { rId, docPrId: ++ctx.docPrSeq };
         }
 
-        function buildWordStandardHeaderTable(logoLoc) {
-            const logoHtml = logoLoc
-                ? `<img src="${logoLoc}" width="64" height="60" style="width:64px;height:60px;" alt="شعار مؤسسة مرمرة التعليمية" />`
-                : '';
-            const studentCells = [];
-            if (state.header.showStudentName) {
-                studentCells.push(`<td style="padding:3pt 4pt;font-size:10pt;font-weight:bold;color:#334155;">اسم الطالب: .........................</td>`);
-            }
-            if (state.header.showStudentCode) {
-                studentCells.push(`<td style="padding:3pt 4pt;font-size:10pt;font-weight:bold;color:#334155;">الكود: ............</td>`);
-            }
-            if (state.header.showDate) {
-                studentCells.push(`<td style="padding:3pt 4pt;font-size:10pt;font-weight:bold;color:#334155;">التاريخ: .... / .... / ........</td>`);
-            }
-            if (state.header.showScoreBox) {
-                studentCells.push(`<td align="left" style="padding:3pt 4pt;"><span style="border:1pt solid #1e293b;background:#f8fafc;padding:2pt 6pt;font-size:9.5pt;font-weight:bold;color:#0f172a;">الدرجة: ...... / ......</span></td>`);
-            }
-            const studentRowHtml = studentCells.length > 0
-                ? `<table width="100%" dir="rtl" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;border-top:1pt solid #cbd5e1;margin-top:4pt;"><tr>${studentCells.join('')}</tr></table>`
-                : '';
+        function buildDocxStandardHeader(ctx, logoInfo, contentW, pageBreakBefore) {
+            const c1 = Math.round(contentW * 0.39);
+            const c2 = Math.round(contentW * 0.22);
+            const c3 = contentW - c1 - c2;
 
-            return `
-                <table width="100%" dir="rtl" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;border-bottom:2pt solid #0f766e;margin-bottom:8pt;">
-                    <tr>
-                        <td width="38%" valign="middle" align="right" style="padding:2pt 0 6pt 4pt;">
-                            <div style="font-size:13pt;font-weight:bold;color:#0f172a;">${FIXED_SCHOOL_NAME}</div>
-                            <div style="font-size:10pt;font-weight:bold;color:#0f766e;">${state.header.subTitle || ''}</div>
-                            <div style="font-size:9.5pt;color:#475569;margin-top:2pt;">المادة: <b style="color:#0f172a;">${state.header.subject || ''}</b> | العام: <b style="color:#0f172a;">${state.header.academicYear || ''}</b></div>
-                        </td>
-                        <td width="24%" valign="middle" align="center" style="padding:2pt 4pt 6pt 4pt;">
-                            ${logoHtml}
-                        </td>
-                        <td width="38%" valign="middle" align="left" style="padding:2pt 4pt 6pt 0;">
-                            <div style="font-size:11.5pt;font-weight:bold;color:#0f172a;">${state.header.examTitle || ''}</div>
-                            <div style="font-size:10pt;color:#334155;">${state.header.grade || ''} - ${state.header.section || ''}</div>
-                            <div style="font-size:9.5pt;color:#475569;margin-top:2pt;">الزمن: <b style="color:#0f172a;">${state.header.duration || ''}</b></div>
-                        </td>
-                    </tr>
-                    ${studentRowHtml ? `<tr><td colspan="3" style="padding:0 0 4pt 0;">${studentRowHtml}</td></tr>` : ''}
-                </table>
-            `;
+            const rightBlocks =
+                docxMakeParagraph(docxMakeRun(FIXED_SCHOOL_NAME, { bold: true, sz: 11.5, color: '0f172a' }), { before: 0, after: 15, line: 240, pageBreakBefore }) +
+                docxMakeParagraph(docxMakeRun(state.header.subTitle || '', { bold: true, sz: 9.5, color: '0f766e' }), { before: 0, after: 15, line: 240 }) +
+                docxMakeParagraph(
+                    docxMakeRun('المادة: ', { sz: 8.5, color: '475569' }) +
+                    docxMakeRun(state.header.subject || '', { bold: true, sz: 8.5, color: '0f172a' }) +
+                    docxMakeRun('  |  العام: ', { sz: 8.5, color: '475569' }) +
+                    docxMakeRun(state.header.academicYear || '', { bold: true, sz: 8.5, color: '0f172a' }),
+                    { before: 0, after: 0, line: 240 }
+                );
+
+            const centerBlocks = logoInfo
+                ? docxMakeParagraph(docxMakeDrawingRun(logoInfo.rId, ++ctx.docPrSeq, logoInfo.wPx * 9525, logoInfo.hPx * 9525), { align: 'center', before: 0, after: 0, line: 240 })
+                : docxMakeParagraph('', { align: 'center', before: 0, after: 0 });
+
+            const leftBlocks =
+                docxMakeParagraph(docxMakeRun(state.header.examTitle || '', { bold: true, sz: 10.5, color: '0f172a' }), { align: 'left', before: 0, after: 15, line: 240 }) +
+                docxMakeParagraph(docxMakeRun(`${state.header.grade || ''} - ${state.header.section || ''}`, { sz: 9, color: '334155' }), { align: 'left', before: 0, after: 15, line: 240 }) +
+                docxMakeParagraph(
+                    docxMakeRun('الزمن: ', { sz: 8.5, color: '475569' }) +
+                    docxMakeRun(state.header.duration || '', { bold: true, sz: 8.5, color: '0f172a' }),
+                    { align: 'left', before: 0, after: 0, line: 240 }
+                );
+
+            let out = docxMakeTable(
+                [
+                    docxMakeCell(rightBlocks, { widthTwips: c1, vAlign: 'center' }) +
+                    docxMakeCell(centerBlocks, { widthTwips: c2, vAlign: 'center' }) +
+                    docxMakeCell(leftBlocks, { widthTwips: c3, vAlign: 'center' })
+                ],
+                [c1, c2, c3],
+                {
+                    rtl: true,
+                    padV: 35,
+                    padH: 40,
+                    customBorders: {
+                        top: 'none', left: 'none', right: 'none', insideH: 'none', insideV: 'none',
+                        bottom: { val: 'single', sz: 12, color: '0f766e' }
+                    }
+                }
+            );
+
+            const studentItems = [];
+            if (state.header.showStudentName) studentItems.push({ txt: 'اسم الطالب: .............................', align: 'right', box: false });
+            if (state.header.showStudentCode) studentItems.push({ txt: 'الكود: ............', align: 'right', box: false });
+            if (state.header.showDate) studentItems.push({ txt: 'التاريخ: .... / .... / ........', align: 'right', box: false });
+            if (state.header.showScoreBox) studentItems.push({ txt: 'الدرجة: ...... / ......', align: 'center', box: true });
+
+            if (studentItems.length > 0) {
+                const sw = Math.floor(contentW / studentItems.length);
+                const sCols = studentItems.map((_, idx) => idx === studentItems.length - 1 ? (contentW - sw * (studentItems.length - 1)) : sw);
+                const sCells = studentItems.map((it, idx) => {
+                    const p = docxMakeParagraph(docxMakeRun(it.txt, { bold: true, sz: 9, color: it.box ? '0f172a' : '334155' }), { align: it.align, before: 0, after: 0, line: 240 });
+                    return docxMakeCell(p, {
+                        widthTwips: sCols[idx],
+                        shading: it.box ? 'f8fafc' : null,
+                        borders: it.box ? { top: { sz: 6, color: '1e293b' }, bottom: { sz: 6, color: '1e293b' }, left: { sz: 6, color: '1e293b' }, right: { sz: 6, color: '1e293b' } } : null
+                    });
+                }).join('');
+                out += docxSpacerP(30) + docxMakeTable([sCells], sCols, {
+                    rtl: true,
+                    padV: 30,
+                    padH: 50,
+                    customBorders: {
+                        top: 'none', left: 'none', right: 'none', insideH: 'none', insideV: 'none',
+                        bottom: { val: 'single', sz: 6, color: 'cbd5e1' }
+                    }
+                });
+            }
+            return out + docxSpacerP(70);
         }
 
-        function buildWordMinisterialHeaderTable(pIdx, totalPages) {
+        function buildDocxMinisterialHeader(pIdx, totalPages, contentW, pageBreakBefore) {
             if (pIdx === 0) {
-                return `
-                    <table width="100%" dir="rtl" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;border-bottom:2pt solid #0f172a;margin-bottom:8pt;">
-                        <tr>
-                            <td width="28%" valign="middle" align="right" style="padding:2pt 0 5pt 4pt;font-size:9.5pt;font-weight:bold;color:#0f172a;line-height:1.4;">
-                                <div>الجمهورية العربية السورية</div>
-                                <div>وزارة التربية والتعليم</div>
-                                <div style="color:#115e59;">${state.header.subTitle || 'مدرسة مرمرة الخاصة'}</div>
-                            </td>
-                            <td width="44%" valign="middle" align="center" style="padding:2pt 4pt 5pt 4pt;color:#0f172a;line-height:1.38;">
-                                <div style="font-size:10.5pt;font-weight:bold;">${state.header.examTitle || ''}</div>
-                                <div style="font-size:9.5pt;font-weight:bold;color:#1e293b;">${state.header.grade || ''}</div>
-                                <div style="font-size:9pt;font-weight:bold;color:#334155;">للعام الدراسي ${state.header.academicYear || ''}${totalPages > 1 ? ' (الصفحة الأولى)' : ''}</div>
-                            </td>
-                            <td width="28%" valign="middle" align="right" style="padding:2pt 0 5pt 0;">
-                                <table width="100%" dir="rtl" cellpadding="2" cellspacing="0" style="width:100%;border-collapse:collapse;border:1pt solid #64748b;background:#f8fafc;font-size:9pt;font-weight:bold;color:#0f172a;">
-                                    <tr><td colspan="2" style="padding:2pt 4pt;">الاسم: ........................</td></tr>
-                                    <tr><td colspan="2" style="padding:2pt 4pt;">الكود: ........................</td></tr>
-                                    <tr>
-                                        <td style="padding:2pt 4pt;border-top:0.75pt solid #cbd5e1;">المدة: ${state.header.duration || ''}</td>
-                                        <td align="left" style="padding:2pt 4pt;border-top:0.75pt solid #cbd5e1;color:#115e59;">الدرجة: ${state.header.totalMarks || ''}</td>
-                                    </tr>
-                                </table>
-                            </td>
-                        </tr>
-                    </table>
-                `;
+                const c1 = Math.round(contentW * 0.27);
+                const c2 = Math.round(contentW * 0.45);
+                const c3 = contentW - c1 - c2;
+
+                const rightBlocks =
+                    docxMakeParagraph(docxMakeRun('الجمهورية العربية السورية', { bold: true, sz: 9, color: '0f172a' }), { before: 0, after: 10, line: 240, pageBreakBefore }) +
+                    docxMakeParagraph(docxMakeRun('وزارة التربية والتعليم', { bold: true, sz: 9, color: '0f172a' }), { before: 0, after: 10, line: 240 }) +
+                    docxMakeParagraph(docxMakeRun(state.header.subTitle || 'مدرسة مرمرة الخاصة', { bold: true, sz: 9, color: '115e59' }), { before: 0, after: 0, line: 240 });
+
+                const centerBlocks =
+                    docxMakeParagraph(docxMakeRun(state.header.examTitle || '', { bold: true, sz: 10, color: '0f172a' }), { align: 'center', before: 0, after: 12, line: 240 }) +
+                    docxMakeParagraph(docxMakeRun(state.header.grade || '', { bold: true, sz: 9, color: '1e293b' }), { align: 'center', before: 0, after: 10, line: 240 }) +
+                    docxMakeParagraph(docxMakeRun(`للعام الدراسي ${state.header.academicYear || ''}${totalPages > 1 ? ' (الصفحة الأولى)' : ''}`, { bold: true, sz: 8.5, color: '334155' }), { align: 'center', before: 0, after: 0, line: 240 });
+
+                const leftBlocks =
+                    docxMakeParagraph(docxMakeRun('الاسم: ............................', { bold: true, sz: 8.5, color: '0f172a' }), { before: 0, after: 12, line: 240 }) +
+                    docxMakeParagraph(docxMakeRun('الكود: ............................', { bold: true, sz: 8.5, color: '0f172a' }), { before: 0, after: 15, line: 240 }) +
+                    docxMakeParagraph(
+                        docxMakeRun(`المدة: ${state.header.duration || ''}`, { bold: true, sz: 8.5, color: '0f172a' }) +
+                        docxMakeRun('   |   ', { sz: 8, color: '94a3b8' }) +
+                        docxMakeRun(`الدرجة: ${state.header.totalMarks || ''}`, { bold: true, sz: 8.5, color: '115e59' }),
+                        { before: 15, after: 0, line: 240, borders: { top: { val: 'single', sz: 4, color: 'cbd5e1', space: 2 } } }
+                    );
+
+                return docxMakeTable(
+                    [
+                        docxMakeCell(rightBlocks, { widthTwips: c1, vAlign: 'center', mar: { top: 20, bottom: 40, left: 40, right: 20 } }) +
+                        docxMakeCell(centerBlocks, { widthTwips: c2, vAlign: 'center', mar: { top: 20, bottom: 40, left: 40, right: 40 } }) +
+                        docxMakeCell(leftBlocks, {
+                            widthTwips: c3,
+                            vAlign: 'center',
+                            shading: 'f8fafc',
+                            mar: { top: 35, bottom: 35, left: 60, right: 60 },
+                            borders: {
+                                top: { val: 'single', sz: 6, color: '64748b' },
+                                bottom: { val: 'single', sz: 6, color: '64748b' },
+                                left: { val: 'single', sz: 6, color: '64748b' },
+                                right: { val: 'single', sz: 6, color: '64748b' }
+                            }
+                        })
+                    ],
+                    [c1, c2, c3],
+                    {
+                        rtl: true,
+                        padV: 20,
+                        padH: 30,
+                        customBorders: {
+                            top: 'none', left: 'none', right: 'none', insideH: 'none', insideV: 'none',
+                            bottom: { val: 'single', sz: 14, color: '0f172a' }
+                        }
+                    }
+                ) + docxSpacerP(60);
             }
+
             const pageLabelAr = pIdx === 1 ? 'الصفحة الثانية' : `الصفحة (${pIdx + 1})`;
-            return `
-                <table width="100%" dir="rtl" cellpadding="2" cellspacing="0" style="width:100%;border-collapse:collapse;border-bottom:1.5pt solid #0f172a;margin-bottom:6pt;font-size:9.5pt;font-weight:bold;color:#0f172a;">
-                    <tr>
-                        <td width="38%" align="right">مدرسة مرمرة الخاصة — ${state.header.subject || ''}</td>
-                        <td width="24%" align="center">${pageLabelAr}</td>
-                        <td width="38%" align="left" style="color:#475569;">${state.header.grade || ''}</td>
-                    </tr>
-                </table>
-            `;
+            const c1 = Math.round(contentW * 0.38);
+            const c2 = Math.round(contentW * 0.24);
+            const c3 = contentW - c1 - c2;
+
+            return docxMakeTable(
+                [
+                    docxMakeCell(docxMakeParagraph(docxMakeRun(`مدرسة مرمرة الخاصة — ${state.header.subject || ''}`, { bold: true, sz: 9, color: '0f172a' }), { before: 0, after: 0, line: 240, pageBreakBefore }), { widthTwips: c1 }) +
+                    docxMakeCell(docxMakeParagraph(docxMakeRun(pageLabelAr, { bold: true, sz: 9, color: '0f172a' }), { align: 'center', before: 0, after: 0, line: 240 }), { widthTwips: c2 }) +
+                    docxMakeCell(docxMakeParagraph(docxMakeRun(state.header.grade || '', { bold: true, sz: 8.5, color: '475569' }), { align: 'left', before: 0, after: 0, line: 240 }), { widthTwips: c3 })
+                ],
+                [c1, c2, c3],
+                {
+                    rtl: true,
+                    padV: 25,
+                    padH: 30,
+                    customBorders: {
+                        top: 'none', left: 'none', right: 'none', insideH: 'none', insideV: 'none',
+                        bottom: { val: 'single', sz: 10, color: '0f172a' }
+                    }
+                }
+            ) + docxSpacerP(50);
         }
 
-        function convertCssLayoutsToWordTables(container, qDir) {
-            const isLtr = qDir === 'ltr';
-            const mainAlign = isLtr ? 'left' : 'right';
-            const markAlign = isLtr ? 'right' : 'left';
-            const dirAttr = isLtr ? 'ltr' : 'rtl';
-
-            // 1. Convert [data-adv-kind="match"] (2-column matching grid) -> native Word 2-col table
-            container.querySelectorAll('[data-adv-kind="match"]').forEach((el) => {
-                const cols = Array.from(el.children);
-                if (cols.length >= 2) {
-                    const colAItems = Array.from(cols[0].querySelectorAll('[contenteditable]')).map(n => n.innerHTML);
-                    const colBItems = Array.from(cols[1].querySelectorAll('[contenteditable]')).map(n => n.innerHTML);
-                    const maxRows = Math.max(colAItems.length, colBItems.length, 1);
-                    const tbl = document.createElement('table');
-                    tbl.setAttribute('width', '100%');
-                    tbl.setAttribute('dir', dirAttr);
-                    tbl.setAttribute('cellpadding', '5');
-                    tbl.setAttribute('cellspacing', '0');
-                    tbl.setAttribute('style', 'width:100%;border-collapse:collapse;margin:6pt 0;font-size:10pt;');
-                    let body = `<tr><th width="50%" style="border:1pt solid #334155;background:#f0fdfa;color:#115e59;padding:4pt;text-align:center;font-weight:bold;">العمود (أ)</th><th width="50%" style="border:1pt solid #334155;background:#f0fdfa;color:#115e59;padding:4pt;text-align:center;font-weight:bold;">العمود (ب)</th></tr>`;
-                    for (let r = 0; r < maxRows; r++) {
-                        body += `<tr><td style="border:1pt solid #64748b;padding:4pt 6pt;text-align:${mainAlign};">${colAItems[r] || '&nbsp;'}</td><td style="border:1pt solid #64748b;padding:4pt 6pt;text-align:${mainAlign};">${colBItems[r] || '&nbsp;'}</td></tr>`;
-                    }
-                    tbl.innerHTML = body;
-                    el.parentNode.replaceChild(tbl, el);
+        function docxSerializeInlineNodes(nodeList, baseOpts, ctx) {
+            let xml = '';
+            Array.from(nodeList).forEach((child) => {
+                if (child.nodeType === 3) {
+                    const txt = child.nodeValue.replace(/\r?\n/g, ' ').replace(/\s{2,}/g, ' ');
+                    if (txt) xml += docxMakeRun(txt, baseOpts);
+                    return;
                 }
-            });
-
-            // 2. Convert .min-2col -> bordered 2-column Word table
-            container.querySelectorAll('.min-2col').forEach((el) => {
-                const cols = Array.from(el.children);
-                if (cols.length >= 2) {
-                    const colDir = el.style.direction || dirAttr;
-                    const tbl = document.createElement('table');
-                    tbl.setAttribute('width', '100%');
-                    tbl.setAttribute('dir', colDir);
-                    tbl.setAttribute('cellpadding', '5');
-                    tbl.setAttribute('cellspacing', '0');
-                    tbl.setAttribute('style', `width:100%;border-collapse:collapse;border:1.5pt solid #0f172a;margin:4pt 0;direction:${colDir};`);
-                    const tr = document.createElement('tr');
-                    const td1 = document.createElement('td');
-                    td1.setAttribute('width', '50%');
-                    td1.setAttribute('valign', 'top');
-                    td1.setAttribute('style', `width:50%;border:1pt solid #0f172a;padding:5pt 7pt;text-align:${colDir === 'ltr' ? 'left' : 'right'};`);
-                    td1.innerHTML = cols[0].innerHTML;
-                    const td2 = document.createElement('td');
-                    td2.setAttribute('width', '50%');
-                    td2.setAttribute('valign', 'top');
-                    td2.setAttribute('style', `width:50%;border:1pt solid #0f172a;padding:5pt 7pt;text-align:${colDir === 'ltr' ? 'left' : 'right'};`);
-                    td2.innerHTML = cols[1].innerHTML;
-                    tr.appendChild(td1);
-                    tr.appendChild(td2);
-                    tbl.appendChild(tr);
-                    el.parentNode.replaceChild(tbl, el);
+                if (child.nodeType !== 1) return;
+                const tag = child.tagName.toUpperCase();
+                if (child.classList && (child.classList.contains('no-print') || child.classList.contains('q-action-bar') || child.classList.contains('edu-widget-bar') || child.classList.contains('img-resize-toolbar'))) return;
+                if (tag === 'BUTTON' || tag === 'INPUT' || tag === 'SELECT') return;
+                if (tag === 'BR') {
+                    xml += docxMakeBrRun();
+                    return;
                 }
-            });
-
-            // 3. Convert .min-row (text + edge-pinned mark) -> 2-cell borderless Word table
-            container.querySelectorAll('.min-row').forEach((el) => {
-                const bodyEl = el.querySelector('.min-row-body');
-                const markEl = el.querySelector('.min-mark');
-                const tbl = document.createElement('table');
-                tbl.setAttribute('width', '100%');
-                tbl.setAttribute('dir', dirAttr);
-                tbl.setAttribute('cellpadding', '0');
-                tbl.setAttribute('cellspacing', '0');
-                tbl.setAttribute('style', 'width:100%;border-collapse:collapse;margin:2pt 0;');
-                const tr = document.createElement('tr');
-                const tdBody = document.createElement('td');
-                tdBody.setAttribute('valign', 'top');
-                tdBody.setAttribute('align', mainAlign);
-                tdBody.setAttribute('style', `padding:1pt 0;text-align:${mainAlign};`);
-                tdBody.innerHTML = bodyEl ? bodyEl.innerHTML : el.innerHTML;
-                tr.appendChild(tdBody);
-                if (markEl && markEl.innerHTML.trim()) {
-                    const tdMark = document.createElement('td');
-                    tdMark.setAttribute('width', '1%');
-                    tdMark.setAttribute('valign', 'top');
-                    tdMark.setAttribute('align', markAlign);
-                    tdMark.setAttribute('nowrap', 'nowrap');
-                    tdMark.setAttribute('style', `padding:1pt 4pt;white-space:nowrap;font-weight:bold;color:#0f172a;text-align:${markAlign};`);
-                    tdMark.innerHTML = markEl.innerHTML;
-                    tr.appendChild(tdMark);
+                if (tag === 'IMG' && child.dataset.docxRid) {
+                    const wPx = parseFloat(child.dataset.docxW) || 120;
+                    const hPx = parseFloat(child.dataset.docxH) || 40;
+                    xml += docxMakeDrawingRun(child.dataset.docxRid, ++ctx.docPrSeq, wPx * 9525, hPx * 9525);
+                    return;
                 }
-                tbl.appendChild(tr);
-                el.parentNode.replaceChild(tbl, el);
-            });
-
-            // 4. Convert .min-opt-grid4 and .min-opt-grid2 -> clean multi-column Word tables
-            container.querySelectorAll('.min-opt-grid4, .min-opt-grid2').forEach((el) => {
-                const colsCount = el.classList.contains('min-opt-grid4') ? 4 : 2;
-                const items = Array.from(el.children);
-                if (items.length === 0) return;
-                const tbl = document.createElement('table');
-                tbl.setAttribute('width', '100%');
-                tbl.setAttribute('dir', dirAttr);
-                tbl.setAttribute('cellpadding', '2');
-                tbl.setAttribute('cellspacing', '0');
-                tbl.setAttribute('style', 'width:100%;border-collapse:collapse;margin:2pt 0;');
-                const cellW = Math.floor(100 / colsCount) + '%';
-                for (let i = 0; i < items.length; i += colsCount) {
-                    const tr = document.createElement('tr');
-                    for (let c = 0; c < colsCount; c++) {
-                        const td = document.createElement('td');
-                        td.setAttribute('width', cellW);
-                        td.setAttribute('style', `padding:2pt 4pt;text-align:${mainAlign};`);
-                        td.innerHTML = items[i + c] ? items[i + c].innerHTML : '&nbsp;';
-                        tr.appendChild(td);
-                    }
-                    tbl.appendChild(tr);
+                const nextOpts = { ...baseOpts };
+                if (tag === 'B' || tag === 'STRONG' || child.classList?.contains('min-sec-title') || child.classList?.contains('font-bold') || child.classList?.contains('font-extrabold')) nextOpts.bold = true;
+                if (tag === 'I' || tag === 'EM') nextOpts.italic = true;
+                if (tag === 'U') nextOpts.underline = true;
+                if (child.classList?.contains('min-note')) { nextOpts.sz = Math.max(8, (baseOpts.sz || 9.5) - 0.8); nextOpts.color = '334155'; }
+                if (child.style?.color) {
+                    const hex = docxCssColorToHex(child.style.color);
+                    if (hex) nextOpts.color = hex;
                 }
-                el.parentNode.replaceChild(tbl, el);
+                if (child.style?.fontWeight === 'bold' || parseInt(child.style?.fontWeight, 10) >= 600) nextOpts.bold = true;
+                if (child.style?.textDecoration && child.style.textDecoration.includes('underline')) nextOpts.underline = true;
+                if (child.style?.fontSize && child.style.fontSize.endsWith('px')) {
+                    const px = parseFloat(child.style.fontSize);
+                    if (!isNaN(px) && px > 6 && px < 48) nextOpts.sz = Math.round(px * 0.72 * 2) / 2;
+                }
+                xml += docxSerializeInlineNodes(child.childNodes, nextOpts, ctx);
             });
+            return xml;
+        }
 
-            // 5. Convert .min-cmap-row -> 3-column Word table
-            container.querySelectorAll('.min-cmap-row').forEach((el) => {
-                const nodes = Array.from(el.children);
-                const tbl = document.createElement('table');
-                tbl.setAttribute('width', '100%');
-                tbl.setAttribute('dir', dirAttr);
-                tbl.setAttribute('cellpadding', '4');
-                tbl.setAttribute('cellspacing', '6');
-                tbl.setAttribute('style', 'width:100%;margin-top:4pt;');
-                const tr = document.createElement('tr');
-                nodes.forEach((n) => {
-                    const td = document.createElement('td');
-                    td.setAttribute('align', 'center');
-                    td.setAttribute('style', 'border:1.5pt solid #334155;padding:4pt;text-align:center;font-weight:bold;');
-                    td.innerHTML = n.innerHTML;
-                    tr.appendChild(td);
+        function docxHtmlTableToXml(tblEl, baseOpts, contentW, ctx) {
+            const isRtl = baseOpts.rtl !== false;
+            const trs = Array.from(tblEl.querySelectorAll(':scope > tr, :scope > tbody > tr, :scope > thead > tr'));
+            if (trs.length === 0) return '';
+
+            let maxCols = 1;
+            trs.forEach((tr) => {
+                let c = 0;
+                Array.from(tr.children).forEach((cell) => {
+                    if (cell.tagName === 'TD' || cell.tagName === 'TH') c += parseInt(cell.getAttribute('colspan') || '1', 10) || 1;
                 });
-                tbl.appendChild(tr);
-                el.parentNode.replaceChild(tbl, el);
+                if (c > maxCols) maxCols = c;
             });
 
-            // 6. Ensure all data tables have explicit Word borders
-            container.querySelectorAll('table.min-mcq-tbl, table.min-poem-tbl, table.min-match-tbl, table[data-adv-kind="table"]').forEach((tbl) => {
-                tbl.setAttribute('width', '100%');
-                tbl.setAttribute('cellpadding', '4');
-                tbl.setAttribute('cellspacing', '0');
-                tbl.style.width = '100%';
-                tbl.style.borderCollapse = 'collapse';
-                tbl.style.marginTop = '4pt';
-                tbl.style.marginBottom = '6pt';
-                tbl.querySelectorAll('th, td').forEach((cell) => {
-                    cell.style.border = '1pt solid #334155';
-                    cell.style.padding = '3pt 5pt';
-                    cell.style.verticalAlign = 'middle';
-                    if (cell.tagName === 'TH') {
-                        cell.style.backgroundColor = '#f1f5f9';
-                        cell.style.fontWeight = 'bold';
-                        cell.style.textAlign = 'center';
-                    }
+            let colWidths;
+            if (tblEl.classList.contains('min-poem-tbl') && maxCols === 3) {
+                const wNum = Math.round(contentW * 0.06);
+                const wHalf = Math.floor((contentW - wNum) / 2);
+                colWidths = [wNum, wHalf, contentW - wNum - wHalf];
+            } else {
+                const cw = Math.floor(contentW / maxCols);
+                colWidths = Array.from({ length: maxCols }, (_, i) => i === maxCols - 1 ? (contentW - cw * (maxCols - 1)) : cw);
+            }
+
+            const rowsXml = trs.map((tr) => {
+                let colCursor = 0;
+                const cells = Array.from(tr.children).filter(el => el.tagName === 'TD' || el.tagName === 'TH').map((cell) => {
+                    const span = Math.min(maxCols - colCursor, parseInt(cell.getAttribute('colspan') || '1', 10) || 1);
+                    let spanW = 0;
+                    for (let k = 0; k < span; k++) spanW += colWidths[colCursor + k] || colWidths[colWidths.length - 1];
+                    colCursor += span;
+
+                    const isTh = cell.tagName === 'TH';
+                    const isQCell = cell.classList.contains('min-q-cell');
+                    const isPoemNum = cell.classList.contains('min-poem-num');
+                    const cellAlign = isTh || isPoemNum ? 'center' : (isRtl ? 'right' : 'left');
+                    const cellOpts = { ...baseOpts, bold: baseOpts.bold || isTh || isQCell || isPoemNum };
+                    const innerRuns = docxSerializeInlineNodes(cell.childNodes, cellOpts, ctx);
+                    const cellP = docxMakeParagraph(innerRuns, { rtl: isRtl, align: cellAlign, before: 0, after: 10, line: 245 });
+                    return docxMakeCell(cellP, {
+                        widthTwips: spanW,
+                        colSpan: span,
+                        shading: isTh ? 'f1f5f9' : (isQCell || isPoemNum ? 'f8fafc' : null),
+                        vAlign: 'center'
+                    });
+                }).join('');
+                return cells;
+            });
+
+            return docxMakeTable(rowsXml, colWidths, {
+                rtl: isRtl,
+                bordered: true,
+                borderColor: '334155',
+                borderSz: 4,
+                padV: 35,
+                padH: 60
+            }) + docxSpacerP(35);
+        }
+
+        function docxNodesToBlocks(parentEl, baseOpts, contentW, ctx) {
+            const isRtl = baseOpts.rtl !== false;
+            const mainAlign = isRtl ? 'right' : 'left';
+            const markAlign = isRtl ? 'left' : 'right';
+            let out = '';
+            let inlineBuf = [];
+            let pendingMinRows = [];
+
+            const flushInline = () => {
+                if (inlineBuf.length === 0) return;
+                const runs = docxSerializeInlineNodes(inlineBuf, baseOpts, ctx);
+                inlineBuf = [];
+                if (runs.trim()) {
+                    out += docxMakeParagraph(runs, { rtl: isRtl, align: mainAlign, before: 0, after: 35, line: baseOpts.line || 255 });
+                }
+            };
+
+            const flushMinRows = () => {
+                if (pendingMinRows.length === 0) return;
+                const markW = Math.min(2000, Math.round(contentW * 0.17));
+                const bodyW = contentW - markW;
+                const rowsXml = pendingMinRows.map((item) => {
+                    const bodyBlocks = docxNodesToBlocks(item.bodyEl, baseOpts, bodyW - 60, ctx);
+                    const markRuns = item.markEl ? docxSerializeInlineNodes(item.markEl.childNodes, { ...baseOpts, bold: true }, ctx) : '';
+                    const markP = docxMakeParagraph(markRuns, { rtl: isRtl, align: markAlign, before: 0, after: 15, line: baseOpts.line || 250 });
+                    return docxMakeCell(bodyBlocks, { widthTwips: bodyW, vAlign: 'top', mar: { top: 20, bottom: 20, left: 30, right: 0 } }) +
+                           docxMakeCell(markP, { widthTwips: markW, vAlign: 'top', mar: { top: 20, bottom: 20, left: 0, right: 30 } });
                 });
+                pendingMinRows = [];
+                out += docxMakeTable(rowsXml, [bodyW, markW], { rtl: isRtl, bordered: false, padV: 15, padH: 20 });
+            };
+
+            Array.from(parentEl.childNodes).forEach((node) => {
+                if (node.nodeType === 3) {
+                    if (node.nodeValue.trim()) {
+                        flushMinRows();
+                        inlineBuf.push(node);
+                    } else if (inlineBuf.length > 0 && node.nodeValue.includes(' ')) {
+                        inlineBuf.push(node);
+                    }
+                    return;
+                }
+                if (node.nodeType !== 1) return;
+                const tag = node.tagName.toUpperCase();
+                if (node.classList && (node.classList.contains('no-print') || node.classList.contains('q-action-bar') || node.classList.contains('edu-widget-bar') || node.classList.contains('img-resize-toolbar'))) return;
+                if (tag === 'BUTTON' || tag === 'INPUT' || tag === 'SELECT') return;
+
+                // 1) Batched .min-row / .min-sub-item
+                if (node.classList.contains('min-row') || node.classList.contains('min-sub-item')) {
+                    flushInline();
+                    const bodyEl = node.querySelector(':scope > .min-row-body') || node.firstElementChild || node;
+                    const markEl = node.querySelector(':scope > .min-mark');
+                    if (markEl && markEl.textContent.trim()) {
+                        pendingMinRows.push({ bodyEl, markEl });
+                    } else {
+                        flushMinRows();
+                        out += docxNodesToBlocks(bodyEl, baseOpts, contentW, ctx);
+                    }
+                    return;
+                }
+
+                // 2) Block-level image placeholder produced by prepareLiveContainerForDocx
+                if (node.dataset && node.dataset.docxBlockImg === '1') {
+                    flushInline();
+                    flushMinRows();
+                    const img = node.querySelector('img[data-docx-rid]');
+                    if (img) {
+                        const wPx = parseFloat(img.dataset.docxW) || 220;
+                        const hPx = parseFloat(img.dataset.docxH) || 120;
+                        out += docxMakeParagraph(docxMakeDrawingRun(img.dataset.docxRid, ++ctx.docPrSeq, wPx * 9525, hPx * 9525), { align: 'center', before: 30, after: 30, line: 240 });
+                        const cap = node.dataset.docxCaption || '';
+                        if (cap) {
+                            out += docxMakeParagraph(docxMakeRun(cap, { sz: Math.max(8, (baseOpts.sz || 9.5) - 0.5), color: '334155' }), { align: 'center', before: 0, after: 40, line: 240 });
+                        }
+                    }
+                    return;
+                }
+
+                // 3) Native HTML tables
+                if (tag === 'TABLE') {
+                    flushInline();
+                    flushMinRows();
+                    out += docxHtmlTableToXml(node, baseOpts, contentW, ctx);
+                    return;
+                }
+
+                // 4) Matching grid [data-adv-kind="match"]
+                if (node.dataset && node.dataset.advKind === 'match') {
+                    flushInline();
+                    flushMinRows();
+                    const cols = Array.from(node.children);
+                    if (cols.length >= 2) {
+                        const aItems = Array.from(cols[0].querySelectorAll('[contenteditable], div.border')).filter(e => !e.querySelector('div.border'));
+                        const bItems = Array.from(cols[1].querySelectorAll('[contenteditable], div.border')).filter(e => !e.querySelector('div.border'));
+                        const rowsCnt = Math.max(aItems.length, bItems.length, 1);
+                        const halfW = Math.floor(contentW / 2);
+                        const colW = [halfW, contentW - halfW];
+                        const rowsXml = [
+                            docxMakeCell(docxMakeParagraph(docxMakeRun('العمود (أ)', { bold: true, sz: baseOpts.sz, color: '115e59' }), { align: 'center', after: 10 }), { widthTwips: colW[0], shading: 'f0fdfa' }) +
+                            docxMakeCell(docxMakeParagraph(docxMakeRun('العمود (ب)', { bold: true, sz: baseOpts.sz, color: '115e59' }), { align: 'center', after: 10 }), { widthTwips: colW[1], shading: 'f0fdfa' })
+                        ];
+                        for (let r = 0; r < rowsCnt; r++) {
+                            const rA = aItems[r] ? docxSerializeInlineNodes(aItems[r].childNodes, baseOpts, ctx) : '';
+                            const rB = bItems[r] ? docxSerializeInlineNodes(bItems[r].childNodes, baseOpts, ctx) : '';
+                            rowsXml.push(
+                                docxMakeCell(docxMakeParagraph(rA, { rtl: isRtl, align: mainAlign, after: 10 }), { widthTwips: colW[0] }) +
+                                docxMakeCell(docxMakeParagraph(rB, { rtl: isRtl, align: mainAlign, after: 10 }), { widthTwips: colW[1] })
+                            );
+                        }
+                        out += docxMakeTable(rowsXml, colW, { rtl: isRtl, bordered: true, borderColor: '64748b', padV: 40, padH: 70 }) + docxSpacerP(40);
+                    }
+                    return;
+                }
+
+                // 5) Ministerial 2-column box (.min-2col)
+                if (node.classList.contains('min-2col')) {
+                    flushInline();
+                    flushMinRows();
+                    const cols = Array.from(node.children);
+                    if (cols.length >= 2) {
+                        const colDirLtr = (node.style?.direction === 'ltr') || !isRtl;
+                        const subOpts = { ...baseOpts, rtl: !colDirLtr };
+                        const halfW = Math.floor(contentW / 2);
+                        const colW = [halfW, contentW - halfW];
+                        const b1 = docxNodesToBlocks(cols[0], subOpts, colW[0] - 120, ctx);
+                        const b2 = docxNodesToBlocks(cols[1], subOpts, colW[1] - 120, ctx);
+                        out += docxMakeTable(
+                            [docxMakeCell(b1, { widthTwips: colW[0], vAlign: 'top' }) + docxMakeCell(b2, { widthTwips: colW[1], vAlign: 'top' })],
+                            colW,
+                            { rtl: !colDirLtr, bordered: true, borderColor: '0f172a', borderSz: 6, padV: 40, padH: 80 }
+                        ) + docxSpacerP(40);
+                    }
+                    return;
+                }
+
+                // 6) Ministerial option grids (.min-opt-grid4 / .min-opt-grid2)
+                if (node.classList.contains('min-opt-grid4') || node.classList.contains('min-opt-grid2')) {
+                    flushInline();
+                    flushMinRows();
+                    const colsCount = node.classList.contains('min-opt-grid4') ? 4 : 2;
+                    const items = Array.from(node.children);
+                    if (items.length > 0) {
+                        const cw = Math.floor(contentW / colsCount);
+                        const colW = Array.from({ length: colsCount }, (_, i) => i === colsCount - 1 ? (contentW - cw * (colsCount - 1)) : cw);
+                        const rowsXml = [];
+                        for (let i = 0; i < items.length; i += colsCount) {
+                            let rowCells = '';
+                            for (let c = 0; c < colsCount; c++) {
+                                const it = items[i + c];
+                                const runs = it ? docxSerializeInlineNodes(it.childNodes, baseOpts, ctx) : '';
+                                rowCells += docxMakeCell(docxMakeParagraph(runs, { rtl: isRtl, align: mainAlign, before: 0, after: 10, line: 245 }), { widthTwips: colW[c] });
+                            }
+                            rowsXml.push(rowCells);
+                        }
+                        out += docxMakeTable(rowsXml, colW, { rtl: isRtl, bordered: false, padV: 15, padH: 40 });
+                    }
+                    return;
+                }
+
+                // 7) Ministerial box (.min-box / .min-box-dashed)
+                if (node.classList.contains('min-box') || node.classList.contains('min-box-dashed')) {
+                    flushInline();
+                    flushMinRows();
+                    const isDashed = node.classList.contains('min-box-dashed');
+                    const inner = docxNodesToBlocks(node, baseOpts, contentW - 140, ctx);
+                    out += docxMakeTable(
+                        [docxMakeCell(inner, { widthTwips: contentW, shading: isDashed ? 'f8fafc' : 'ffffff' })],
+                        [contentW],
+                        { rtl: isRtl, bordered: true, borderVal: isDashed ? 'dashed' : 'single', borderColor: '334155', borderSz: 6, padV: 45, padH: 85 }
+                    ) + docxSpacerP(40);
+                    return;
+                }
+
+                // 8) Ministerial concept map (.min-cmap-box)
+                if (node.classList.contains('min-cmap-box')) {
+                    flushInline();
+                    flushMinRows();
+                    const rootEl = node.querySelector('.min-cmap-root');
+                    const rowEl = node.querySelector('.min-cmap-row');
+                    if (rootEl) {
+                        const rRuns = docxSerializeInlineNodes(rootEl.childNodes, { ...baseOpts, bold: true }, ctx);
+                        out += docxMakeParagraph(rRuns, { rtl: isRtl, align: 'center', before: 20, after: 25, shading: 'f8fafc', borders: { top: { sz: 6 }, bottom: { sz: 6 }, left: { sz: 6 }, right: { sz: 6 } } });
+                    }
+                    if (rowEl) {
+                        const nodes = Array.from(rowEl.children);
+                        if (nodes.length > 0) {
+                            const cw = Math.floor(contentW / nodes.length);
+                            const colW = nodes.map((_, i) => i === nodes.length - 1 ? (contentW - cw * (nodes.length - 1)) : cw);
+                            const cells = nodes.map((n, i) => docxMakeCell(docxMakeParagraph(docxSerializeInlineNodes(n.childNodes, { ...baseOpts, bold: true }, ctx), { rtl: isRtl, align: 'center', after: 10 }), { widthTwips: colW[i] })).join('');
+                            out += docxMakeTable([cells], colW, { rtl: isRtl, bordered: true, borderColor: '334155', borderSz: 6, padV: 40, padH: 50 }) + docxSpacerP(40);
+                        }
+                    }
+                    return;
+                }
+
+                // 9) Special centered lines (.min-end-line, .min-bismillah)
+                if (node.classList.contains('min-end-line')) {
+                    flushInline();
+                    flushMinRows();
+                    const runs = docxSerializeInlineNodes(node.childNodes, { ...baseOpts, bold: true, color: '0f172a' }, ctx);
+                    out += docxMakeParagraph(runs, { rtl: isRtl, align: 'center', before: 80, after: 20, borders: { top: { val: 'dashed', sz: 6, color: '94a3b8', space: 4 } } });
+                    return;
+                }
+                if (node.classList.contains('min-bismillah')) {
+                    flushInline();
+                    flushMinRows();
+                    const runs = docxSerializeInlineNodes(node.childNodes, { ...baseOpts, bold: true, sz: (baseOpts.sz || 9.5) + 1 }, ctx);
+                    out += docxMakeParagraph(runs, { rtl: isRtl, align: 'center', before: 0, after: 40 });
+                    return;
+                }
+
+                // 10) Generic block container (DIV / P / UL / OL / LI)
+                if (['DIV', 'P', 'UL', 'OL', 'LI', 'SECTION', 'BLOCKQUOTE'].includes(tag)) {
+                    flushInline();
+                    flushMinRows();
+                    const hasBlockChild = Array.from(node.children).some(ch =>
+                        ['DIV', 'P', 'TABLE', 'UL', 'OL'].includes(ch.tagName.toUpperCase()) ||
+                        ch.dataset?.docxBlockImg === '1'
+                    );
+                    if (hasBlockChild) {
+                        out += docxNodesToBlocks(node, baseOpts, contentW, ctx);
+                    } else {
+                        const runs = docxSerializeInlineNodes(node.childNodes, baseOpts, ctx);
+                        if (runs.trim()) {
+                            const alignVal = node.style?.textAlign === 'center' ? 'center' : (node.style?.textAlign === 'left' ? 'left' : mainAlign);
+                            out += docxMakeParagraph(runs, { rtl: isRtl, align: alignVal, before: 0, after: 30, line: baseOpts.line || 250 });
+                        }
+                    }
+                    return;
+                }
+
+                // 11) Inline node
+                flushMinRows();
+                inlineBuf.push(node);
             });
 
-            // 7. Style ministerial boxes cleanly for Word
-            container.querySelectorAll('.min-box, .min-box-dashed').forEach((box) => {
-                const borderStyle = box.classList.contains('min-box-dashed') ? 'dashed' : 'solid';
-                box.setAttribute('style', `border:1pt ${borderStyle} #334155;padding:5pt 8pt;margin:4pt 0;background:#ffffff;`);
+            flushInline();
+            flushMinRows();
+            return out;
+        }
+
+        function assembleDocxPackage(bodyXml, opts) {
+            const { media, marginsTwips, isRtl, watermarkInfo, baseFsPt } = opts;
+            const hasWm = !!watermarkInfo;
+
+            const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Default Extension="png" ContentType="image/png"/>
+  <Default Extension="jpg" ContentType="image/jpeg"/>
+  <Default Extension="jpeg" ContentType="image/jpeg"/>
+  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+  <Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
+  ${hasWm ? '<Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>' : ''}
+</Types>`;
+
+            const rootRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>`;
+
+            const docRelsList = [
+                `<Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>`
+            ];
+            if (hasWm) {
+                docRelsList.push(`<Relationship Id="rIdHeader1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/>`);
+            }
+            media.forEach((m) => {
+                docRelsList.push(`<Relationship Id="${m.rId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${m.fileName}"/>`);
             });
-            container.querySelectorAll('.min-end-line').forEach((el) => {
-                el.setAttribute('style', 'text-align:center;font-weight:bold;margin-top:8pt;padding-top:4pt;border-top:1pt dashed #94a3b8;color:#0f172a;');
+            const docRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  ${docRelsList.join('\n  ')}
+</Relationships>`;
+
+            const halfPt = Math.round((baseFsPt || 10) * 2);
+            const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:docDefaults>
+    <w:rPrDefault>
+      <w:rPr>
+        <w:rFonts w:ascii="Cairo" w:hAnsi="Cairo" w:cs="Cairo"/>
+        <w:color w:val="0F172A"/>
+        <w:sz w:val="${halfPt}"/>
+        <w:szCs w:val="${halfPt}"/>
+        <w:lang w:val="en-US" w:bidi="ar-SY"/>
+      </w:rPr>
+    </w:rPrDefault>
+    <w:pPrDefault>
+      <w:pPr>
+        <w:spacing w:before="0" w:after="40" w:line="255" w:lineRule="auto"/>
+      </w:pPr>
+    </w:pPrDefault>
+  </w:docDefaults>
+  <w:style w:type="paragraph" w:default="1" w:styleId="Normal">
+    <w:name w:val="Normal"/>
+    <w:qFormat/>
+    <w:pPr>${isRtl ? '<w:bidi/><w:jc w:val="right"/>' : ''}</w:pPr>
+  </w:style>
+</w:styles>`;
+
+            const sectPr = `<w:sectPr>` +
+                (hasWm ? `<w:headerReference w:type="default" r:id="rIdHeader1"/>` : '') +
+                `<w:pgSz w:w="11906" w:h="16838"/>` +
+                `<w:pgMar w:top="${marginsTwips.top}" w:right="${marginsTwips.right}" w:bottom="${marginsTwips.bottom}" w:left="${marginsTwips.left}" w:header="360" w:footer="360" w:gutter="0"/>` +
+                (isRtl ? `<w:bidi/>` : '') +
+                `</w:sectPr>`;
+
+            const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+  <w:body>
+    ${bodyXml}
+    ${sectPr}
+  </w:body>
+</w:document>`;
+
+            const entries = [
+                { name: '[Content_Types].xml', data: contentTypes },
+                { name: '_rels/.rels', data: rootRels },
+                { name: 'word/_rels/document.xml.rels', data: docRels },
+                { name: 'word/styles.xml', data: stylesXml },
+                { name: 'word/document.xml', data: documentXml }
+            ];
+
+            media.forEach((m) => {
+                entries.push({ name: `word/media/${m.fileName}`, data: m.bytes });
             });
-            container.querySelectorAll('.min-bismillah').forEach((el) => {
-                el.setAttribute('style', 'text-align:center;font-weight:bold;font-size:12pt;margin-bottom:4pt;');
-            });
+
+            if (hasWm) {
+                const wmRatio = watermarkInfo.height / Math.max(1, watermarkInfo.width);
+                const wmCx = Math.round(115 * 36000);
+                const wmCy = Math.round(wmCx * wmRatio);
+                const headerRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rIdWm1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/watermark.png"/>
+</Relationships>`;
+                const headerXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+  <w:p>
+    <w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr>
+    <w:r>
+      <w:drawing>
+        <wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658240" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+          <wp:simplePos x="0" y="0"/>
+          <wp:positionH relativeFrom="page"><wp:align>center</wp:align></wp:positionH>
+          <wp:positionV relativeFrom="page"><wp:align>center</wp:align></wp:positionV>
+          <wp:extent cx="${wmCx}" cy="${wmCy}"/>
+          <wp:effectExtent l="0" t="0" r="0" b="0"/>
+          <wp:wrapNone/>
+          <wp:docPr id="99999" name="MarmaraWatermark"/>
+          <wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>
+          <a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic>
+            <pic:nvPicPr><pic:cNvPr id="99999" name="watermark.png"/><pic:cNvPicPr/></pic:nvPicPr>
+            <pic:blipFill><a:blip r:embed="rIdWm1"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>
+            <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${wmCx}" cy="${wmCy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>
+          </pic:pic></a:graphicData></a:graphic>
+        </wp:anchor>
+      </w:drawing>
+    </w:r>
+  </w:p>
+</w:hdr>`;
+                entries.push({ name: 'word/_rels/header1.xml.rels', data: headerRels });
+                entries.push({ name: 'word/header1.xml', data: headerXml });
+                entries.push({ name: 'word/media/watermark.png', data: watermarkInfo.bytes });
+            }
+
+            return createDocxZipBlob(entries);
         }
 
         async function generateWordDocument(mode) {
@@ -9371,20 +9982,22 @@ OUTPUT ONLY A VALID JSON matching this schema:
             await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 
             try {
-                const imageParts = [];
+                const ctx = { media: [], docPrSeq: 10 };
                 const cleanPart = (str) => String(str || '').trim().replace(/[^\u0600-\u06FFa-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '');
                 const subjPart = cleanPart(state.header.subject);
                 const titlePart = cleanPart(state.header.examTitle) || 'امتحان';
                 const suffix = mode === 'visual' ? '_مطابق_PDF' : '';
-                const fileName = `${subjPart ? 'امتحان_' + subjPart : titlePart}${suffix}.doc`;
-                let wordHtmlDoc = '';
+                const fileName = `${subjPart ? 'امتحان_' + subjPart : titlePart}${suffix}.docx`;
+                let wordBlob = null;
 
                 if (mode === 'visual' && typeof html2canvas !== 'undefined') {
-                    // =====================================================
-                    // MODE 2: 100% PDF-Identical Visual A4 Pages inside Word
-                    // =====================================================
-                    const pageImgBlocks = [];
+                    // ==============================================================
+                    // MODE 2: 100% PDF-Identical Native .docx (Zero Blank Pages)
+                    // ==============================================================
+                    const bodyParts = [];
                     const a4W = 210, a4H = 297;
+                    const maxImgW_Emu = 208.5 * 36000;
+                    const maxImgH_Emu = 295.0 * 36000;
 
                     for (let i = 0; i < pageNodes.length; i++) {
                         if (loadingTxt) loadingTxt.textContent = `جاري تصوير الصفحة ${i + 1} من ${pageNodes.length} بدقة A4...`;
@@ -9440,44 +10053,70 @@ OUTPUT ONLY A VALID JSON matching this schema:
                             oCtx.drawImage(canvas, 0, srcY, canvas.width, srcH, 0, topPadCanvas, canvas.width, srcH);
 
                             const jpgUrl = outCanvas.toDataURL('image/jpeg', 0.94);
-                            const loc = registerWordImagePart(jpgUrl, imageParts, 'image/jpeg');
-                            const dispW = 790;
-                            const dispH = Math.min(1110, Math.round((outCanvas.height * dispW) / outCanvas.width));
-                            const pageBreak = pageImgBlocks.length > 0 ? '<br clear="all" style="page-break-before:always;mso-break-type:section-break;" />' : '';
-                            pageImgBlocks.push(`${pageBreak}<p style="margin:0;padding:0;line-height:1;font-size:1pt;text-align:center;"><img src="${loc}" width="${dispW}" height="${dispH}" style="width:${dispW}px;height:${dispH}px;" /></p>`);
+                            const reg = docxRegisterMedia(ctx, jpgUrl, 'image/jpeg');
+                            if (!reg) continue;
+
+                            let cx = maxImgW_Emu;
+                            let cy = Math.round(cx * (outCanvas.height / outCanvas.width));
+                            if (cy > maxImgH_Emu) {
+                                const r = maxImgH_Emu / cy;
+                                cy = maxImgH_Emu;
+                                cx = Math.round(cx * r);
+                            }
+
+                            bodyParts.push(docxMakeParagraph(
+                                docxMakeDrawingRun(reg.rId, reg.docPrId, cx, cy),
+                                { align: 'center', before: 0, after: 0, line: 240, pageBreakBefore: bodyParts.length > 0 }
+                            ));
                         }
                     }
 
-                    wordHtmlDoc = `<!DOCTYPE html>
-<html xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40" dir="rtl" lang="ar">
-<head>
-<meta charset="utf-8" />
-<title>${state.header.examTitle || 'امتحان'}</title>
-<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->
-<style>
-@page WordSection1 { size: 210mm 297mm; margin: 0mm 0mm 0mm 0mm; mso-header-margin: 0mm; mso-footer-margin: 0mm; }
-div.WordSection1 { page: WordSection1; }
-body { margin: 0; padding: 0; background: #ffffff; }
-</style>
-</head>
-<body><div class="WordSection1">${pageImgBlocks.join('\n')}</div></body></html>`;
+                    wordBlob = assembleDocxPackage(bodyParts.join('\n'), {
+                        media: ctx.media,
+                        marginsTwips: { top: 0, right: 0, bottom: 0, left: 0 },
+                        isRtl: true,
+                        watermarkInfo: null,
+                        baseFsPt: 10
+                    });
                 } else {
-                    // =====================================================
-                    // MODE 1: Fully Editable & Properly Formatted Word (.doc)
-                    // =====================================================
+                    // ==============================================================
+                    // MODE 1: Native Editable Formatted .docx (Zero Blank Pages)
+                    // ==============================================================
                     const qDir = state.layout.direction || 'rtl';
                     const isLtr = qDir === 'ltr';
+                    const isRtl = !isLtr;
                     const qAlign = isLtr ? 'left' : 'right';
-                    const baseFsPt = Math.max(9.5, Math.round((state.layout.fontSize || 14) * 0.78 * 10) / 10);
-                    const printableWidthPx = Math.max(480, Math.round((210 - activeMargins.left - activeMargins.right) * 3.7795) - 10);
+                    const isMin = !!state.header.isMinisterial;
+                    const baseFsPt = isMin ? 8.5 : Math.max(9.5, Math.min(12.5, Math.round((state.layout.fontSize || 14) * 0.72 * 2) / 2));
 
-                    let logoLoc = null;
+                    const marginsTwips = {
+                        top: Math.round(activeMargins.top * 56.6929),
+                        bottom: Math.round(activeMargins.bottom * 56.6929),
+                        right: Math.round(activeMargins.right * 56.6929),
+                        left: Math.round(activeMargins.left * 56.6929)
+                    };
+                    const contentW = Math.max(6800, 11906 - marginsTwips.left - marginsTwips.right);
+                    const printableWidthPx = Math.max(460, Math.round((210 - activeMargins.left - activeMargins.right) * 3.7795) - 12);
+
+                    // Logo & Ministerial Watermark
                     const logoSrc = state.header.logoUrl || DEFAULT_MARMARA_LOGO;
-                    if (logoSrc && logoSrc.startsWith('data:image/')) {
-                        logoLoc = registerWordImagePart(logoSrc, imageParts);
+                    let logoInfo = null;
+                    let watermarkInfo = null;
+                    if (isMin) {
+                        const wm = await docxCreateFadedWatermarkPng(logoSrc);
+                        if (wm && wm.dataUrl) {
+                            const wmMatch = wm.dataUrl.match(/^data:image\/png;base64,([\s\S]+)$/);
+                            if (wmMatch) {
+                                watermarkInfo = { bytes: docxBase64ToBytes(wmMatch[1]), width: wm.width, height: wm.height };
+                            }
+                        }
+                    } else if (logoSrc && logoSrc.startsWith('data:image/')) {
+                        const regLogo = docxRegisterMedia(ctx, logoSrc);
+                        if (regLogo) logoInfo = { rId: regLogo.rId, wPx: 62, hPx: 58 };
                     }
 
-                    const captureLiveElToWordImg = async (liveEl, scaleVal, maxW, isInline) => {
+                    // Helper: capture live visual widget / shape / equation into a real embedded PNG
+                    const captureLiveEl = async (liveEl, scaleVal, maxW, isInline) => {
                         if (typeof html2canvas === 'undefined' || !liveEl) return null;
                         const rect = liveEl.getBoundingClientRect();
                         if (rect.width < 2 || rect.height < 2) return null;
@@ -9490,9 +10129,8 @@ body { margin: 0; padding: 0; background: #ffffff; }
                                 logging: false,
                                 ignoreElements: (el) => !!(el && el.classList && (el.classList.contains('no-print') || el.classList.contains('edu-widget-bar') || el.classList.contains('edu-card-remove-btn') || el.classList.contains('edu-frac-mini-ctrls') || el.classList.contains('exam-free-object-controls') || el.classList.contains('resize-handle')))
                             });
-                            const dataUrl = c.toDataURL('image/png');
-                            const loc = registerWordImagePart(dataUrl, imageParts, 'image/png');
-                            if (!loc) return null;
+                            const reg = docxRegisterMedia(ctx, c.toDataURL('image/png'), 'image/png');
+                            if (!reg) return null;
                             let dispW = Math.round(rect.width);
                             let dispH = Math.round(rect.height);
                             if (maxW && dispW > maxW) {
@@ -9500,27 +10138,116 @@ body { margin: 0; padding: 0; background: #ffffff; }
                                 dispW = maxW;
                                 dispH = Math.max(12, Math.round(dispH * r));
                             }
-                            if (isInline) {
-                                return `<img src="${loc}" width="${dispW}" height="${dispH}" style="width:${dispW}px;height:${dispH}px;vertical-align:middle;" />`;
-                            }
-                            return `<div style="text-align:center;margin:4pt 0;"><img src="${loc}" width="${dispW}" height="${dispH}" style="width:${dispW}px;height:${dispH}px;" /></div>`;
+                            return { rId: reg.rId, wPx: dispW, hPx: dispH };
                         } catch (e) {
                             return null;
                         }
                     };
 
-                    const pagesOutHtml = [];
+                    // Helper: clone a live editable container and replace all visuals/math/images with docx media markers
+                    const prepareCloneWithMedia = async (liveHost) => {
+                        if (!liveHost) return null;
+                        const cloneHost = liveHost.cloneNode(true);
+                        const visualSel = '.edu-widget, [data-ws-kind], .shape-rendered-container';
+
+                        // 1. Visual widgets & geometric shapes
+                        const liveVisuals = Array.from(liveHost.querySelectorAll(visualSel));
+                        const cloneVisuals = Array.from(cloneHost.querySelectorAll(visualSel));
+                        for (let vi = 0; vi < liveVisuals.length; vi++) {
+                            const cap = await captureLiveEl(liveVisuals[vi], 2, printableWidthPx, false);
+                            if (cap && cloneVisuals[vi] && cloneVisuals[vi].parentNode) {
+                                const holder = document.createElement('div');
+                                holder.dataset.docxBlockImg = '1';
+                                const im = document.createElement('img');
+                                im.dataset.docxRid = cap.rId;
+                                im.dataset.docxW = String(cap.wPx);
+                                im.dataset.docxH = String(cap.hPx);
+                                holder.appendChild(im);
+                                cloneVisuals[vi].parentNode.replaceChild(holder, cloneVisuals[vi]);
+                            }
+                        }
+
+                        // 2. Inline KaTeX math formulas
+                        const liveMaths = Array.from(liveHost.querySelectorAll('.math-rendered-inline, .katex')).filter(el => !el.closest(visualSel) && !(el.classList.contains('katex') && el.closest('.math-rendered-inline')));
+                        const cloneMaths = Array.from(cloneHost.querySelectorAll('.math-rendered-inline, .katex')).filter(el => !el.closest(visualSel) && !(el.classList.contains('katex') && el.closest('.math-rendered-inline')));
+                        for (let mi = 0; mi < liveMaths.length; mi++) {
+                            const cap = await captureLiveEl(liveMaths[mi], 3, printableWidthPx, true);
+                            if (cap && cloneMaths[mi] && cloneMaths[mi].parentNode) {
+                                const im = document.createElement('img');
+                                im.dataset.docxRid = cap.rId;
+                                im.dataset.docxW = String(cap.wPx);
+                                im.dataset.docxH = String(cap.hPx);
+                                cloneMaths[mi].parentNode.replaceChild(im, cloneMaths[mi]);
+                            }
+                        }
+
+                        // 3. Uploaded images with captions (.img-resize-wrapper)
+                        const liveImgWraps = Array.from(liveHost.querySelectorAll('.img-resize-wrapper'));
+                        const cloneImgWraps = Array.from(cloneHost.querySelectorAll('.img-resize-wrapper'));
+                        for (let ii = 0; ii < liveImgWraps.length; ii++) {
+                            const liveImg = liveImgWraps[ii].querySelector('img');
+                            const capTxt = cloneImgWraps[ii]?.querySelector('.img-caption')?.textContent?.trim() || '';
+                            if (liveImg && cloneImgWraps[ii] && cloneImgWraps[ii].parentNode) {
+                                const dataUrl = await docxDataUrlFromImage(liveImg);
+                                const reg = docxRegisterMedia(ctx, dataUrl);
+                                if (reg) {
+                                    const rawW = parseInt(liveImgWraps[ii].dataset.imageWidth, 10) || liveImg.offsetWidth || 220;
+                                    const dispW = Math.min(printableWidthPx, Math.max(60, rawW));
+                                    const ratio = (liveImg.naturalHeight && liveImg.naturalWidth) ? (liveImg.naturalHeight / liveImg.naturalWidth) : 0.75;
+                                    const dispH = Math.round(dispW * ratio);
+                                    const holder = document.createElement('div');
+                                    holder.dataset.docxBlockImg = '1';
+                                    if (capTxt) holder.dataset.docxCaption = capTxt;
+                                    const im = document.createElement('img');
+                                    im.dataset.docxRid = reg.rId;
+                                    im.dataset.docxW = String(dispW);
+                                    im.dataset.docxH = String(dispH);
+                                    holder.appendChild(im);
+                                    cloneImgWraps[ii].parentNode.replaceChild(holder, cloneImgWraps[ii]);
+                                }
+                            }
+                        }
+
+                        // 4. Plain <img> elements inside ministerial blocks
+                        const livePlainImgs = Array.from(liveHost.querySelectorAll('img')).filter(im => !im.closest('.img-resize-wrapper') && !im.closest(visualSel));
+                        const clonePlainImgs = Array.from(cloneHost.querySelectorAll('img')).filter(im => !im.closest('.img-resize-wrapper') && !im.closest(visualSel) && !im.dataset.docxRid);
+                        for (let pi = 0; pi < Math.min(livePlainImgs.length, clonePlainImgs.length); pi++) {
+                            const dataUrl = await docxDataUrlFromImage(livePlainImgs[pi]);
+                            const reg = docxRegisterMedia(ctx, dataUrl);
+                            if (reg) {
+                                const dispW = Math.min(printableWidthPx, livePlainImgs[pi].offsetWidth || 220);
+                                const ratio = (livePlainImgs[pi].naturalHeight && livePlainImgs[pi].naturalWidth) ? (livePlainImgs[pi].naturalHeight / livePlainImgs[pi].naturalWidth) : 0.75;
+                                const dispH = Math.round(dispW * ratio);
+                                const holder = document.createElement('div');
+                                holder.dataset.docxBlockImg = '1';
+                                const im = document.createElement('img');
+                                im.dataset.docxRid = reg.rId;
+                                im.dataset.docxW = String(dispW);
+                                im.dataset.docxH = String(dispH);
+                                holder.appendChild(im);
+                                if (clonePlainImgs[pi].parentNode) clonePlainImgs[pi].parentNode.replaceChild(holder, clonePlainImgs[pi]);
+                            }
+                        }
+
+                        cloneHost.querySelectorAll('.no-print, .q-action-bar, button, input[type="checkbox"], .img-resize-toolbar, .img-resize-handle').forEach(n => n.remove());
+                        return cloneHost;
+                    };
+
+                    const allBodyBlocks = [];
                     let runningQNum = state.startQuestionNumber || 1;
+                    const baseRunOpts = { rtl: isRtl, sz: baseFsPt, color: '0f172a', line: isMin ? 245 : 265 };
 
                     for (let pIdx = 0; pIdx < pageNodes.length; pIdx++) {
-                        if (loadingTxt) loadingTxt.textContent = `جاري تنسيق الصفحة ${pIdx + 1} من ${pageNodes.length} وتحويل الرسومات والجداول...`;
+                        if (loadingTxt) loadingTxt.textContent = `جاري تنسيق الصفحة ${pIdx + 1} من ${pageNodes.length} بصيغة Word الأصلية...`;
                         const livePageEl = pageNodes[pIdx];
                         const pageData = state.pages[pIdx];
                         if (!pageData) continue;
 
-                        let pageInner = state.header.isMinisterial
-                            ? buildWordMinisterialHeaderTable(pIdx, pageNodes.length)
-                            : buildWordStandardHeaderTable(logoLoc);
+                        const usePageBreak = pIdx > 0;
+                        allBodyBlocks.push(isMin
+                            ? buildDocxMinisterialHeader(pIdx, pageNodes.length, contentW, usePageBreak)
+                            : buildDocxStandardHeader(ctx, logoInfo, contentW, usePageBreak)
+                        );
 
                         const liveQItems = Array.from(livePageEl.querySelectorAll(':scope > .questions-container > .question-item'));
 
@@ -9529,81 +10256,12 @@ body { margin: 0; padding: 0; background: #ffffff; }
                             const liveQItem = liveQItems[qIdx];
                             if (!liveQItem) continue;
 
-                            const processRichContainer = async (liveHost) => {
-                                if (!liveHost) return '';
-                                const cloneHost = liveHost.cloneNode(true);
-
-                                const visualSel = '.edu-widget, [data-ws-kind], .shape-rendered-container';
-                                const liveVisuals = Array.from(liveHost.querySelectorAll(visualSel));
-                                const cloneVisuals = Array.from(cloneHost.querySelectorAll(visualSel));
-                                for (let vi = 0; vi < liveVisuals.length; vi++) {
-                                    const imgTag = await captureLiveElToWordImg(liveVisuals[vi], 2, printableWidthPx, false);
-                                    if (imgTag && cloneVisuals[vi] && cloneVisuals[vi].parentNode) {
-                                        const holder = document.createElement('div');
-                                        holder.innerHTML = imgTag;
-                                        cloneVisuals[vi].parentNode.replaceChild(holder.firstChild, cloneVisuals[vi]);
-                                    }
-                                }
-
-                                const liveMaths = Array.from(liveHost.querySelectorAll('.math-rendered-inline, .katex')).filter(el => !el.closest(visualSel) && !(el.classList.contains('katex') && el.closest('.math-rendered-inline')));
-                                const cloneMaths = Array.from(cloneHost.querySelectorAll('.math-rendered-inline, .katex')).filter(el => !el.closest(visualSel) && !(el.classList.contains('katex') && el.closest('.math-rendered-inline')));
-                                for (let mi = 0; mi < liveMaths.length; mi++) {
-                                    const imgTag = await captureLiveElToWordImg(liveMaths[mi], 3, printableWidthPx, true);
-                                    if (imgTag && cloneMaths[mi] && cloneMaths[mi].parentNode) {
-                                        const holder = document.createElement('span');
-                                        holder.innerHTML = imgTag;
-                                        cloneMaths[mi].parentNode.replaceChild(holder.firstChild, cloneMaths[mi]);
-                                    }
-                                }
-
-                                const liveImgWraps = Array.from(liveHost.querySelectorAll('.img-resize-wrapper'));
-                                const cloneImgWraps = Array.from(cloneHost.querySelectorAll('.img-resize-wrapper'));
-                                for (let ii = 0; ii < liveImgWraps.length; ii++) {
-                                    const liveImg = liveImgWraps[ii].querySelector('img');
-                                    const captionEl = cloneImgWraps[ii]?.querySelector('.img-caption');
-                                    const captionTxt = captionEl ? captionEl.textContent.trim() : '';
-                                    if (liveImg && cloneImgWraps[ii] && cloneImgWraps[ii].parentNode) {
-                                        const dataUrl = await dataUrlFromImageElement(liveImg);
-                                        const loc = registerWordImagePart(dataUrl, imageParts);
-                                        if (loc) {
-                                            const rawW = parseInt(liveImgWraps[ii].dataset.imageWidth, 10) || liveImg.offsetWidth || 220;
-                                            const dispW = Math.min(printableWidthPx, Math.max(60, rawW));
-                                            const ratio = (liveImg.naturalHeight && liveImg.naturalWidth) ? (liveImg.naturalHeight / liveImg.naturalWidth) : 0.75;
-                                            const dispH = Math.round(dispW * ratio);
-                                            const fig = document.createElement('div');
-                                            fig.setAttribute('style', 'text-align:center;margin:5pt 0;');
-                                            fig.innerHTML = `<img src="${loc}" width="${dispW}" height="${dispH}" style="width:${dispW}px;height:${dispH}px;" />` + (captionTxt ? `<div style="font-size:9.5pt;color:#334155;margin-top:2pt;">${captionTxt}</div>` : '');
-                                            cloneImgWraps[ii].parentNode.replaceChild(fig, cloneImgWraps[ii]);
-                                        }
-                                    }
-                                }
-
-                                const livePlainImgs = Array.from(liveHost.querySelectorAll('img')).filter(im => !im.closest('.img-resize-wrapper') && !im.closest(visualSel));
-                                const clonePlainImgs = Array.from(cloneHost.querySelectorAll('img')).filter(im => !im.closest('.img-resize-wrapper') && !im.closest(visualSel) && !(im.getAttribute('src') || '').startsWith('file:///C:/marmara/'));
-                                for (let pi = 0; pi < Math.min(livePlainImgs.length, clonePlainImgs.length); pi++) {
-                                    const dataUrl = await dataUrlFromImageElement(livePlainImgs[pi]);
-                                    const loc = registerWordImagePart(dataUrl, imageParts);
-                                    if (loc) {
-                                        const w = Math.min(printableWidthPx, livePlainImgs[pi].offsetWidth || 240);
-                                        const h = Math.round(w * ((livePlainImgs[pi].naturalHeight || 180) / (livePlainImgs[pi].naturalWidth || 240)));
-                                        clonePlainImgs[pi].setAttribute('src', loc);
-                                        clonePlainImgs[pi].setAttribute('width', String(w));
-                                        clonePlainImgs[pi].setAttribute('height', String(h));
-                                        clonePlainImgs[pi].setAttribute('style', `width:${w}px;height:${h}px;`);
-                                    }
-                                }
-
-                                cloneHost.querySelectorAll('.no-print, .q-action-bar, button, input[type="checkbox"], .img-resize-toolbar, .img-resize-handle').forEach(n => n.remove());
-                                cloneHost.querySelectorAll('[contenteditable]').forEach(n => { n.removeAttribute('contenteditable'); n.removeAttribute('spellcheck'); });
-
-                                convertCssLayoutsToWordTables(cloneHost, qDir);
-                                return cloneHost.innerHTML;
-                            };
-
                             if (q.type === 'ministerial_block') {
                                 const liveMinHost = liveQItem.querySelector('.min-block-editable');
-                                const blockHtml = await processRichContainer(liveMinHost);
-                                pageInner += `<div style="margin-bottom:${Math.max(4, Math.round((state.layout.questionSpacing || 5) * 0.7))}pt;direction:${qDir};text-align:${qAlign};">${blockHtml}</div>`;
+                                const prep = await prepareCloneWithMedia(liveMinHost);
+                                if (prep) {
+                                    allBodyBlocks.push(docxNodesToBlocks(prep, baseRunOpts, contentW, ctx));
+                                }
                                 continue;
                             }
 
@@ -9613,143 +10271,163 @@ body { margin: 0; padding: 0; background: #ffffff; }
                                 runningQNum++;
                             }
                             const showMarks = state.layout.showQuestionMarks !== false && !q.hideMarks && q.type !== 'instruction';
-                            const marksHtml = showMarks ? ` <span style="color:#0f766e;font-weight:bold;font-size:${Math.max(8.5, baseFsPt - 1)}pt;">(${q.marks !== undefined ? q.marks : 2} ${isLtr ? 'marks' : 'درجات'})</span>` : '';
+                            const qColor = (q.color || '#0f172a').replace('#', '');
+                            const qRunOpts = { ...baseRunOpts, color: qColor, bold: true };
+
+                            let headerRuns = '';
+                            if (label) headerRuns += docxMakeRun(label, { rtl: isRtl, bold: true, sz: baseFsPt, color: '115e59' });
+                            if (showMarks) headerRuns += docxMakeRun(`(${q.marks !== undefined ? q.marks : 2} ${isLtr ? 'marks' : 'درجات'}) `, { rtl: isRtl, bold: true, sz: Math.max(8, baseFsPt - 1), color: '0f766e' });
 
                             const liveTextHost = liveQItem.querySelector('.q-text-editable');
-                            const qTextHtml = await processRichContainer(liveTextHost);
-                            const tfHtml = q.type === 'tf' ? ` <span style="border:1pt solid #64748b;background:#f8fafc;padding:1pt 6pt;font-weight:bold;">( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )</span>` : '';
-                            const qColor = q.color || '#0f172a';
+                            const prepText = await prepareCloneWithMedia(liveTextHost);
+                            const tfRun = q.type === 'tf' ? docxMakeRun('   (        )', { rtl: isRtl, bold: true, sz: baseFsPt, color: '0f172a', shading: 'f8fafc' }) : '';
 
-                            let qBlock = `<div style="margin-bottom:${Math.max(6, Math.round((state.layout.questionSpacing || 10) * 0.75))}pt;direction:${qDir};text-align:${qAlign};color:${qColor};">`;
-                            qBlock += `<div style="font-weight:bold;line-height:1.55;">`;
-                            if (label) qBlock += `<span style="color:#115e59;font-weight:bold;">${label}</span>`;
-                            if (marksHtml) qBlock += marksHtml + ' ';
-                            qBlock += `<span>${qTextHtml}</span>${tfHtml}</div>`;
+                            if (prepText) {
+                                const hasComplexBlocks = !!prepText.querySelector('table, [data-adv-kind="match"], [data-docx-block-img="1"]');
+                                if (!hasComplexBlocks) {
+                                    const textRuns = docxSerializeInlineNodes(prepText.childNodes, qRunOpts, ctx);
+                                    allBodyBlocks.push(docxMakeParagraph(headerRuns + textRuns + tfRun, { rtl: isRtl, align: qAlign, before: 40, after: 45, line: 270 }));
+                                } else {
+                                    if (headerRuns) allBodyBlocks.push(docxMakeParagraph(headerRuns, { rtl: isRtl, align: qAlign, before: 40, after: 20, keepNext: true }));
+                                    allBodyBlocks.push(docxNodesToBlocks(prepText, qRunOpts, contentW, ctx));
+                                    if (tfRun) allBodyBlocks.push(docxMakeParagraph(tfRun, { rtl: isRtl, align: qAlign, before: 0, after: 30 }));
+                                }
+                            } else if (headerRuns) {
+                                allBodyBlocks.push(docxMakeParagraph(headerRuns + tfRun, { rtl: isRtl, align: qAlign, before: 40, after: 40 }));
+                            }
 
+                            // MCQ Options -> native 2-col or 1-col borderless Word table
                             if (q.type === 'mcq' && q.options && q.options.length > 0) {
                                 const liveOpts = Array.from(liveQItem.querySelectorAll('.mcq-opt-edit'));
                                 const hasLong = q.options.some(o => String(o || '').length > 35);
                                 const cols = hasLong ? 1 : 2;
-                                const letters = isLtr ? ['A)', 'B)', 'C)', 'D)', 'E)', 'F)'] : ['أ)', 'ب)', 'جـ)', 'د)', 'هـ)', 'و)'];
-                                qBlock += `<table width="100%" dir="${qDir}" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-top:4pt;">`;
+                                const letters = isLtr ? ['A) ', 'B) ', 'C) ', 'D) ', 'E) ', 'F) '] : ['أ) ', 'ب) ', 'جـ) ', 'د) ', 'هـ) ', 'و) '];
+                                const colW = cols === 2 ? [Math.floor(contentW / 2), contentW - Math.floor(contentW / 2)] : [contentW];
+                                const rowsXml = [];
                                 for (let oi = 0; oi < q.options.length; oi += cols) {
-                                    qBlock += '<tr>';
+                                    let cells = '';
                                     for (let c = 0; c < cols; c++) {
                                         const idx = oi + c;
                                         if (idx < q.options.length) {
-                                            const optHtml = liveOpts[idx] ? await processRichContainer(liveOpts[idx]) : (q.options[idx] || '');
-                                            qBlock += `<td width="${cols === 2 ? '50%' : '100%'}" valign="top" style="padding:2pt 6pt;text-align:${qAlign};font-weight:normal;color:#1e293b;"><b style="color:#115e59;">${letters[idx] || (idx + 1) + ')'}</b> ${optHtml}</td>`;
+                                            const prepOpt = liveOpts[idx] ? await prepareCloneWithMedia(liveOpts[idx]) : null;
+                                            const optRuns = prepOpt ? docxSerializeInlineNodes(prepOpt.childNodes, { rtl: isRtl, sz: baseFsPt - 0.5, color: '1e293b' }, ctx) : docxMakeRun(q.options[idx] || '', { rtl: isRtl, sz: baseFsPt - 0.5 });
+                                            const lRun = docxMakeRun(letters[idx] || `${idx + 1}) `, { rtl: isRtl, bold: true, sz: baseFsPt - 0.5, color: '115e59' });
+                                            cells += docxMakeCell(docxMakeParagraph(lRun + optRuns, { rtl: isRtl, align: qAlign, before: 0, after: 15, line: 255 }), { widthTwips: colW[c] });
                                         } else {
-                                            qBlock += `<td width="50%">&nbsp;</td>`;
+                                            cells += docxMakeCell('', { widthTwips: colW[c] });
                                         }
                                     }
-                                    qBlock += '</tr>';
+                                    rowsXml.push(cells);
                                 }
-                                qBlock += '</table>';
+                                allBodyBlocks.push(docxMakeTable(rowsXml, colW, { rtl: isRtl, bordered: false, padV: 20, padH: 60 }) + docxSpacerP(35));
                             }
 
+                            // Poem Verses -> native 2-column warm-tinted Word table
                             if (q.type === 'poem' && q.verses && q.verses.length > 0) {
                                 const liveSadrs = Array.from(liveQItem.querySelectorAll('[data-poem-field="sadr"]'));
                                 const liveAjas = Array.from(liveQItem.querySelectorAll('[data-poem-field="aja"]'));
-                                qBlock += `<table width="100%" dir="${qDir}" cellpadding="4" cellspacing="0" style="width:100%;border-collapse:collapse;margin:5pt 0;background:#fffbeb;border:1pt solid #fde68a;border-${isLtr ? 'left' : 'right'}:3pt solid #d97706;">`;
+                                const halfW = Math.floor(contentW / 2);
+                                const colW = [halfW, contentW - halfW];
+                                const rowsXml = [];
                                 for (let vi = 0; vi < q.verses.length; vi++) {
-                                    const sHtml = liveSadrs[vi] ? await processRichContainer(liveSadrs[vi]) : (q.verses[vi].sadr || '');
-                                    const aHtml = liveAjas[vi] ? await processRichContainer(liveAjas[vi]) : (q.verses[vi].aja || '');
-                                    qBlock += `<tr><td width="50%" style="padding:3pt 8pt;border-bottom:0.75pt dotted #fcd34d;font-weight:bold;text-align:${isLtr ? 'left' : 'right'};">${sHtml}</td><td width="50%" style="padding:3pt 8pt;border-bottom:0.75pt dotted #fcd34d;font-weight:bold;text-align:${isLtr ? 'right' : 'left'};">${aHtml}</td></tr>`;
+                                    const pS = liveSadrs[vi] ? await prepareCloneWithMedia(liveSadrs[vi]) : null;
+                                    const pA = liveAjas[vi] ? await prepareCloneWithMedia(liveAjas[vi]) : null;
+                                    const sRuns = pS ? docxSerializeInlineNodes(pS.childNodes, { rtl: isRtl, bold: true, sz: baseFsPt - 0.5, color: '0f172a' }, ctx) : docxMakeRun(q.verses[vi].sadr || '', { rtl: isRtl, bold: true, sz: baseFsPt - 0.5 });
+                                    const aRuns = pA ? docxSerializeInlineNodes(pA.childNodes, { rtl: isRtl, bold: true, sz: baseFsPt - 0.5, color: '0f172a' }, ctx) : docxMakeRun(q.verses[vi].aja || '', { rtl: isRtl, bold: true, sz: baseFsPt - 0.5 });
+                                    rowsXml.push(
+                                        docxMakeCell(docxMakeParagraph(sRuns, { rtl: isRtl, align: isLtr ? 'left' : 'right', after: 10 }), { widthTwips: colW[0], shading: 'fffbeb' }) +
+                                        docxMakeCell(docxMakeParagraph(aRuns, { rtl: isRtl, align: isLtr ? 'right' : 'left', after: 10 }), { widthTwips: colW[1], shading: 'fffbeb' })
+                                    );
                                 }
-                                qBlock += '</table>';
+                                allBodyBlocks.push(docxMakeTable(rowsXml, colW, {
+                                    rtl: isRtl,
+                                    padV: 35,
+                                    padH: 80,
+                                    customBorders: {
+                                        top: { val: 'single', sz: 4, color: 'fde68a' },
+                                        bottom: { val: 'single', sz: 4, color: 'fde68a' },
+                                        left: { val: 'single', sz: isLtr ? 18 : 4, color: isLtr ? 'd97706' : 'fde68a' },
+                                        right: { val: 'single', sz: isLtr ? 4 : 18, color: isLtr ? 'fde68a' : 'd97706' },
+                                        insideH: { val: 'dotted', sz: 4, color: 'fcd34d' },
+                                        insideV: 'none'
+                                    }
+                                }) + docxSpacerP(45));
                             }
 
+                            // Sub-items -> indented paragraphs with teal accent border
                             if (q.subItems && q.subItems.length > 0) {
                                 const liveSubTexts = Array.from(liveQItem.querySelectorAll('.subitem-text-edit'));
                                 const liveSubChoices = Array.from(liveQItem.querySelectorAll('.subitem-choices-edit'));
-                                qBlock += `<table width="100%" dir="${qDir}" cellpadding="2" cellspacing="0" style="width:100%;border-collapse:collapse;margin-top:4pt;border-${isLtr ? 'left' : 'right'}:2pt solid #14b8a6;">`;
                                 let choicePtr = 0;
                                 for (let si = 0; si < q.subItems.length; si++) {
                                     const sub = q.subItems[si];
-                                    const stHtml = liveSubTexts[si] ? await processRichContainer(liveSubTexts[si]) : (sub.text || '');
-                                    let scHtml = '';
+                                    const pSt = liveSubTexts[si] ? await prepareCloneWithMedia(liveSubTexts[si]) : null;
+                                    let runs = '';
+                                    if (sub.symbol) runs += docxMakeRun(`${sub.symbol}: `, { rtl: isRtl, bold: true, sz: baseFsPt - 0.5, color: '115e59' });
+                                    runs += pSt ? docxSerializeInlineNodes(pSt.childNodes, { rtl: isRtl, bold: true, sz: baseFsPt - 0.5, color: '1e293b' }, ctx) : docxMakeRun(sub.text || '', { rtl: isRtl, bold: true, sz: baseFsPt - 0.5 });
                                     if (sub.choicesText) {
-                                        const rawCh = liveSubChoices[choicePtr] ? await processRichContainer(liveSubChoices[choicePtr]) : sub.choicesText;
+                                        const pCh = liveSubChoices[choicePtr] ? await prepareCloneWithMedia(liveSubChoices[choicePtr]) : null;
                                         choicePtr++;
-                                        scHtml = ` <span style="background:#f8fafc;border:0.75pt solid #cbd5e1;padding:1pt 5pt;font-weight:normal;color:#334155;">${rawCh}</span>`;
+                                        runs += docxMakeRun('   ', { rtl: isRtl, sz: baseFsPt - 0.5 });
+                                        runs += pCh ? docxSerializeInlineNodes(pCh.childNodes, { rtl: isRtl, sz: baseFsPt - 0.5, color: '334155', shading: 'f8fafc' }, ctx) : docxMakeRun(sub.choicesText, { rtl: isRtl, sz: baseFsPt - 0.5, color: '334155', shading: 'f8fafc' });
                                     }
-                                    const sym = sub.symbol ? `<b style="color:#115e59;">${sub.symbol}:</b> ` : '';
-                                    qBlock += `<tr><td style="padding:2pt 8pt;text-align:${qAlign};line-height:1.55;">${sym}<b>${stHtml}</b>${scHtml}</td></tr>`;
+                                    const accentBorder = isLtr ? { left: { val: 'single', sz: 12, color: '14b8a6', space: 6 } } : { right: { val: 'single', sz: 12, color: '14b8a6', space: 6 } };
+                                    allBodyBlocks.push(docxMakeParagraph(runs, { rtl: isRtl, align: qAlign, before: 15, after: 35, line: 265, indentStart: 160, borders: accentBorder }));
                                 }
-                                qBlock += '</table>';
                             }
 
+                            // Question-level floating shapes
                             const liveFreeQObjs = Array.from(liveQItem.querySelectorAll('.question-free-object'));
                             for (const fObj of liveFreeQObjs) {
-                                const imgTag = await captureLiveElToWordImg(fObj, 2, printableWidthPx, false);
-                                if (imgTag) qBlock += imgTag;
+                                const cap = await captureLiveEl(fObj, 2, printableWidthPx, false);
+                                if (cap) {
+                                    allBodyBlocks.push(docxMakeParagraph(docxMakeDrawingRun(cap.rId, ++ctx.docPrSeq, cap.wPx * 9525, cap.hPx * 9525), { align: 'center', before: 20, after: 30 }));
+                                }
                             }
 
+                            // Answer lines -> clean dotted bottom-bordered paragraphs
                             const lineCount = q.answerLines !== undefined ? parseInt(q.answerLines, 10) : 0;
                             if (lineCount > 0) {
-                                qBlock += `<table width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;margin-top:4pt;">`;
                                 for (let l = 0; l < lineCount; l++) {
-                                    qBlock += `<tr><td style="height:16pt;border-bottom:1pt dotted #64748b;">&nbsp;</td></tr>`;
+                                    allBodyBlocks.push(docxMakeParagraph('', {
+                                        rtl: isRtl,
+                                        before: 0,
+                                        after: 60,
+                                        line: 260,
+                                        borders: { bottom: { val: 'dotted', sz: 6, color: '64748b', space: 1 } }
+                                    }));
                                 }
-                                qBlock += '</table>';
                             }
-
-                            qBlock += '</div>';
-                            pageInner += qBlock;
                         }
 
+                        // Page-level floating shapes
                         const liveFreePageObjs = Array.from(livePageEl.querySelectorAll(':scope > .exam-free-object'));
                         for (const fObj of liveFreePageObjs) {
-                            const imgTag = await captureLiveElToWordImg(fObj, 2, printableWidthPx, false);
-                            if (imgTag) pageInner += imgTag;
+                            const cap = await captureLiveEl(fObj, 2, printableWidthPx, false);
+                            if (cap) {
+                                allBodyBlocks.push(docxMakeParagraph(docxMakeDrawingRun(cap.rId, ++ctx.docPrSeq, cap.wPx * 9525, cap.hPx * 9525), { align: 'center', before: 20, after: 30 }));
+                            }
                         }
-
-                        pagesOutHtml.push(pageInner);
                     }
 
-                    const joinedPages = pagesOutHtml.join('\n<br clear="all" style="page-break-before:always;mso-break-type:section-break;" />\n');
-                    wordHtmlDoc = `<!DOCTYPE html>
-<html xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40" dir="rtl" lang="ar">
-<head>
-<meta charset="utf-8" />
-<title>${state.header.examTitle || 'امتحان'}</title>
-<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->
-<style>
-@page WordSection1 {
-    size: 210mm 297mm;
-    margin: ${activeMargins.top}mm ${activeMargins.right}mm ${activeMargins.bottom}mm ${activeMargins.left}mm;
-    mso-header-margin: 8mm;
-    mso-footer-margin: 8mm;
-    mso-paper-source: 0;
-}
-div.WordSection1 { page: WordSection1; }
-body {
-    font-family: 'Cairo', 'Segoe UI', 'Arial', sans-serif;
-    mso-bidi-font-family: 'Cairo', 'Arial', sans-serif;
-    font-size: ${baseFsPt}pt;
-    color: #0f172a;
-    direction: rtl;
-    text-align: right;
-    line-height: 1.5;
-}
-table { font-family: 'Cairo', 'Segoe UI', 'Arial', sans-serif; font-size: ${baseFsPt}pt; }
-p { margin: 0 0 3pt 0; }
-</style>
-</head>
-<body><div class="WordSection1">${joinedPages}</div></body></html>`;
+                    wordBlob = assembleDocxPackage(allBodyBlocks.join('\n'), {
+                        media: ctx.media,
+                        marginsTwips,
+                        isRtl: true,
+                        watermarkInfo,
+                        baseFsPt
+                    });
                 }
 
-                const wordBlob = buildWordMhtmlBlob(wordHtmlDoc, imageParts);
-                const wordFile = new File([wordBlob], fileName, { type: 'application/msword' });
+                const wordFile = new File([wordBlob], fileName, { type: DOCX_MIME });
                 const shareTitle = `${state.header.examTitle || 'امتحان'} - ${state.header.subject || FIXED_SCHOOL_NAME}`;
-                const shareText = `مرفق ورقة الامتحان بصيغة Word (${state.header.subject || ''} - ${state.header.grade || ''}) — ${FIXED_SCHOOL_NAME}`;
+                const shareText = `مرفق ورقة الامتحان بصيغة Word (.docx) (${state.header.subject || ''} - ${state.header.grade || ''}) — ${FIXED_SCHOOL_NAME}`;
 
                 preparedWordPayload = { blob: wordBlob, file: wordFile, fileName, shareTitle, shareText };
 
                 const fnEl = document.getElementById('word-modal-filename');
                 const fsEl = document.getElementById('word-modal-filesize');
-                const modeBadge = mode === 'visual' ? 'مطابق 100% للـ PDF' : 'قابل للتعديل';
+                const modeBadge = mode === 'visual' ? 'DOCX مطابق 100% للـ PDF' : 'DOCX قابل للتعديل';
                 if (fnEl) fnEl.textContent = fileName;
                 if (fsEl) fsEl.textContent = `${modeBadge} • ${Math.max(1, Math.round(wordBlob.size / 1024))} KB`;
 
@@ -9764,9 +10442,9 @@ p { margin: 0 0 3pt 0; }
                 if (loadingBox) loadingBox.classList.add('hidden');
                 if (readyBox) readyBox.classList.remove('hidden');
             } catch (err) {
-                console.error('Word generation error:', err);
+                console.error('DOCX generation error:', err);
                 resetWordModalToChoose();
-                showToast('حدث خطأ أثناء تجهيز ملف Word، يرجى المحاولة مرة أخرى', 'warning');
+                showToast('حدث خطأ أثناء تجهيز ملف Word (.docx)، يرجى المحاولة مرة أخرى', 'warning');
             } finally {
                 document.body.classList.remove('pdf-capturing');
                 if (wrapper) { wrapper.style.transform = prevTransform; wrapper.style.zoom = prevZoom; }

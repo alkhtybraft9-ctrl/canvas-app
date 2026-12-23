@@ -4616,6 +4616,102 @@
         </div>
     </div>
 
+
+    <!-- MODAL 6: Professional Word Export Modal (Editable Formatted Mode + 100% PDF-Identical Mode) -->
+    <div id="word-export-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-[97] flex items-center justify-center hidden p-3 no-print">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-5 space-y-4 border border-slate-200">
+            <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                <h3 class="font-extrabold text-sm text-navy-900 flex items-center gap-2">
+                    <i class="fa-solid fa-file-word text-blue-700 text-lg"></i>
+                    تصدير مستند Word احترافي ومنسّق
+                </h3>
+                <button type="button" onclick="closeWordExportModal()" class="text-slate-400 hover:text-slate-700">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Step 1: Choose Word Export Mode -->
+            <div id="word-modal-choose" class="space-y-3 text-xs">
+                <p class="text-slate-600 leading-relaxed">
+                    اختر طريقة التصدير المناسبة لاحتياجك (كلا الخيارين يحافظان على تنسيق صفحة A4 والهوامش واللوغو والرسومات والجداول داخل Microsoft Word):
+                </p>
+
+                <button type="button" onclick="generateWordDocument('editable')" class="w-full text-right p-3.5 rounded-xl border-2 border-blue-200 hover:border-blue-600 bg-blue-50/50 hover:bg-blue-50 transition flex items-start gap-3 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-blue-700 text-white flex items-center justify-center shrink-0 text-base shadow">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </div>
+                    <div class="space-y-0.5 flex-1">
+                        <div class="font-extrabold text-sm text-navy-900 flex items-center justify-between gap-2">
+                            <span>1. وورد منسّق وقابل للتعديل (موصى به)</span>
+                            <span class="text-[10px] bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full font-bold">نصوص + جداول</span>
+                        </div>
+                        <p class="text-[11px] text-slate-600 leading-relaxed">
+                            يبقي النصوص والأسئلة والجداول والدرجات <strong>قابلة للتعديل والكتابة</strong> داخل Word، مع بناء الرأس واللوغو بجداول Word النظامية وتحويل الرسومات والأشكال والوسائل والمعادلات إلى صور مدمجة عالية الدقة لا تُحذف ولا تتخربط.
+                        </p>
+                    </div>
+                </button>
+
+                <button type="button" onclick="generateWordDocument('visual')" class="w-full text-right p-3.5 rounded-xl border-2 border-turquoise-200 hover:border-turquoise-600 bg-turquoise-50/50 hover:bg-turquoise-50 transition flex items-start gap-3 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-turquoise-600 text-white flex items-center justify-center shrink-0 text-base shadow">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <div class="space-y-0.5 flex-1">
+                        <div class="font-extrabold text-sm text-navy-900 flex items-center justify-between gap-2">
+                            <span>2. وورد مطابق 100% لملف PDF</span>
+                            <span class="text-[10px] bg-turquoise-100 text-turquoise-800 px-2 py-0.5 rounded-full font-bold">تطابق بصري تام</span>
+                        </div>
+                        <p class="text-[11px] text-slate-600 leading-relaxed">
+                            يصدّر كل صفحة A4 بنفس الشكل والهوامش والشفيفة الخلفية والرسوم الحرة والخطوط كما تظهر في ملف PDF تماماً (مثالي للطباعة والتوزيع المباشر دون أي تغيير في التنسيق).
+                        </p>
+                    </div>
+                </button>
+
+                <div class="flex justify-end pt-1">
+                    <button type="button" onclick="closeWordExportModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-bold">إلغاء</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Loading State -->
+            <div id="word-modal-loading" class="hidden py-6 text-center space-y-3">
+                <div class="inline-block animate-spin w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full"></div>
+                <div id="word-loading-text" class="text-sm font-extrabold text-navy-900">جاري بناء مستند Word وتضمين الرسومات والجداول...</div>
+                <p class="text-[11px] text-slate-500">يتم تحويل الهوامش واللوغو والأشكال إلى تنسيق Microsoft Word الأصلي (MHTML)</p>
+            </div>
+
+            <!-- Step 3: Ready State (Download + Direct WhatsApp Share) -->
+            <div id="word-modal-ready" class="hidden space-y-3">
+                <div class="p-3 bg-blue-50/70 border border-blue-200 rounded-xl space-y-1.5 text-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-slate-600">مستند Word جاهز (A4):</span>
+                        <span id="word-modal-filesize" class="text-[11px] font-extrabold text-blue-800 bg-white px-2 py-0.5 rounded-full border border-blue-200">0 KB</span>
+                    </div>
+                    <div id="word-modal-filename" class="font-extrabold text-navy-900 break-all bg-white p-2 rounded-lg border border-blue-100 text-[11px]" dir="auto"></div>
+                </div>
+
+                <div id="word-modal-note" class="hidden p-2.5 bg-amber-50 border border-amber-300 rounded-xl text-[11px] font-bold text-amber-900 leading-relaxed"></div>
+
+                <div class="space-y-2">
+                    <button type="button" onclick="downloadPreparedWordFile()" class="w-full py-3 bg-blue-700 hover:bg-blue-800 active:scale-[0.99] text-white rounded-xl text-sm font-extrabold shadow-md transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-download"></i>
+                        <span>حفظ / تنزيل ملف Word (.doc)</span>
+                    </button>
+                    <button type="button" id="btn-word-share-wa" onclick="executePreparedWordShare()" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-extrabold shadow transition flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>مشاركة ملف Word عبر واتساب / التطبيقات</span>
+                    </button>
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                        <button type="button" onclick="resetWordModalToChoose()" class="py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-[11px] font-bold transition">
+                            تغيير وضع التصدير
+                        </button>
+                        <button type="button" onclick="closeWordExportModal()" class="py-2 bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 rounded-lg text-[11px] font-bold transition">
+                            إغلاق
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Notification Toast -->
     <div id="toast" class="fixed bottom-5 right-5 bg-navy-900 text-white px-4 py-2.5 rounded-lg shadow-xl text-xs font-bold z-50 transform translate-y-20 opacity-0 flex items-center gap-2 pointer-events-none no-print">
         <i id="toast-icon" class="fa-solid fa-circle-check text-turquoise-400"></i>
@@ -4657,7 +4753,7 @@
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 const swCode = `
-                    const CACHE_NAME = 'marmara-exam-v19';
+                    const CACHE_NAME = 'marmara-exam-v20';
                     self.addEventListener('install', (e) => { e.waitUntil(self.skipWaiting()); });
                     self.addEventListener('activate', (e) => {
                         e.waitUntil(
@@ -8825,50 +8921,857 @@ OUTPUT ONLY A VALID JSON matching this schema:
             openEquationModal(latex);
         });
 
+        let preparedWordPayload = null;
+
         function exportToWord() {
-            let htmlContent = `
-                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-                <head>
-                    <meta charset='utf-8'>
-                    <title>${state.header.examTitle}</title>
-                    <style>
-                        body { font-family: 'Cairo', 'Segoe UI', sans-serif; direction: rtl; text-align: right; }
-                        .marks-badge { color: #0d9488; font-weight: bold; font-size: 12px; }
-                        .question-item { margin-bottom: 20px; }
-                        .choices-row { display: flex; justify-content: space-between; direction: ltr; margin-top: 10px; }
-                        .choices-row span { margin: 0 10px; }
-                        .whitespace-pre-wrap { white-space: pre-wrap; }
-                        .min-header-bar { border-bottom: 2px solid #0f172a; padding-bottom: 5px; margin-bottom: 8px; }
-                        .min-row { display: flex; justify-content: space-between; width: 100%; margin-bottom: 3px; }
-                        .min-mark { font-weight: bold; white-space: nowrap; }
-                        .min-mcq-tbl, .min-poem-tbl, .min-match-tbl { width: 100%; border-collapse: collapse; margin: 4px 0; }
-                        .min-mcq-tbl td, .min-mcq-tbl th, .min-poem-tbl td, .min-match-tbl td, .min-match-tbl th { border: 1px solid #334155; padding: 3px 6px; }
-                        .min-box, .min-box-dashed { border: 1px solid #334155; padding: 6px; margin: 4px 0; }
-                        .min-end-line { text-align: center; font-weight: bold; margin-top: 8px; }
-                    </style>
-                </head>
-                <body>
-            `;
             const wrapper = document.getElementById('pages-wrapper');
-            if (!wrapper) { showToast('لا يوجد محتوى لتصديره', 'warning'); return; }
-            const clone = wrapper.cloneNode(true);
-            clone.querySelectorAll('.katex').forEach(node => {
-                const mathmlNode = node.querySelector('.katex-mathml');
-                if (mathmlNode) {
-                    const mathTag = mathmlNode.querySelector('math');
-                    node.parentNode.replaceChild(mathTag || mathmlNode, node);
-                }
-            });
-            clone.querySelectorAll('.no-print, .opacity-0, button, input[type="checkbox"]').forEach(n => n.remove());
-            htmlContent += clone.innerHTML + `</body></html>`;
-            const blob = new Blob(['\ufeff' + htmlContent], { type: 'application/msword' });
+            if (!wrapper || !wrapper.querySelector('.a4-page')) {
+                showToast('لا يوجد محتوى لتصديره', 'warning');
+                return;
+            }
+            resetWordModalToChoose();
+            document.getElementById('word-export-modal').classList.remove('hidden');
+        }
+
+        function closeWordExportModal() {
+            document.getElementById('word-export-modal').classList.add('hidden');
+        }
+
+        function resetWordModalToChoose() {
+            preparedWordPayload = null;
+            const c = document.getElementById('word-modal-choose');
+            const l = document.getElementById('word-modal-loading');
+            const r = document.getElementById('word-modal-ready');
+            const n = document.getElementById('word-modal-note');
+            if (c) c.classList.remove('hidden');
+            if (l) l.classList.add('hidden');
+            if (r) r.classList.add('hidden');
+            if (n) { n.textContent = ''; n.classList.add('hidden'); }
+        }
+
+        function downloadPreparedWordFile() {
+            if (!preparedWordPayload) return;
+            const { blob, fileName } = preparedWordPayload;
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `${state.header.subject}_${state.header.examTitle}.doc`;
+            a.download = fileName;
+            document.body.appendChild(a);
             a.click();
-            URL.revokeObjectURL(url);
-            showToast('تم تحميل مستند Word بنجاح');
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            showToast('✅ تم تنزيل مستند Word بنجاح!');
+        }
+
+        function executePreparedWordShare() {
+            if (!preparedWordPayload) {
+                showToast('ملف Word غير جاهز بعد', 'warning');
+                return;
+            }
+            const { file, shareTitle, shareText } = preparedWordPayload;
+            const noteEl = document.getElementById('word-modal-note');
+            const fallback = (reason) => {
+                if (noteEl) {
+                    noteEl.textContent = `ℹ️ ${reason} — تم تنزيل ملف Word على جهازك لتتمكن من إرساله يدوياً.`;
+                    noteEl.classList.remove('hidden');
+                }
+                showToast(reason, 'warning');
+                downloadPreparedWordFile();
+            };
+            if (typeof navigator === 'undefined' || typeof navigator.share !== 'function') {
+                fallback('المتصفح لا يدعم المشاركة المباشرة للملفات');
+                return;
+            }
+            if (typeof navigator.canShare === 'function' && !navigator.canShare({ files: [file] })) {
+                fallback('المتصفح لا يدعم إرفاق ملفات Word عبر قائمة المشاركة');
+                return;
+            }
+            navigator.share({ title: shareTitle, text: shareText, files: [file] }).then(() => {
+                closeWordExportModal();
+                showToast('✅ تم إرسال ملف Word بنجاح!');
+            }).catch((err) => {
+                if (err && err.name === 'AbortError') { showToast('تم إلغاء المشاركة', 'info'); return; }
+                fallback(`تعذر فتح المشاركة (${err?.name || 'خطأ'})`);
+            });
+        }
+
+        function encodeQuotedPrintableUtf8(str) {
+            const bytes = new TextEncoder().encode(str);
+            let out = '';
+            let lineLen = 0;
+            for (let i = 0; i < bytes.length; i++) {
+                const b = bytes[i];
+                if (b === 13) continue;
+                if (b === 10) {
+                    out += '\r\n';
+                    lineLen = 0;
+                    continue;
+                }
+                const isTrailingWs = (b === 32 || b === 9) && (i + 1 === bytes.length || bytes[i + 1] === 10 || bytes[i + 1] === 13);
+                let chunk;
+                if (!isTrailingWs && ((b >= 33 && b <= 60) || (b >= 62 && b <= 126) || b === 32 || b === 9)) {
+                    chunk = String.fromCharCode(b);
+                } else {
+                    chunk = '=' + b.toString(16).toUpperCase().padStart(2, '0');
+                }
+                if (lineLen + chunk.length > 73) {
+                    out += '=\r\n';
+                    lineLen = 0;
+                }
+                out += chunk;
+                lineLen += chunk.length;
+            }
+            return out;
+        }
+
+        function buildWordMhtmlBlob(htmlDocString, imageParts) {
+            const boundary = '----=_NextPart_MARMARA_WORD_2027';
+            const chunks = [];
+            chunks.push(
+                `MIME-Version: 1.0\r\n` +
+                `Content-Type: multipart/related; boundary="${boundary}"\r\n\r\n` +
+                `--${boundary}\r\n` +
+                `Content-Location: file:///C:/marmara/exam.htm\r\n` +
+                `Content-Transfer-Encoding: quoted-printable\r\n` +
+                `Content-Type: text/html; charset="utf-8"\r\n\r\n` +
+                encodeQuotedPrintableUtf8(htmlDocString) + `\r\n`
+            );
+
+            imageParts.forEach((part) => {
+                const wrappedB64 = part.base64.replace(/.{1,76}/g, '$&\r\n');
+                chunks.push(
+                    `\r\n--${boundary}\r\n` +
+                    `Content-Location: ${part.location}\r\n` +
+                    `Content-Transfer-Encoding: base64\r\n` +
+                    `Content-Type: ${part.mime}\r\n\r\n` +
+                    wrappedB64
+                );
+            });
+
+            chunks.push(`\r\n--${boundary}--\r\n`);
+            return new Blob(chunks, { type: 'application/msword;charset=utf-8' });
+        }
+
+        async function dataUrlFromImageElement(imgEl) {
+            const src = imgEl.getAttribute('src') || '';
+            if (src.startsWith('data:image/')) return src;
+            try {
+                const c = document.createElement('canvas');
+                const w = imgEl.naturalWidth || imgEl.offsetWidth || 120;
+                const h = imgEl.naturalHeight || imgEl.offsetHeight || 120;
+                c.width = w;
+                c.height = h;
+                const ctx = c.getContext('2d');
+                ctx.drawImage(imgEl, 0, 0, w, h);
+                return c.toDataURL('image/png');
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function registerWordImagePart(dataUrl, imageParts, mimeOverride) {
+            if (!dataUrl || !dataUrl.startsWith('data:')) return null;
+            const match = dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,([\s\S]+)$/);
+            if (!match) return null;
+            const mime = mimeOverride || match[1];
+            const base64 = match[2].replace(/\s+/g, '');
+            const ext = mime.includes('jpeg') || mime.includes('jpg') ? 'jpg' : 'png';
+            const idx = imageParts.length + 1;
+            const location = `file:///C:/marmara/images/img_${idx}.${ext}`;
+            imageParts.push({ location, mime, base64 });
+            return location;
+        }
+
+        function buildWordStandardHeaderTable(logoLoc) {
+            const logoHtml = logoLoc
+                ? `<img src="${logoLoc}" width="64" height="60" style="width:64px;height:60px;" alt="شعار مؤسسة مرمرة التعليمية" />`
+                : '';
+            const studentCells = [];
+            if (state.header.showStudentName) {
+                studentCells.push(`<td style="padding:3pt 4pt;font-size:10pt;font-weight:bold;color:#334155;">اسم الطالب: .........................</td>`);
+            }
+            if (state.header.showStudentCode) {
+                studentCells.push(`<td style="padding:3pt 4pt;font-size:10pt;font-weight:bold;color:#334155;">الكود: ............</td>`);
+            }
+            if (state.header.showDate) {
+                studentCells.push(`<td style="padding:3pt 4pt;font-size:10pt;font-weight:bold;color:#334155;">التاريخ: .... / .... / ........</td>`);
+            }
+            if (state.header.showScoreBox) {
+                studentCells.push(`<td align="left" style="padding:3pt 4pt;"><span style="border:1pt solid #1e293b;background:#f8fafc;padding:2pt 6pt;font-size:9.5pt;font-weight:bold;color:#0f172a;">الدرجة: ...... / ......</span></td>`);
+            }
+            const studentRowHtml = studentCells.length > 0
+                ? `<table width="100%" dir="rtl" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;border-top:1pt solid #cbd5e1;margin-top:4pt;"><tr>${studentCells.join('')}</tr></table>`
+                : '';
+
+            return `
+                <table width="100%" dir="rtl" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;border-bottom:2pt solid #0f766e;margin-bottom:8pt;">
+                    <tr>
+                        <td width="38%" valign="middle" align="right" style="padding:2pt 0 6pt 4pt;">
+                            <div style="font-size:13pt;font-weight:bold;color:#0f172a;">${FIXED_SCHOOL_NAME}</div>
+                            <div style="font-size:10pt;font-weight:bold;color:#0f766e;">${state.header.subTitle || ''}</div>
+                            <div style="font-size:9.5pt;color:#475569;margin-top:2pt;">المادة: <b style="color:#0f172a;">${state.header.subject || ''}</b> | العام: <b style="color:#0f172a;">${state.header.academicYear || ''}</b></div>
+                        </td>
+                        <td width="24%" valign="middle" align="center" style="padding:2pt 4pt 6pt 4pt;">
+                            ${logoHtml}
+                        </td>
+                        <td width="38%" valign="middle" align="left" style="padding:2pt 4pt 6pt 0;">
+                            <div style="font-size:11.5pt;font-weight:bold;color:#0f172a;">${state.header.examTitle || ''}</div>
+                            <div style="font-size:10pt;color:#334155;">${state.header.grade || ''} - ${state.header.section || ''}</div>
+                            <div style="font-size:9.5pt;color:#475569;margin-top:2pt;">الزمن: <b style="color:#0f172a;">${state.header.duration || ''}</b></div>
+                        </td>
+                    </tr>
+                    ${studentRowHtml ? `<tr><td colspan="3" style="padding:0 0 4pt 0;">${studentRowHtml}</td></tr>` : ''}
+                </table>
+            `;
+        }
+
+        function buildWordMinisterialHeaderTable(pIdx, totalPages) {
+            if (pIdx === 0) {
+                return `
+                    <table width="100%" dir="rtl" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;border-bottom:2pt solid #0f172a;margin-bottom:8pt;">
+                        <tr>
+                            <td width="28%" valign="middle" align="right" style="padding:2pt 0 5pt 4pt;font-size:9.5pt;font-weight:bold;color:#0f172a;line-height:1.4;">
+                                <div>الجمهورية العربية السورية</div>
+                                <div>وزارة التربية والتعليم</div>
+                                <div style="color:#115e59;">${state.header.subTitle || 'مدرسة مرمرة الخاصة'}</div>
+                            </td>
+                            <td width="44%" valign="middle" align="center" style="padding:2pt 4pt 5pt 4pt;color:#0f172a;line-height:1.38;">
+                                <div style="font-size:10.5pt;font-weight:bold;">${state.header.examTitle || ''}</div>
+                                <div style="font-size:9.5pt;font-weight:bold;color:#1e293b;">${state.header.grade || ''}</div>
+                                <div style="font-size:9pt;font-weight:bold;color:#334155;">للعام الدراسي ${state.header.academicYear || ''}${totalPages > 1 ? ' (الصفحة الأولى)' : ''}</div>
+                            </td>
+                            <td width="28%" valign="middle" align="right" style="padding:2pt 0 5pt 0;">
+                                <table width="100%" dir="rtl" cellpadding="2" cellspacing="0" style="width:100%;border-collapse:collapse;border:1pt solid #64748b;background:#f8fafc;font-size:9pt;font-weight:bold;color:#0f172a;">
+                                    <tr><td colspan="2" style="padding:2pt 4pt;">الاسم: ........................</td></tr>
+                                    <tr><td colspan="2" style="padding:2pt 4pt;">الكود: ........................</td></tr>
+                                    <tr>
+                                        <td style="padding:2pt 4pt;border-top:0.75pt solid #cbd5e1;">المدة: ${state.header.duration || ''}</td>
+                                        <td align="left" style="padding:2pt 4pt;border-top:0.75pt solid #cbd5e1;color:#115e59;">الدرجة: ${state.header.totalMarks || ''}</td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                `;
+            }
+            const pageLabelAr = pIdx === 1 ? 'الصفحة الثانية' : `الصفحة (${pIdx + 1})`;
+            return `
+                <table width="100%" dir="rtl" cellpadding="2" cellspacing="0" style="width:100%;border-collapse:collapse;border-bottom:1.5pt solid #0f172a;margin-bottom:6pt;font-size:9.5pt;font-weight:bold;color:#0f172a;">
+                    <tr>
+                        <td width="38%" align="right">مدرسة مرمرة الخاصة — ${state.header.subject || ''}</td>
+                        <td width="24%" align="center">${pageLabelAr}</td>
+                        <td width="38%" align="left" style="color:#475569;">${state.header.grade || ''}</td>
+                    </tr>
+                </table>
+            `;
+        }
+
+        function convertCssLayoutsToWordTables(container, qDir) {
+            const isLtr = qDir === 'ltr';
+            const mainAlign = isLtr ? 'left' : 'right';
+            const markAlign = isLtr ? 'right' : 'left';
+            const dirAttr = isLtr ? 'ltr' : 'rtl';
+
+            // 1. Convert [data-adv-kind="match"] (2-column matching grid) -> native Word 2-col table
+            container.querySelectorAll('[data-adv-kind="match"]').forEach((el) => {
+                const cols = Array.from(el.children);
+                if (cols.length >= 2) {
+                    const colAItems = Array.from(cols[0].querySelectorAll('[contenteditable]')).map(n => n.innerHTML);
+                    const colBItems = Array.from(cols[1].querySelectorAll('[contenteditable]')).map(n => n.innerHTML);
+                    const maxRows = Math.max(colAItems.length, colBItems.length, 1);
+                    const tbl = document.createElement('table');
+                    tbl.setAttribute('width', '100%');
+                    tbl.setAttribute('dir', dirAttr);
+                    tbl.setAttribute('cellpadding', '5');
+                    tbl.setAttribute('cellspacing', '0');
+                    tbl.setAttribute('style', 'width:100%;border-collapse:collapse;margin:6pt 0;font-size:10pt;');
+                    let body = `<tr><th width="50%" style="border:1pt solid #334155;background:#f0fdfa;color:#115e59;padding:4pt;text-align:center;font-weight:bold;">العمود (أ)</th><th width="50%" style="border:1pt solid #334155;background:#f0fdfa;color:#115e59;padding:4pt;text-align:center;font-weight:bold;">العمود (ب)</th></tr>`;
+                    for (let r = 0; r < maxRows; r++) {
+                        body += `<tr><td style="border:1pt solid #64748b;padding:4pt 6pt;text-align:${mainAlign};">${colAItems[r] || '&nbsp;'}</td><td style="border:1pt solid #64748b;padding:4pt 6pt;text-align:${mainAlign};">${colBItems[r] || '&nbsp;'}</td></tr>`;
+                    }
+                    tbl.innerHTML = body;
+                    el.parentNode.replaceChild(tbl, el);
+                }
+            });
+
+            // 2. Convert .min-2col -> bordered 2-column Word table
+            container.querySelectorAll('.min-2col').forEach((el) => {
+                const cols = Array.from(el.children);
+                if (cols.length >= 2) {
+                    const colDir = el.style.direction || dirAttr;
+                    const tbl = document.createElement('table');
+                    tbl.setAttribute('width', '100%');
+                    tbl.setAttribute('dir', colDir);
+                    tbl.setAttribute('cellpadding', '5');
+                    tbl.setAttribute('cellspacing', '0');
+                    tbl.setAttribute('style', `width:100%;border-collapse:collapse;border:1.5pt solid #0f172a;margin:4pt 0;direction:${colDir};`);
+                    const tr = document.createElement('tr');
+                    const td1 = document.createElement('td');
+                    td1.setAttribute('width', '50%');
+                    td1.setAttribute('valign', 'top');
+                    td1.setAttribute('style', `width:50%;border:1pt solid #0f172a;padding:5pt 7pt;text-align:${colDir === 'ltr' ? 'left' : 'right'};`);
+                    td1.innerHTML = cols[0].innerHTML;
+                    const td2 = document.createElement('td');
+                    td2.setAttribute('width', '50%');
+                    td2.setAttribute('valign', 'top');
+                    td2.setAttribute('style', `width:50%;border:1pt solid #0f172a;padding:5pt 7pt;text-align:${colDir === 'ltr' ? 'left' : 'right'};`);
+                    td2.innerHTML = cols[1].innerHTML;
+                    tr.appendChild(td1);
+                    tr.appendChild(td2);
+                    tbl.appendChild(tr);
+                    el.parentNode.replaceChild(tbl, el);
+                }
+            });
+
+            // 3. Convert .min-row (text + edge-pinned mark) -> 2-cell borderless Word table
+            container.querySelectorAll('.min-row').forEach((el) => {
+                const bodyEl = el.querySelector('.min-row-body');
+                const markEl = el.querySelector('.min-mark');
+                const tbl = document.createElement('table');
+                tbl.setAttribute('width', '100%');
+                tbl.setAttribute('dir', dirAttr);
+                tbl.setAttribute('cellpadding', '0');
+                tbl.setAttribute('cellspacing', '0');
+                tbl.setAttribute('style', 'width:100%;border-collapse:collapse;margin:2pt 0;');
+                const tr = document.createElement('tr');
+                const tdBody = document.createElement('td');
+                tdBody.setAttribute('valign', 'top');
+                tdBody.setAttribute('align', mainAlign);
+                tdBody.setAttribute('style', `padding:1pt 0;text-align:${mainAlign};`);
+                tdBody.innerHTML = bodyEl ? bodyEl.innerHTML : el.innerHTML;
+                tr.appendChild(tdBody);
+                if (markEl && markEl.innerHTML.trim()) {
+                    const tdMark = document.createElement('td');
+                    tdMark.setAttribute('width', '1%');
+                    tdMark.setAttribute('valign', 'top');
+                    tdMark.setAttribute('align', markAlign);
+                    tdMark.setAttribute('nowrap', 'nowrap');
+                    tdMark.setAttribute('style', `padding:1pt 4pt;white-space:nowrap;font-weight:bold;color:#0f172a;text-align:${markAlign};`);
+                    tdMark.innerHTML = markEl.innerHTML;
+                    tr.appendChild(tdMark);
+                }
+                tbl.appendChild(tr);
+                el.parentNode.replaceChild(tbl, el);
+            });
+
+            // 4. Convert .min-opt-grid4 and .min-opt-grid2 -> clean multi-column Word tables
+            container.querySelectorAll('.min-opt-grid4, .min-opt-grid2').forEach((el) => {
+                const colsCount = el.classList.contains('min-opt-grid4') ? 4 : 2;
+                const items = Array.from(el.children);
+                if (items.length === 0) return;
+                const tbl = document.createElement('table');
+                tbl.setAttribute('width', '100%');
+                tbl.setAttribute('dir', dirAttr);
+                tbl.setAttribute('cellpadding', '2');
+                tbl.setAttribute('cellspacing', '0');
+                tbl.setAttribute('style', 'width:100%;border-collapse:collapse;margin:2pt 0;');
+                const cellW = Math.floor(100 / colsCount) + '%';
+                for (let i = 0; i < items.length; i += colsCount) {
+                    const tr = document.createElement('tr');
+                    for (let c = 0; c < colsCount; c++) {
+                        const td = document.createElement('td');
+                        td.setAttribute('width', cellW);
+                        td.setAttribute('style', `padding:2pt 4pt;text-align:${mainAlign};`);
+                        td.innerHTML = items[i + c] ? items[i + c].innerHTML : '&nbsp;';
+                        tr.appendChild(td);
+                    }
+                    tbl.appendChild(tr);
+                }
+                el.parentNode.replaceChild(tbl, el);
+            });
+
+            // 5. Convert .min-cmap-row -> 3-column Word table
+            container.querySelectorAll('.min-cmap-row').forEach((el) => {
+                const nodes = Array.from(el.children);
+                const tbl = document.createElement('table');
+                tbl.setAttribute('width', '100%');
+                tbl.setAttribute('dir', dirAttr);
+                tbl.setAttribute('cellpadding', '4');
+                tbl.setAttribute('cellspacing', '6');
+                tbl.setAttribute('style', 'width:100%;margin-top:4pt;');
+                const tr = document.createElement('tr');
+                nodes.forEach((n) => {
+                    const td = document.createElement('td');
+                    td.setAttribute('align', 'center');
+                    td.setAttribute('style', 'border:1.5pt solid #334155;padding:4pt;text-align:center;font-weight:bold;');
+                    td.innerHTML = n.innerHTML;
+                    tr.appendChild(td);
+                });
+                tbl.appendChild(tr);
+                el.parentNode.replaceChild(tbl, el);
+            });
+
+            // 6. Ensure all data tables have explicit Word borders
+            container.querySelectorAll('table.min-mcq-tbl, table.min-poem-tbl, table.min-match-tbl, table[data-adv-kind="table"]').forEach((tbl) => {
+                tbl.setAttribute('width', '100%');
+                tbl.setAttribute('cellpadding', '4');
+                tbl.setAttribute('cellspacing', '0');
+                tbl.style.width = '100%';
+                tbl.style.borderCollapse = 'collapse';
+                tbl.style.marginTop = '4pt';
+                tbl.style.marginBottom = '6pt';
+                tbl.querySelectorAll('th, td').forEach((cell) => {
+                    cell.style.border = '1pt solid #334155';
+                    cell.style.padding = '3pt 5pt';
+                    cell.style.verticalAlign = 'middle';
+                    if (cell.tagName === 'TH') {
+                        cell.style.backgroundColor = '#f1f5f9';
+                        cell.style.fontWeight = 'bold';
+                        cell.style.textAlign = 'center';
+                    }
+                });
+            });
+
+            // 7. Style ministerial boxes cleanly for Word
+            container.querySelectorAll('.min-box, .min-box-dashed').forEach((box) => {
+                const borderStyle = box.classList.contains('min-box-dashed') ? 'dashed' : 'solid';
+                box.setAttribute('style', `border:1pt ${borderStyle} #334155;padding:5pt 8pt;margin:4pt 0;background:#ffffff;`);
+            });
+            container.querySelectorAll('.min-end-line').forEach((el) => {
+                el.setAttribute('style', 'text-align:center;font-weight:bold;margin-top:8pt;padding-top:4pt;border-top:1pt dashed #94a3b8;color:#0f172a;');
+            });
+            container.querySelectorAll('.min-bismillah').forEach((el) => {
+                el.setAttribute('style', 'text-align:center;font-weight:bold;font-size:12pt;margin-bottom:4pt;');
+            });
+        }
+
+        async function generateWordDocument(mode) {
+            const pageNodes = Array.from(document.querySelectorAll('#pages-wrapper .a4-page'));
+            if (pageNodes.length === 0) {
+                showToast('لا توجد صفحات لتصديرها!', 'warning');
+                return;
+            }
+
+            const chooseBox = document.getElementById('word-modal-choose');
+            const loadingBox = document.getElementById('word-modal-loading');
+            const loadingTxt = document.getElementById('word-loading-text');
+            const readyBox = document.getElementById('word-modal-ready');
+            const noteEl = document.getElementById('word-modal-note');
+            const shareBtn = document.getElementById('btn-word-share-wa');
+
+            if (chooseBox) chooseBox.classList.add('hidden');
+            if (readyBox) readyBox.classList.add('hidden');
+            if (loadingBox) loadingBox.classList.remove('hidden');
+            if (noteEl) { noteEl.textContent = ''; noteEl.classList.add('hidden'); }
+
+            const wrapper = document.getElementById('pages-wrapper');
+            const paperView = document.getElementById('paper-view-area');
+            const prevTransform = wrapper ? wrapper.style.transform : '';
+            const prevZoom = wrapper ? wrapper.style.zoom : '';
+            const prevScrollLeft = paperView ? paperView.scrollLeft : 0;
+            const prevScrollTop = paperView ? paperView.scrollTop : 0;
+
+            const activeMargins = window.ExamMarginManager
+                ? ExamMarginManager.getCurrentMargins()
+                : { top: 12, bottom: 12, right: 15, left: 15 };
+
+            document.body.classList.add('pdf-capturing');
+            if (wrapper) { wrapper.style.transform = 'none'; wrapper.style.zoom = '1'; }
+            if (paperView) { paperView.scrollLeft = 0; paperView.scrollTop = 0; }
+            await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+            try {
+                const imageParts = [];
+                const cleanPart = (str) => String(str || '').trim().replace(/[^\u0600-\u06FFa-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '');
+                const subjPart = cleanPart(state.header.subject);
+                const titlePart = cleanPart(state.header.examTitle) || 'امتحان';
+                const suffix = mode === 'visual' ? '_مطابق_PDF' : '';
+                const fileName = `${subjPart ? 'امتحان_' + subjPart : titlePart}${suffix}.doc`;
+                let wordHtmlDoc = '';
+
+                if (mode === 'visual' && typeof html2canvas !== 'undefined') {
+                    // =====================================================
+                    // MODE 2: 100% PDF-Identical Visual A4 Pages inside Word
+                    // =====================================================
+                    const pageImgBlocks = [];
+                    const a4W = 210, a4H = 297;
+
+                    for (let i = 0; i < pageNodes.length; i++) {
+                        if (loadingTxt) loadingTxt.textContent = `جاري تصوير الصفحة ${i + 1} من ${pageNodes.length} بدقة A4...`;
+                        const pageEl = pageNodes[i];
+                        const pageWidthPx = pageEl.offsetWidth || 794;
+                        const pageScrollHPx = Math.ceil(pageEl.scrollHeight || pageEl.offsetHeight || 1123);
+                        const pxPerMm = pageWidthPx / a4W;
+                        const a4HeightPx = a4H * pxPerMm;
+                        const cs = window.getComputedStyle(pageEl);
+                        const padTopPx = parseFloat(cs.paddingTop) || (activeMargins.top * pxPerMm);
+                        const padBottomPx = parseFloat(cs.paddingBottom) || (activeMargins.bottom * pxPerMm);
+                        const marginTopPx = Math.round(padTopPx);
+                        const slices = computeSmartA4PageSlices(pageEl, pxPerMm, a4HeightPx, padTopPx, padBottomPx);
+
+                        const canvas = await html2canvas(pageEl, {
+                            scale: 2,
+                            useCORS: true,
+                            allowTaint: true,
+                            backgroundColor: '#ffffff',
+                            logging: false,
+                            width: pageWidthPx,
+                            height: pageScrollHPx,
+                            windowWidth: Math.max(960, pageWidthPx + 40),
+                            scrollX: 0,
+                            scrollY: 0,
+                            onclone: (clonedDoc) => {
+                                clonedDoc.body.classList.add('pdf-capturing');
+                                clonedDoc.documentElement.style.setProperty('--exam-margin-top', activeMargins.top + 'mm');
+                                clonedDoc.documentElement.style.setProperty('--exam-margin-bottom', activeMargins.bottom + 'mm');
+                                clonedDoc.documentElement.style.setProperty('--exam-margin-right', activeMargins.right + 'mm');
+                                clonedDoc.documentElement.style.setProperty('--exam-margin-left', activeMargins.left + 'mm');
+                                const cWrap = clonedDoc.getElementById('pages-wrapper');
+                                if (cWrap) { cWrap.style.transform = 'none'; cWrap.style.zoom = '1'; cWrap.style.position = 'static'; cWrap.style.margin = '0'; }
+                            },
+                            ignoreElements: (el) => !!(el && el.classList && (el.classList.contains('no-print') || el.classList.contains('q-action-bar') || el.classList.contains('edu-widget-bar') || el.classList.contains('img-resize-toolbar')))
+                        });
+
+                        const scaleRatio = canvas.width / pageWidthPx;
+                        for (let s = 0; s < slices.length; s++) {
+                            const slice = slices[s];
+                            const srcY = Math.max(0, Math.round(slice.startY * scaleRatio));
+                            const srcEnd = Math.min(canvas.height, Math.round(slice.endY * scaleRatio));
+                            const srcH = srcEnd - srcY;
+                            if (srcH <= 4) continue;
+
+                            const outCanvas = document.createElement('canvas');
+                            const topPadCanvas = slice.isFirstSlice ? 0 : Math.round(marginTopPx * scaleRatio);
+                            outCanvas.width = canvas.width;
+                            outCanvas.height = srcH + topPadCanvas;
+                            const oCtx = outCanvas.getContext('2d');
+                            oCtx.fillStyle = '#ffffff';
+                            oCtx.fillRect(0, 0, outCanvas.width, outCanvas.height);
+                            oCtx.drawImage(canvas, 0, srcY, canvas.width, srcH, 0, topPadCanvas, canvas.width, srcH);
+
+                            const jpgUrl = outCanvas.toDataURL('image/jpeg', 0.94);
+                            const loc = registerWordImagePart(jpgUrl, imageParts, 'image/jpeg');
+                            const dispW = 790;
+                            const dispH = Math.min(1110, Math.round((outCanvas.height * dispW) / outCanvas.width));
+                            const pageBreak = pageImgBlocks.length > 0 ? '<br clear="all" style="page-break-before:always;mso-break-type:section-break;" />' : '';
+                            pageImgBlocks.push(`${pageBreak}<p style="margin:0;padding:0;line-height:1;font-size:1pt;text-align:center;"><img src="${loc}" width="${dispW}" height="${dispH}" style="width:${dispW}px;height:${dispH}px;" /></p>`);
+                        }
+                    }
+
+                    wordHtmlDoc = `<!DOCTYPE html>
+<html xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40" dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8" />
+<title>${state.header.examTitle || 'امتحان'}</title>
+<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->
+<style>
+@page WordSection1 { size: 210mm 297mm; margin: 0mm 0mm 0mm 0mm; mso-header-margin: 0mm; mso-footer-margin: 0mm; }
+div.WordSection1 { page: WordSection1; }
+body { margin: 0; padding: 0; background: #ffffff; }
+</style>
+</head>
+<body><div class="WordSection1">${pageImgBlocks.join('\n')}</div></body></html>`;
+                } else {
+                    // =====================================================
+                    // MODE 1: Fully Editable & Properly Formatted Word (.doc)
+                    // =====================================================
+                    const qDir = state.layout.direction || 'rtl';
+                    const isLtr = qDir === 'ltr';
+                    const qAlign = isLtr ? 'left' : 'right';
+                    const baseFsPt = Math.max(9.5, Math.round((state.layout.fontSize || 14) * 0.78 * 10) / 10);
+                    const printableWidthPx = Math.max(480, Math.round((210 - activeMargins.left - activeMargins.right) * 3.7795) - 10);
+
+                    let logoLoc = null;
+                    const logoSrc = state.header.logoUrl || DEFAULT_MARMARA_LOGO;
+                    if (logoSrc && logoSrc.startsWith('data:image/')) {
+                        logoLoc = registerWordImagePart(logoSrc, imageParts);
+                    }
+
+                    const captureLiveElToWordImg = async (liveEl, scaleVal, maxW, isInline) => {
+                        if (typeof html2canvas === 'undefined' || !liveEl) return null;
+                        const rect = liveEl.getBoundingClientRect();
+                        if (rect.width < 2 || rect.height < 2) return null;
+                        try {
+                            const c = await html2canvas(liveEl, {
+                                scale: scaleVal,
+                                useCORS: true,
+                                allowTaint: true,
+                                backgroundColor: isInline ? null : '#ffffff',
+                                logging: false,
+                                ignoreElements: (el) => !!(el && el.classList && (el.classList.contains('no-print') || el.classList.contains('edu-widget-bar') || el.classList.contains('edu-card-remove-btn') || el.classList.contains('edu-frac-mini-ctrls') || el.classList.contains('exam-free-object-controls') || el.classList.contains('resize-handle')))
+                            });
+                            const dataUrl = c.toDataURL('image/png');
+                            const loc = registerWordImagePart(dataUrl, imageParts, 'image/png');
+                            if (!loc) return null;
+                            let dispW = Math.round(rect.width);
+                            let dispH = Math.round(rect.height);
+                            if (maxW && dispW > maxW) {
+                                const r = maxW / dispW;
+                                dispW = maxW;
+                                dispH = Math.max(12, Math.round(dispH * r));
+                            }
+                            if (isInline) {
+                                return `<img src="${loc}" width="${dispW}" height="${dispH}" style="width:${dispW}px;height:${dispH}px;vertical-align:middle;" />`;
+                            }
+                            return `<div style="text-align:center;margin:4pt 0;"><img src="${loc}" width="${dispW}" height="${dispH}" style="width:${dispW}px;height:${dispH}px;" /></div>`;
+                        } catch (e) {
+                            return null;
+                        }
+                    };
+
+                    const pagesOutHtml = [];
+                    let runningQNum = state.startQuestionNumber || 1;
+
+                    for (let pIdx = 0; pIdx < pageNodes.length; pIdx++) {
+                        if (loadingTxt) loadingTxt.textContent = `جاري تنسيق الصفحة ${pIdx + 1} من ${pageNodes.length} وتحويل الرسومات والجداول...`;
+                        const livePageEl = pageNodes[pIdx];
+                        const pageData = state.pages[pIdx];
+                        if (!pageData) continue;
+
+                        let pageInner = state.header.isMinisterial
+                            ? buildWordMinisterialHeaderTable(pIdx, pageNodes.length)
+                            : buildWordStandardHeaderTable(logoLoc);
+
+                        const liveQItems = Array.from(livePageEl.querySelectorAll(':scope > .questions-container > .question-item'));
+
+                        for (let qIdx = 0; qIdx < (pageData.questions || []).length; qIdx++) {
+                            const q = pageData.questions[qIdx];
+                            const liveQItem = liveQItems[qIdx];
+                            if (!liveQItem) continue;
+
+                            const processRichContainer = async (liveHost) => {
+                                if (!liveHost) return '';
+                                const cloneHost = liveHost.cloneNode(true);
+
+                                const visualSel = '.edu-widget, [data-ws-kind], .shape-rendered-container';
+                                const liveVisuals = Array.from(liveHost.querySelectorAll(visualSel));
+                                const cloneVisuals = Array.from(cloneHost.querySelectorAll(visualSel));
+                                for (let vi = 0; vi < liveVisuals.length; vi++) {
+                                    const imgTag = await captureLiveElToWordImg(liveVisuals[vi], 2, printableWidthPx, false);
+                                    if (imgTag && cloneVisuals[vi] && cloneVisuals[vi].parentNode) {
+                                        const holder = document.createElement('div');
+                                        holder.innerHTML = imgTag;
+                                        cloneVisuals[vi].parentNode.replaceChild(holder.firstChild, cloneVisuals[vi]);
+                                    }
+                                }
+
+                                const liveMaths = Array.from(liveHost.querySelectorAll('.math-rendered-inline, .katex')).filter(el => !el.closest(visualSel) && !(el.classList.contains('katex') && el.closest('.math-rendered-inline')));
+                                const cloneMaths = Array.from(cloneHost.querySelectorAll('.math-rendered-inline, .katex')).filter(el => !el.closest(visualSel) && !(el.classList.contains('katex') && el.closest('.math-rendered-inline')));
+                                for (let mi = 0; mi < liveMaths.length; mi++) {
+                                    const imgTag = await captureLiveElToWordImg(liveMaths[mi], 3, printableWidthPx, true);
+                                    if (imgTag && cloneMaths[mi] && cloneMaths[mi].parentNode) {
+                                        const holder = document.createElement('span');
+                                        holder.innerHTML = imgTag;
+                                        cloneMaths[mi].parentNode.replaceChild(holder.firstChild, cloneMaths[mi]);
+                                    }
+                                }
+
+                                const liveImgWraps = Array.from(liveHost.querySelectorAll('.img-resize-wrapper'));
+                                const cloneImgWraps = Array.from(cloneHost.querySelectorAll('.img-resize-wrapper'));
+                                for (let ii = 0; ii < liveImgWraps.length; ii++) {
+                                    const liveImg = liveImgWraps[ii].querySelector('img');
+                                    const captionEl = cloneImgWraps[ii]?.querySelector('.img-caption');
+                                    const captionTxt = captionEl ? captionEl.textContent.trim() : '';
+                                    if (liveImg && cloneImgWraps[ii] && cloneImgWraps[ii].parentNode) {
+                                        const dataUrl = await dataUrlFromImageElement(liveImg);
+                                        const loc = registerWordImagePart(dataUrl, imageParts);
+                                        if (loc) {
+                                            const rawW = parseInt(liveImgWraps[ii].dataset.imageWidth, 10) || liveImg.offsetWidth || 220;
+                                            const dispW = Math.min(printableWidthPx, Math.max(60, rawW));
+                                            const ratio = (liveImg.naturalHeight && liveImg.naturalWidth) ? (liveImg.naturalHeight / liveImg.naturalWidth) : 0.75;
+                                            const dispH = Math.round(dispW * ratio);
+                                            const fig = document.createElement('div');
+                                            fig.setAttribute('style', 'text-align:center;margin:5pt 0;');
+                                            fig.innerHTML = `<img src="${loc}" width="${dispW}" height="${dispH}" style="width:${dispW}px;height:${dispH}px;" />` + (captionTxt ? `<div style="font-size:9.5pt;color:#334155;margin-top:2pt;">${captionTxt}</div>` : '');
+                                            cloneImgWraps[ii].parentNode.replaceChild(fig, cloneImgWraps[ii]);
+                                        }
+                                    }
+                                }
+
+                                const livePlainImgs = Array.from(liveHost.querySelectorAll('img')).filter(im => !im.closest('.img-resize-wrapper') && !im.closest(visualSel));
+                                const clonePlainImgs = Array.from(cloneHost.querySelectorAll('img')).filter(im => !im.closest('.img-resize-wrapper') && !im.closest(visualSel) && !(im.getAttribute('src') || '').startsWith('file:///C:/marmara/'));
+                                for (let pi = 0; pi < Math.min(livePlainImgs.length, clonePlainImgs.length); pi++) {
+                                    const dataUrl = await dataUrlFromImageElement(livePlainImgs[pi]);
+                                    const loc = registerWordImagePart(dataUrl, imageParts);
+                                    if (loc) {
+                                        const w = Math.min(printableWidthPx, livePlainImgs[pi].offsetWidth || 240);
+                                        const h = Math.round(w * ((livePlainImgs[pi].naturalHeight || 180) / (livePlainImgs[pi].naturalWidth || 240)));
+                                        clonePlainImgs[pi].setAttribute('src', loc);
+                                        clonePlainImgs[pi].setAttribute('width', String(w));
+                                        clonePlainImgs[pi].setAttribute('height', String(h));
+                                        clonePlainImgs[pi].setAttribute('style', `width:${w}px;height:${h}px;`);
+                                    }
+                                }
+
+                                cloneHost.querySelectorAll('.no-print, .q-action-bar, button, input[type="checkbox"], .img-resize-toolbar, .img-resize-handle').forEach(n => n.remove());
+                                cloneHost.querySelectorAll('[contenteditable]').forEach(n => { n.removeAttribute('contenteditable'); n.removeAttribute('spellcheck'); });
+
+                                convertCssLayoutsToWordTables(cloneHost, qDir);
+                                return cloneHost.innerHTML;
+                            };
+
+                            if (q.type === 'ministerial_block') {
+                                const liveMinHost = liveQItem.querySelector('.min-block-editable');
+                                const blockHtml = await processRichContainer(liveMinHost);
+                                pageInner += `<div style="margin-bottom:${Math.max(4, Math.round((state.layout.questionSpacing || 5) * 0.7))}pt;direction:${qDir};text-align:${qAlign};">${blockHtml}</div>`;
+                                continue;
+                            }
+
+                            let label = '';
+                            if (q.type !== 'instruction' && !q.hideNumber) {
+                                label = isLtr ? `Q${runningQNum}: ` : `السؤال ${getArabicOrdinal(runningQNum)}: `;
+                                runningQNum++;
+                            }
+                            const showMarks = state.layout.showQuestionMarks !== false && !q.hideMarks && q.type !== 'instruction';
+                            const marksHtml = showMarks ? ` <span style="color:#0f766e;font-weight:bold;font-size:${Math.max(8.5, baseFsPt - 1)}pt;">(${q.marks !== undefined ? q.marks : 2} ${isLtr ? 'marks' : 'درجات'})</span>` : '';
+
+                            const liveTextHost = liveQItem.querySelector('.q-text-editable');
+                            const qTextHtml = await processRichContainer(liveTextHost);
+                            const tfHtml = q.type === 'tf' ? ` <span style="border:1pt solid #64748b;background:#f8fafc;padding:1pt 6pt;font-weight:bold;">( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )</span>` : '';
+                            const qColor = q.color || '#0f172a';
+
+                            let qBlock = `<div style="margin-bottom:${Math.max(6, Math.round((state.layout.questionSpacing || 10) * 0.75))}pt;direction:${qDir};text-align:${qAlign};color:${qColor};">`;
+                            qBlock += `<div style="font-weight:bold;line-height:1.55;">`;
+                            if (label) qBlock += `<span style="color:#115e59;font-weight:bold;">${label}</span>`;
+                            if (marksHtml) qBlock += marksHtml + ' ';
+                            qBlock += `<span>${qTextHtml}</span>${tfHtml}</div>`;
+
+                            if (q.type === 'mcq' && q.options && q.options.length > 0) {
+                                const liveOpts = Array.from(liveQItem.querySelectorAll('.mcq-opt-edit'));
+                                const hasLong = q.options.some(o => String(o || '').length > 35);
+                                const cols = hasLong ? 1 : 2;
+                                const letters = isLtr ? ['A)', 'B)', 'C)', 'D)', 'E)', 'F)'] : ['أ)', 'ب)', 'جـ)', 'د)', 'هـ)', 'و)'];
+                                qBlock += `<table width="100%" dir="${qDir}" cellpadding="3" cellspacing="0" style="width:100%;border-collapse:collapse;margin-top:4pt;">`;
+                                for (let oi = 0; oi < q.options.length; oi += cols) {
+                                    qBlock += '<tr>';
+                                    for (let c = 0; c < cols; c++) {
+                                        const idx = oi + c;
+                                        if (idx < q.options.length) {
+                                            const optHtml = liveOpts[idx] ? await processRichContainer(liveOpts[idx]) : (q.options[idx] || '');
+                                            qBlock += `<td width="${cols === 2 ? '50%' : '100%'}" valign="top" style="padding:2pt 6pt;text-align:${qAlign};font-weight:normal;color:#1e293b;"><b style="color:#115e59;">${letters[idx] || (idx + 1) + ')'}</b> ${optHtml}</td>`;
+                                        } else {
+                                            qBlock += `<td width="50%">&nbsp;</td>`;
+                                        }
+                                    }
+                                    qBlock += '</tr>';
+                                }
+                                qBlock += '</table>';
+                            }
+
+                            if (q.type === 'poem' && q.verses && q.verses.length > 0) {
+                                const liveSadrs = Array.from(liveQItem.querySelectorAll('[data-poem-field="sadr"]'));
+                                const liveAjas = Array.from(liveQItem.querySelectorAll('[data-poem-field="aja"]'));
+                                qBlock += `<table width="100%" dir="${qDir}" cellpadding="4" cellspacing="0" style="width:100%;border-collapse:collapse;margin:5pt 0;background:#fffbeb;border:1pt solid #fde68a;border-${isLtr ? 'left' : 'right'}:3pt solid #d97706;">`;
+                                for (let vi = 0; vi < q.verses.length; vi++) {
+                                    const sHtml = liveSadrs[vi] ? await processRichContainer(liveSadrs[vi]) : (q.verses[vi].sadr || '');
+                                    const aHtml = liveAjas[vi] ? await processRichContainer(liveAjas[vi]) : (q.verses[vi].aja || '');
+                                    qBlock += `<tr><td width="50%" style="padding:3pt 8pt;border-bottom:0.75pt dotted #fcd34d;font-weight:bold;text-align:${isLtr ? 'left' : 'right'};">${sHtml}</td><td width="50%" style="padding:3pt 8pt;border-bottom:0.75pt dotted #fcd34d;font-weight:bold;text-align:${isLtr ? 'right' : 'left'};">${aHtml}</td></tr>`;
+                                }
+                                qBlock += '</table>';
+                            }
+
+                            if (q.subItems && q.subItems.length > 0) {
+                                const liveSubTexts = Array.from(liveQItem.querySelectorAll('.subitem-text-edit'));
+                                const liveSubChoices = Array.from(liveQItem.querySelectorAll('.subitem-choices-edit'));
+                                qBlock += `<table width="100%" dir="${qDir}" cellpadding="2" cellspacing="0" style="width:100%;border-collapse:collapse;margin-top:4pt;border-${isLtr ? 'left' : 'right'}:2pt solid #14b8a6;">`;
+                                let choicePtr = 0;
+                                for (let si = 0; si < q.subItems.length; si++) {
+                                    const sub = q.subItems[si];
+                                    const stHtml = liveSubTexts[si] ? await processRichContainer(liveSubTexts[si]) : (sub.text || '');
+                                    let scHtml = '';
+                                    if (sub.choicesText) {
+                                        const rawCh = liveSubChoices[choicePtr] ? await processRichContainer(liveSubChoices[choicePtr]) : sub.choicesText;
+                                        choicePtr++;
+                                        scHtml = ` <span style="background:#f8fafc;border:0.75pt solid #cbd5e1;padding:1pt 5pt;font-weight:normal;color:#334155;">${rawCh}</span>`;
+                                    }
+                                    const sym = sub.symbol ? `<b style="color:#115e59;">${sub.symbol}:</b> ` : '';
+                                    qBlock += `<tr><td style="padding:2pt 8pt;text-align:${qAlign};line-height:1.55;">${sym}<b>${stHtml}</b>${scHtml}</td></tr>`;
+                                }
+                                qBlock += '</table>';
+                            }
+
+                            const liveFreeQObjs = Array.from(liveQItem.querySelectorAll('.question-free-object'));
+                            for (const fObj of liveFreeQObjs) {
+                                const imgTag = await captureLiveElToWordImg(fObj, 2, printableWidthPx, false);
+                                if (imgTag) qBlock += imgTag;
+                            }
+
+                            const lineCount = q.answerLines !== undefined ? parseInt(q.answerLines, 10) : 0;
+                            if (lineCount > 0) {
+                                qBlock += `<table width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;margin-top:4pt;">`;
+                                for (let l = 0; l < lineCount; l++) {
+                                    qBlock += `<tr><td style="height:16pt;border-bottom:1pt dotted #64748b;">&nbsp;</td></tr>`;
+                                }
+                                qBlock += '</table>';
+                            }
+
+                            qBlock += '</div>';
+                            pageInner += qBlock;
+                        }
+
+                        const liveFreePageObjs = Array.from(livePageEl.querySelectorAll(':scope > .exam-free-object'));
+                        for (const fObj of liveFreePageObjs) {
+                            const imgTag = await captureLiveElToWordImg(fObj, 2, printableWidthPx, false);
+                            if (imgTag) pageInner += imgTag;
+                        }
+
+                        pagesOutHtml.push(pageInner);
+                    }
+
+                    const joinedPages = pagesOutHtml.join('\n<br clear="all" style="page-break-before:always;mso-break-type:section-break;" />\n');
+                    wordHtmlDoc = `<!DOCTYPE html>
+<html xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40" dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8" />
+<title>${state.header.examTitle || 'امتحان'}</title>
+<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->
+<style>
+@page WordSection1 {
+    size: 210mm 297mm;
+    margin: ${activeMargins.top}mm ${activeMargins.right}mm ${activeMargins.bottom}mm ${activeMargins.left}mm;
+    mso-header-margin: 8mm;
+    mso-footer-margin: 8mm;
+    mso-paper-source: 0;
+}
+div.WordSection1 { page: WordSection1; }
+body {
+    font-family: 'Cairo', 'Segoe UI', 'Arial', sans-serif;
+    mso-bidi-font-family: 'Cairo', 'Arial', sans-serif;
+    font-size: ${baseFsPt}pt;
+    color: #0f172a;
+    direction: rtl;
+    text-align: right;
+    line-height: 1.5;
+}
+table { font-family: 'Cairo', 'Segoe UI', 'Arial', sans-serif; font-size: ${baseFsPt}pt; }
+p { margin: 0 0 3pt 0; }
+</style>
+</head>
+<body><div class="WordSection1">${joinedPages}</div></body></html>`;
+                }
+
+                const wordBlob = buildWordMhtmlBlob(wordHtmlDoc, imageParts);
+                const wordFile = new File([wordBlob], fileName, { type: 'application/msword' });
+                const shareTitle = `${state.header.examTitle || 'امتحان'} - ${state.header.subject || FIXED_SCHOOL_NAME}`;
+                const shareText = `مرفق ورقة الامتحان بصيغة Word (${state.header.subject || ''} - ${state.header.grade || ''}) — ${FIXED_SCHOOL_NAME}`;
+
+                preparedWordPayload = { blob: wordBlob, file: wordFile, fileName, shareTitle, shareText };
+
+                const fnEl = document.getElementById('word-modal-filename');
+                const fsEl = document.getElementById('word-modal-filesize');
+                const modeBadge = mode === 'visual' ? 'مطابق 100% للـ PDF' : 'قابل للتعديل';
+                if (fnEl) fnEl.textContent = fileName;
+                if (fsEl) fsEl.textContent = `${modeBadge} • ${Math.max(1, Math.round(wordBlob.size / 1024))} KB`;
+
+                const supportsFileShare = (
+                    typeof navigator !== 'undefined' &&
+                    typeof navigator.share === 'function' &&
+                    typeof navigator.canShare === 'function' &&
+                    navigator.canShare({ files: [wordFile] })
+                );
+                if (shareBtn) shareBtn.classList.toggle('hidden', !supportsFileShare);
+
+                if (loadingBox) loadingBox.classList.add('hidden');
+                if (readyBox) readyBox.classList.remove('hidden');
+            } catch (err) {
+                console.error('Word generation error:', err);
+                resetWordModalToChoose();
+                showToast('حدث خطأ أثناء تجهيز ملف Word، يرجى المحاولة مرة أخرى', 'warning');
+            } finally {
+                document.body.classList.remove('pdf-capturing');
+                if (wrapper) { wrapper.style.transform = prevTransform; wrapper.style.zoom = prevZoom; }
+                if (paperView) { paperView.scrollLeft = prevScrollLeft; paperView.scrollTop = prevScrollTop; }
+            }
         }
 
         function exportExamProject() {
